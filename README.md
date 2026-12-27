@@ -644,3 +644,5 @@ SOFTWARE.
 *Compilado 100% para execução local. Distribuído sob Licença MIT.*
 
 </div>
+
+<!-- CI test trigger -->

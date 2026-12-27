@@ -7,6 +7,7 @@ WORKDIR /app
 
 # Aloca e faz cache da camada de pacotes pip
 COPY requirements.txt .
+RUN pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple
 RUN pip install --no-cache-dir -r requirements.txt
 
 # Copia os módulos e componentes de código do projeto

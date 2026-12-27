@@ -1,0 +1,36 @@
+# Caches e artefatos gerados
+.cache/
+*.sarif
+baseline_*.json
+.sada_fastpath.json
+
+# Dados e artefatos grandes
+datasets/
+exports/
+benchmarks/
+*.png
+*.jpg
+*.jpeg
+*.rar
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# Node / VS Code extension
+vscode-extension/node_modules/
+vscode-extension/out/
+.vscode/
+
+# Git e metadados
+.git/
+
+# Backups e arquivos locais
+README - Copia.md
+RELATORIO*.md
+*.log
+.DS_Store
+Thumbs.db
