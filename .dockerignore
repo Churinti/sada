@@ -1,0 +1,17 @@
+.cache/
+.git/
+.vscode/
+vscode-extension/node_modules/
+vscode-extension/out/
+*.rar
+*.sarif
+baseline_*.json
+.sada_fastpath.json
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+README - Copia.md
+RELATORIO*.md
+*.log
+dash.png
