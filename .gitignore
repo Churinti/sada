@@ -19,3 +19,6 @@ vscode-extension/out/
 *.rar
 .sada_fastpath.json
 README - Copia.md
+
+# VS Code extension package
+*.vsix

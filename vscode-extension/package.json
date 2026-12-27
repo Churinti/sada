@@ -2,7 +2,11 @@
   "name": "sada-semantic-analyzer",
   "displayName": "SADA Semantic Analyzer",
   "description": "Analise semantica de codigo via SADA (CLI) no VS Code.",
-  "version": "0.1.0",
+  "version": "1.0.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Churinti/sada.git"
+  },
   "publisher": "sada",
   "engines": {
     "vscode": "^1.80.0"
