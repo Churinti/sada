@@ -10,9 +10,11 @@ export function activate(context: vscode.ExtensionContext) {
             return;
         }
         const filePath = editor.document.fileName;
+        const config = vscode.workspace.getConfiguration('sada');
+        const configCliPath = config.get<string>('cliPath', '');
         const defaultCliPath = path.resolve(__dirname, '..', '..', 'cli.py');
-        const cliPath = process.env.SADA_CLI_PATH || defaultCliPath;
-        const python = process.env.SADA_PYTHON || 'python';
+        const cliPath = configCliPath || process.env.SADA_CLI_PATH || defaultCliPath;
+        const python = config.get<string>('pythonPath', '') || process.env.SADA_PYTHON || 'python';
         const args = [cliPath, filePath, '--json'];
         if (process.env.SADA_MODEL) {
             args.push('--model', process.env.SADA_MODEL);

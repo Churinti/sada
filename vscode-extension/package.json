@@ -19,6 +19,23 @@
   ],
   "main": "./out/extension.js",
   "contributes": {
+    "configuration": {
+      "title": "SADA",
+      "properties": {
+        "sada.cliPath": {
+          "type": "string",
+          "default": "",
+          "description": "Caminho absoluto para cli.py do SADA. Se vazio, tenta resolver relativo a extensao ou usa SADA_CLI_PATH."
+        },
+        "sada.pythonPath": {
+          "type": "string",
+          "default": "python",
+          "description": "Interpretador Python usado para executar a CLI SADA."
+        }
+      }
+    }
+  },
+  "contributes": {
     "commands": [
       {
         "command": "sada.analyzeFile",
