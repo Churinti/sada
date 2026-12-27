@@ -1,0 +1,415 @@
+Plano Estratégico de Implementação — SADA
+Prioridades 1 e 2
+(Validação Científica + Demonstrações de Alto Impacto)
+
+Parceiro, vou estruturar isso no formato mais próximo possível de um roadmap real de P&D/engenharia, para que o seu agente consiga executar modularmente no Antigravity sem ambiguidade.
+
+FASE 1 — VALIDAÇÃO CIENTÍFICA DO SADA
+Objetivo:
+
+Transformar o SADA de “conceito interessante” em:
+
+sistema mensurável
+reproduzível
+comparável
+defensável tecnicamente
+1. DEFINIÇÃO DAS HIPÓTESES CIENTÍFICAS
+Hipótese H1
+
+Matrizes de atenção profundas do CodeBERT correlacionam-se com dependências semânticas reais entre identificadores.
+
+Hipótese H2
+
+Thresholding adaptativo via IQR reduz falsos positivos em relação a limiares fixos.
+
+Hipótese H3
+
+Chunking semântico baseado em AST preserva contexto melhor que chunking linear.
+
+2. CONSTRUÇÃO DO DATASET
+Objetivo:
+
+Criar um conjunto de casos:
+
+benignos
+ambíguos
+vulneráveis
+altamente acoplados
+2.1 Dataset Base
+Linguagens:
+
+Prioridade inicial:
+
+Python
+JavaScript
+Java
+Fontes:
+
+Use:
+
+projetos open-source conhecidos
+repositórios pequenos e médios
+exemplos sintéticos controlados
+Repositórios recomendados
+Segurança
+OWASP Benchmark
+Juliet Test Suite
+Projetos reais
+Django
+FastAPI
+Flask
+2.2 Categorias do Dataset
+
+Cada amostra deve ser rotulada em:
+
+Categoria	Objetivo
+Clean	Código normal
+Hidden Coupling	Dependência excessiva
+Data Flow	Fluxo legítimo
+Suspicious Semantic Link	Dependência suspeita
+Dead Variable	Variáveis irrelevantes
+Long-range Dependency	Dependência distante
+Context Leakage	Escopo confuso
+Smell	Code smell clássico
+2.3 Formato do Dataset
+
+Estrutura recomendada:
+
+dataset/
+├── python/
+│   ├── clean/
+│   ├── smells/
+│   ├── vulnerabilities/
+│   └── coupling/
+├── javascript/
+└── java/
+3. IMPLEMENTAÇÃO DO BENCHMARK
+3.1 Métricas Obrigatórias
+Classificação
+
+Implemente:
+
+precision
+recall
+f1_score
+accuracy
+specificity
+false_positive_rate
+false_negative_rate
+3.2 Métricas Semânticas
+Nova métrica proposta:
+Semantic Dependency Detection Rate (SDDR)
+SDDR =
+dependências_semânticas_detectadas /
+dependências_semânticas_reais
+Outra métrica:
+Context Preservation Index (CPI)
+
+Comparar:
+
+chunking linear
+chunking AST
+3.3 Benchmarks Comparativos
+
+Comparar o SADA com:
+
+Ferramenta	Comparação
+SonarQube	smells
+Semgrep	padrões
+Bandit	Python security
+CodeQL	fluxo semântico
+4. PIPELINE DE EXECUÇÃO AUTOMÁTICA
+Objetivo:
+
+Rodar milhares de análises automaticamente.
+
+Estrutura
+benchmark/
+├── runner.py
+├── metrics.py
+├── exporters.py
+├── compare_tools.py
+└── reports/
+4.1 Fluxo
+runner.py
+
+Pipeline:
+
+carregar projeto
+↓
+parse AST
+↓
+executar chunking
+↓
+rodar CodeBERT
+↓
+extrair atenção
+↓
+executar IQR
+↓
+gerar métricas
+↓
+salvar resultados
+4.2 Persistência
+Banco recomendado:
+
+Inicial:
+
+SQLite
+
+Escala:
+
+DuckDB
+PostgreSQL
+5. VALIDAÇÃO ESTATÍSTICA
+Objetivo:
+
+Evitar “efeito demo”.
+
+Testes estatísticos
+
+Implemente:
+
+distribuição dos pesos
+correlação de Pearson
+Spearman
+ANOVA
+testes de significância
+6. PERFILAMENTO E PERFORMANCE
+Medir:
+Métrica	Objetivo
+Tempo por arquivo	escalabilidade
+Memória	viabilidade
+Tempo/token	custo
+GPU vs CPU	deploy
+Batch throughput	enterprise
+7. RESULTADOS ESPERADOS
+
+Você precisa gerar:
+
+Resultado	Valor
+redução de FP	demonstrável
+precisão contextual	comparável
+preservação semântica	quantificável
+interpretabilidade	visualizável
+FASE 2 — DEMONSTRAÇÕES DE ALTO IMPACTO
+Objetivo:
+
+Criar demos que:
+
+impressionem tecnicamente
+comuniquem valor visualmente
+sirvam para paper
+sirvam para investidores
+sirvam para GitHub
+1. VISUALIZAÇÃO DE MATRIZES DE ATENÇÃO
+Demo:
+
+Heatmaps semânticos.
+
+Ferramentas:
+matplotlib
+plotly
+networkx
+Visualização:
+variável A → variável B
+peso semântico
+camadas profundas
+Resultado Esperado
+
+Mostrar:
+
+atenção concentrando-se
+dependências ocultas
+evolução entre camadas
+2. GRAFO SEMÂNTICO INTERATIVO
+ESSA É A DEMO MAIS IMPORTANTE
+Objetivo:
+
+Transformar dependências em grafos navegáveis.
+
+Estrutura
+
+Nós:
+
+variáveis
+funções
+classes
+
+Arestas:
+
+atenção
+fluxo
+proximidade contextual
+Stack
+
+Frontend:
+
+D3.js
+Cytoscape.js
+
+Backend:
+
+FastAPI
+Features
+2.1 Filtro por camada
+
+Visualizar:
+
+camada 1
+camada 6
+camada 12
+2.2 Threshold dinâmico em tempo real
+
+Slider:
+
+IQR rigor = 1.0 → 3.0
+2.3 Modo Vulnerabilidade
+
+Destacar:
+
+fluxos suspeitos
+fan-in excessivo
+dependências escondidas
+3. TIMELINE DE EVOLUÇÃO SEMÂNTICA
+Demo MUITO forte
+
+Comparar commits.
+
+Mostrar:
+Commit A → B → C
+
+Evolução:
+
+do acoplamento
+da entropia semântica
+da complexidade contextual
+Stack
+GitPython
+NetworkX
+Plotly
+4. VISUALIZAÇÃO 3D DE ESPAÇO SEMÂNTICO
+Objetivo:
+
+Mostrar embeddings/contextos.
+
+Ferramentas
+UMAP
+t-SNE
+Plotly 3D
+Resultado
+
+Clusters:
+
+funções similares
+módulos fortemente conectados
+componentes anômalos
+5. DEMO “AI VS SADA”
+Excelente para marketing técnico
+Fluxo
+
+Mostrar:
+
+SonarQube falhando
+SADA detectando dependência contextual
+Casos ideais
+acoplamento indireto
+variáveis semanticamente relacionadas
+fluxo não linear
+6. DASHBOARD EXECUTIVO
+Objetivo:
+
+Transformar em produto enterprise.
+
+Stack
+
+Frontend:
+
+Next.js
+React Flow
+Tailwind
+
+Backend:
+
+FastAPI
+Painéis
+Painel 1
+Semantic Risk Score
+Painel 2
+Dependency Graph
+Painel 3
+Attention Heatmap
+Painel 4
+Vulnerability Timeline
+7. CLI PROFISSIONAL
+
+Hoje sua CLI está correta tecnicamente.
+Mas pode virar MUITO mais forte.
+
+Melhorias
+Output JSON
+--json
+Exportação
+--export-html
+--export-pdf
+--export-graph
+Integração CI/CD
+sada scan src/
+8. DEMONSTRAÇÃO DEFINITIVA
+Cenário ideal
+
+Você precisa de uma demo onde:
+
+existe um fluxo semântico escondido
+Sonar não detecta
+SADA detecta
+o heatmap mostra
+o grafo explica
+o threshold dinâmico destaca
+
+Essa demo vale mais que 100 slides.
+
+ROADMAP EXECUTIVO
+Sprint 1 — Infraestrutura
+benchmark runner
+exportadores
+persistência
+coleta de métricas
+Sprint 2 — Dataset
+geração
+rotulagem
+automação
+Sprint 3 — Benchmarking
+Sonar
+Semgrep
+Bandit
+CodeQL
+Sprint 4 — Visualização
+heatmaps
+grafos
+timeline
+Sprint 5 — Produto
+dashboard
+API
+CI/CD
+plugin IDE
+Objetivo Final
+
+Você não está construindo apenas:
+
+“um scanner com IA”.
+
+Você está caminhando para:
+
+uma camada de inteligência semântica interpretável para engenharia de software.
+
+Esse posicionamento muda completamente:
+
+o valor técnico
+o valor acadêmico
+o valor comercial
+o potencial de publicação
+o potencial enterprise
+
+E honestamente:
+o SADA já nasceu muito mais próximo de uma arquitetura de pesquisa séria do que da maioria dos “AI code analyzers” que aparecem hoje.

@@ -1,0 +1,34 @@
+{
+  "name": "sada-semantic-analyzer",
+  "displayName": "SADA Semantic Analyzer",
+  "description": "Analise semantica de codigo via SADA (CLI) no VS Code.",
+  "version": "0.1.0",
+  "publisher": "sada",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Linters"
+  ],
+  "activationEvents": [
+    "onCommand:sada.analyzeFile"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "sada.analyzeFile",
+        "title": "SADA: Analisar arquivo atual"
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/vscode": "^1.80.0",
+    "typescript": "^5.0.0"
+  }
+}

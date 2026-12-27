@@ -1,0 +1,84 @@
+{
+  "versao_schema": "1.0",
+  "arquivo_alvo": "payment_processor.py",
+  "metodo_pooling": "entropy",
+  "threshold_dinamico": 0.0084,
+  "tokens": [
+    {"index": 0, "texto": "def", "tipo": "control"},
+    {"index": 1, "texto": "processar", "tipo": "code"}
+  ],
+  "ast_mapeamento": {
+    "valor_pedido": {
+      "tokens_indices": [10, 11],
+      "tipo": "parameter",
+      "start_byte": 24,
+      "end_byte": 36
+    },
+    "taxa_adesao": {
+      "tokens_indices": [15, 16],
+      "tipo": "parameter",
+      "start_byte": 38,
+      "end_byte": 49
+    },
+    "calculo_intermediario": {
+      "tokens_indices": [22, 23],
+      "tipo": "variable",
+      "start_byte": 56,
+      "end_byte": 77
+    },
+    "total_final": {
+      "tokens_indices": [32, 33],
+      "tipo": "variable",
+      "start_byte": 110,
+      "end_byte": 121
+    }
+  },
+  "grafo": {
+    "nos": [
+      {"id": "valor_pedido", "tipo": "parameter"},
+      {"id": "taxa_adesao", "tipo": "parameter"},
+      {"id": "calculo_intermediario", "tipo": "variable"},
+      {"id": "total_final", "tipo": "variable"}
+    ],
+    "arestas": [
+      {"origem": "valor_pedido", "destino": "calculo_intermediario", "peso": 0.0152, "alerta": true},
+      {"origem": "taxa_adesao", "destino": "calculo_intermediario", "peso": 0.0071, "alerta": false},
+      {"origem": "calculo_intermediario", "destino": "total_final", "peso": 0.0189, "alerta": true},
+      {"origem": "valor_pedido", "destino": "total_final", "peso": 0.0095, "alerta": true}
+    ]
+  },
+  "alertas": [
+    {
+      "camada": 10,
+      "origem": "valor_pedido",
+      "destino": "calculo_intermediario",
+      "peso_atencao": 0.0152,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 11,
+      "origem": "calculo_intermediario",
+      "destino": "total_final",
+      "peso_atencao": 0.0189,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 12,
+      "origem": "valor_pedido",
+      "destino": "total_final",
+      "peso_atencao": 0.0095,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    }
+  ],
+  "metricas_adicionais": {
+    "num_nos": 4,
+    "num_arestas": 4,
+    "densidade": 0.3333,
+    "centralidade_pagerank": {
+      "valor_pedido": 0.125,
+      "taxa_adesao": 0.125,
+      "calculo_intermediario": 0.35,
+      "total_final": 0.40
+    }
+  }
+}

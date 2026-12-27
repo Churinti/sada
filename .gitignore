@@ -1,0 +1,21 @@
+# Caches e artefatos gerados
+.cache/
+*.sarif
+baseline_*.json
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# Node / VS Code extension
+vscode-extension/node_modules/
+vscode-extension/out/
+.vscode/
+
+# Backups e arquivos locais
+*.rar
+.sada_fastpath.json
+README - Copia.md

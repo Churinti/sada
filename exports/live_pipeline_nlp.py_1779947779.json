@@ -1,0 +1,7566 @@
+{
+  "versao_schema": "1.0",
+  "arquivo_alvo": "pipeline_nlp.py",
+  "metodo_pooling": "entropy",
+  "threshold_dinamico": 0.00025349357544439464,
+  "tokens": [
+    {
+      "index": 0,
+      "texto": "<s>",
+      "tipo": "control"
+    },
+    {
+      "index": 1,
+      "texto": "Ċ",
+      "tipo": "code"
+    },
+    {
+      "index": 2,
+      "texto": "def",
+      "tipo": "code"
+    },
+    {
+      "index": 3,
+      "texto": "Ġtoken",
+      "tipo": "code"
+    },
+    {
+      "index": 4,
+      "texto": "iz",
+      "tipo": "code"
+    },
+    {
+      "index": 5,
+      "texto": "ar",
+      "tipo": "code"
+    },
+    {
+      "index": 6,
+      "texto": "_",
+      "tipo": "code"
+    },
+    {
+      "index": 7,
+      "texto": "text",
+      "tipo": "code"
+    },
+    {
+      "index": 8,
+      "texto": "o",
+      "tipo": "code"
+    },
+    {
+      "index": 9,
+      "texto": "(",
+      "tipo": "code"
+    },
+    {
+      "index": 10,
+      "texto": "text",
+      "tipo": "code"
+    },
+    {
+      "index": 11,
+      "texto": "o",
+      "tipo": "code"
+    },
+    {
+      "index": 12,
+      "texto": "):",
+      "tipo": "code"
+    },
+    {
+      "index": 13,
+      "texto": "Ċ",
+      "tipo": "code"
+    },
+    {
+      "index": 14,
+      "texto": "Ġ",
+      "tipo": "code"
+    },
+    {
+      "index": 15,
+      "texto": "Ġ",
+      "tipo": "code"
+    },
+    {
+      "index": 16,
+      "texto": "Ġ",
+      "tipo": "code"
+    },
+    {
+      "index": 17,
+      "texto": "Ġtokens",
+      "tipo": "code"
+    },
+    {
+      "index": 18,
+      "texto": "Ġ=",
+      "tipo": "code"
+    },
+    {
+      "index": 19,
+      "texto": "Ġtext",
+      "tipo": "code"
+    },
+    {
+      "index": 20,
+      "texto": "o",
+      "tipo": "code"
+    },
+    {
+      "index": 21,
+      "texto": ".",
+      "tipo": "code"
+    },
+    {
+      "index": 22,
+      "texto": "lower",
+      "tipo": "code"
+    },
+    {
+      "index": 23,
+      "texto": "().",
+      "tipo": "code"
+    },
+    {
+      "index": 24,
+      "texto": "split",
+      "tipo": "code"
+    },
+    {
+      "index": 25,
+      "texto": "()",
+      "tipo": "code"
+    },
+    {
+      "index": 26,
+      "texto": "Ċ",
+      "tipo": "code"
+    },
+    {
+      "index": 27,
+      "texto": "Ġ",
+      "tipo": "code"
+    },
+    {
+      "index": 28,
+      "texto": "Ġ",
+      "tipo": "code"
+    },
+    {
+      "index": 29,
+      "texto": "Ġ",
+      "tipo": "code"
+    },
+    {
+      "index": 30,
+      "texto": "Ġreturn",
+      "tipo": "code"
+    },
+    {
+      "index": 31,
+      "texto": "Ġ[",
+      "tipo": "code"
+    },
+    {
+      "index": 32,
+      "texto": "t",
+      "tipo": "code"
+    },
+    {
+      "index": 33,
+      "texto": ".",
+      "tipo": "code"
+    },
+    {
+      "index": 34,
+      "texto": "strip",
+      "tipo": "code"
+    },
+    {
+      "index": 35,
+      "texto": "('",
+      "tipo": "code"
+    },
+    {
+      "index": 36,
+      "texto": ".,",
+      "tipo": "code"
+    },
+    {
+      "index": 37,
+      "texto": "!",
+      "tipo": "code"
+    },
+    {
+      "index": 38,
+      "texto": "?'",
+      "tipo": "code"
+    },
+    {
+      "index": 39,
+      "texto": ")",
+      "tipo": "code"
+    },
+    {
+      "index": 40,
+      "texto": "Ġfor",
+      "tipo": "code"
+    },
+    {
+      "index": 41,
+      "texto": "Ġt",
+      "tipo": "code"
+    },
+    {
+      "index": 42,
+      "texto": "Ġin",
+      "tipo": "code"
+    },
+    {
+      "index": 43,
+      "texto": "Ġtokens",
+      "tipo": "code"
+    },
+    {
+      "index": 44,
+      "texto": "Ġif",
+      "tipo": "code"
+    },
+    {
+      "index": 45,
+      "texto": "Ġlen",
+      "tipo": "code"
+    },
+    {
+      "index": 46,
+      "texto": "(",
+      "tipo": "code"
+    },
+    {
+      "index": 47,
+      "texto": "t",
+      "tipo": "code"
+    },
+    {
+      "index": 48,
+      "texto": ")",
+      "tipo": "code"
+    },
+    {
+      "index": 49,
+      "texto": "Ġ>",
+      "tipo": "code"
+    },
+    {
+      "index": 50,
+      "texto": "Ġ2",
+      "tipo": "code"
+    },
+    {
+      "index": 51,
+      "texto": "]",
+      "tipo": "code"
+    },
+    {
+      "index": 52,
+      "texto": "Ċ",
+      "tipo": "code"
+    },
+    {
+      "index": 53,
+      "texto": "Ċ",
+      "tipo": "code"
+    },
+    {
+      "index": 54,
+      "texto": "def",
+      "tipo": "code"
+    },
+    {
+      "index": 55,
+      "texto": "Ġcal",
+      "tipo": "code"
+    },
+    {
+      "index": 56,
+      "texto": "cular",
+      "tipo": "code"
+    },
+    {
+      "index": 57,
+      "texto": "_",
+      "tipo": "code"
+    },
+    {
+      "index": 58,
+      "texto": "f",
+      "tipo": "code"
+    },
+    {
+      "index": 59,
+      "texto": "requ",
+      "tipo": "code"
+    },
+    {
+      "index": 60,
+      "texto": "encia",
+      "tipo": "code"
+    },
+    {
+      "index": 61,
+      "texto": "(",
+      "tipo": "code"
+    },
+    {
+      "index": 62,
+      "texto": "t",
+      "tipo": "code"
+    },
+    {
+      "index": 63,
+      "texto": "ok",
+      "tipo": "code"
+    },
+    {
+      "index": 64,
+      "texto": "ens",
+      "tipo": "code"
+    },
+    {
+      "index": 65,
+      "texto": "):",
+      "tipo": "code"
+    },
+    {
+      "index": 66,
+      "texto": "Ċ",
+      "tipo": "code"
+    },
+    {
+      "index": 67,
+      "texto": "Ġ",
+      "tipo": "code"
+    },
+    {
+      "index": 68,
+      "texto": "Ġ",
+      "tipo": "code"
+    },
+    {
+      "index": 69,
+      "texto": "Ġ",
+      "tipo": "code"
+    },
+    {
+      "index": 70,
+      "texto": "Ġfre",
+      "tipo": "code"
+    },
+    {
+      "index": 71,
+      "texto": "q",
+      "tipo": "code"
+    },
+    {
+      "index": 72,
+      "texto": "Ġ=",
+      "tipo": "code"
+    },
+    {
+      "index": 73,
+      "texto": "Ġ{}",
+      "tipo": "code"
+    },
+    {
+      "index": 74,
+      "texto": "Ċ",
+      "tipo": "code"
+    },
+    {
+      "index": 75,
+      "texto": "Ġ",
+      "tipo": "code"
+    },
+    {
+      "index": 76,
+      "texto": "Ġ",
+      "tipo": "code"
+    },
+    {
+      "index": 77,
+      "texto": "Ġ",
+      "tipo": "code"
+    },
+    {
+      "index": 78,
+      "texto": "Ġfor",
+      "tipo": "code"
+    },
+    {
+      "index": 79,
+      "texto": "Ġtoken",
+      "tipo": "code"
+    },
+    {
+      "index": 80,
+      "texto": "Ġin",
+      "tipo": "code"
+    },
+    {
+      "index": 81,
+      "texto": "Ġtokens",
+      "tipo": "code"
+    },
+    {
+      "index": 82,
+      "texto": ":",
+      "tipo": "code"
+    },
+    {
+      "index": 83,
+      "texto": "Ċ",
+      "tipo": "code"
+    },
+    {
+      "index": 84,
+      "texto": "Ġ",
+      "tipo": "code"
+    },
+    {
+      "index": 85,
+      "texto": "Ġ",
+      "tipo": "code"
+    },
+    {
+      "index": 86,
+      "texto": "Ġ",
+      "tipo": "code"
+    },
+    {
+      "index": 87,
+      "texto": "Ġ",
+      "tipo": "code"
+    },
+    {
+      "index": 88,
+      "texto": "Ġ",
+      "tipo": "code"
+    },
+    {
+      "index": 89,
+      "texto": "Ġ",
+      "tipo": "code"
+    },
+    {
+      "index": 90,
+      "texto": "Ġ",
+      "tipo": "code"
+    },
+    {
+      "index": 91,
+      "texto": "Ġfre",
+      "tipo": "code"
+    },
+    {
+      "index": 92,
+      "texto": "q",
+      "tipo": "code"
+    },
+    {
+      "index": 93,
+      "texto": "[",
+      "tipo": "code"
+    },
+    {
+      "index": 94,
+      "texto": "token",
+      "tipo": "code"
+    },
+    {
+      "index": 95,
+      "texto": "]",
+      "tipo": "code"
+    },
+    {
+      "index": 96,
+      "texto": "Ġ=",
+      "tipo": "code"
+    },
+    {
+      "index": 97,
+      "texto": "Ġfre",
+      "tipo": "code"
+    },
+    {
+      "index": 98,
+      "texto": "q",
+      "tipo": "code"
+    },
+    {
+      "index": 99,
+      "texto": ".",
+      "tipo": "code"
+    },
+    {
+      "index": 100,
+      "texto": "get",
+      "tipo": "code"
+    },
+    {
+      "index": 101,
+      "texto": "(",
+      "tipo": "code"
+    },
+    {
+      "index": 102,
+      "texto": "token",
+      "tipo": "code"
+    },
+    {
+      "index": 103,
+      "texto": ",",
+      "tipo": "code"
+    },
+    {
+      "index": 104,
+      "texto": "Ġ0",
+      "tipo": "code"
+    },
+    {
+      "index": 105,
+      "texto": ")",
+      "tipo": "code"
+    },
+    {
+      "index": 106,
+      "texto": "Ġ+",
+      "tipo": "code"
+    },
+    {
+      "index": 107,
+      "texto": "Ġ1",
+      "tipo": "code"
+    },
+    {
+      "index": 108,
+      "texto": "Ċ",
+      "tipo": "code"
+    },
+    {
+      "index": 109,
+      "texto": "Ġ",
+      "tipo": "code"
+    },
+    {
+      "index": 110,
+      "texto": "Ġ",
+      "tipo": "code"
+    },
+    {
+      "index": 111,
+      "texto": "Ġ",
+      "tipo": "code"
+    },
+    {
+      "index": 112,
+      "texto": "Ġreturn",
+      "tipo": "code"
+    },
+    {
+      "index": 113,
+      "texto": "Ġfre",
+      "tipo": "code"
+    },
+    {
+      "index": 114,
+      "texto": "q",
+      "tipo": "code"
+    },
+    {
+      "index": 115,
+      "texto": "Ċ",
+      "tipo": "code"
+    },
+    {
+      "index": 116,
+      "texto": "Ċ",
+      "tipo": "code"
+    },
+    {
+      "index": 117,
+      "texto": "def",
+      "tipo": "code"
+    },
+    {
+      "index": 118,
+      "texto": "Ġnormal",
+      "tipo": "code"
+    },
+    {
+      "index": 119,
+      "texto": "iz",
+      "tipo": "code"
+    },
+    {
+      "index": 120,
+      "texto": "ar",
+      "tipo": "code"
+    },
+    {
+      "index": 121,
+      "texto": "_",
+      "tipo": "code"
+    },
+    {
+      "index": 122,
+      "texto": "f",
+      "tipo": "code"
+    },
+    {
+      "index": 123,
+      "texto": "requ",
+      "tipo": "code"
+    },
+    {
+      "index": 124,
+      "texto": "encia",
+      "tipo": "code"
+    },
+    {
+      "index": 125,
+      "texto": "(",
+      "tipo": "code"
+    },
+    {
+      "index": 126,
+      "texto": "fre",
+      "tipo": "code"
+    },
+    {
+      "index": 127,
+      "texto": "q",
+      "tipo": "code"
+    },
+    {
+      "index": 128,
+      "texto": "):",
+      "tipo": "code"
+    },
+    {
+      "index": 129,
+      "texto": "Ċ",
+      "tipo": "code"
+    },
+    {
+      "index": 130,
+      "texto": "Ġ",
+      "tipo": "code"
+    },
+    {
+      "index": 131,
+      "texto": "Ġ",
+      "tipo": "code"
+    },
+    {
+      "index": 132,
+      "texto": "Ġ",
+      "tipo": "code"
+    },
+    {
+      "index": 133,
+      "texto": "Ġtotal",
+      "tipo": "code"
+    },
+    {
+      "index": 134,
+      "texto": "Ġ=",
+      "tipo": "code"
+    },
+    {
+      "index": 135,
+      "texto": "Ġsum",
+      "tipo": "code"
+    },
+    {
+      "index": 136,
+      "texto": "(",
+      "tipo": "code"
+    },
+    {
+      "index": 137,
+      "texto": "fre",
+      "tipo": "code"
+    },
+    {
+      "index": 138,
+      "texto": "q",
+      "tipo": "code"
+    },
+    {
+      "index": 139,
+      "texto": ".",
+      "tipo": "code"
+    },
+    {
+      "index": 140,
+      "texto": "values",
+      "tipo": "code"
+    },
+    {
+      "index": 141,
+      "texto": "())",
+      "tipo": "code"
+    },
+    {
+      "index": 142,
+      "texto": "Ċ",
+      "tipo": "code"
+    },
+    {
+      "index": 143,
+      "texto": "Ġ",
+      "tipo": "code"
+    },
+    {
+      "index": 144,
+      "texto": "Ġ",
+      "tipo": "code"
+    },
+    {
+      "index": 145,
+      "texto": "Ġ",
+      "tipo": "code"
+    },
+    {
+      "index": 146,
+      "texto": "Ġreturn",
+      "tipo": "code"
+    },
+    {
+      "index": 147,
+      "texto": "Ġ{",
+      "tipo": "code"
+    },
+    {
+      "index": 148,
+      "texto": "k",
+      "tipo": "code"
+    },
+    {
+      "index": 149,
+      "texto": ":",
+      "tipo": "code"
+    },
+    {
+      "index": 150,
+      "texto": "Ġv",
+      "tipo": "code"
+    },
+    {
+      "index": 151,
+      "texto": "Ġ/",
+      "tipo": "code"
+    },
+    {
+      "index": 152,
+      "texto": "Ġtotal",
+      "tipo": "code"
+    },
+    {
+      "index": 153,
+      "texto": "Ġfor",
+      "tipo": "code"
+    },
+    {
+      "index": 154,
+      "texto": "Ġk",
+      "tipo": "code"
+    },
+    {
+      "index": 155,
+      "texto": ",",
+      "tipo": "code"
+    },
+    {
+      "index": 156,
+      "texto": "Ġv",
+      "tipo": "code"
+    },
+    {
+      "index": 157,
+      "texto": "Ġin",
+      "tipo": "code"
+    },
+    {
+      "index": 158,
+      "texto": "Ġfre",
+      "tipo": "code"
+    },
+    {
+      "index": 159,
+      "texto": "q",
+      "tipo": "code"
+    },
+    {
+      "index": 160,
+      "texto": ".",
+      "tipo": "code"
+    },
+    {
+      "index": 161,
+      "texto": "items",
+      "tipo": "code"
+    },
+    {
+      "index": 162,
+      "texto": "()",
+      "tipo": "code"
+    },
+    {
+      "index": 163,
+      "texto": "}",
+      "tipo": "code"
+    },
+    {
+      "index": 164,
+      "texto": "Ċ",
+      "tipo": "code"
+    },
+    {
+      "index": 165,
+      "texto": "Ċ",
+      "tipo": "code"
+    },
+    {
+      "index": 166,
+      "texto": "def",
+      "tipo": "code"
+    },
+    {
+      "index": 167,
+      "texto": "Ġpipeline",
+      "tipo": "code"
+    },
+    {
+      "index": 168,
+      "texto": "_",
+      "tipo": "code"
+    },
+    {
+      "index": 169,
+      "texto": "bag",
+      "tipo": "code"
+    },
+    {
+      "index": 170,
+      "texto": "_",
+      "tipo": "code"
+    },
+    {
+      "index": 171,
+      "texto": "of",
+      "tipo": "code"
+    },
+    {
+      "index": 172,
+      "texto": "_",
+      "tipo": "code"
+    },
+    {
+      "index": 173,
+      "texto": "words",
+      "tipo": "code"
+    },
+    {
+      "index": 174,
+      "texto": "(",
+      "tipo": "code"
+    },
+    {
+      "index": 175,
+      "texto": "text",
+      "tipo": "code"
+    },
+    {
+      "index": 176,
+      "texto": "o",
+      "tipo": "code"
+    },
+    {
+      "index": 177,
+      "texto": "):",
+      "tipo": "code"
+    },
+    {
+      "index": 178,
+      "texto": "Ċ",
+      "tipo": "code"
+    },
+    {
+      "index": 179,
+      "texto": "Ġ",
+      "tipo": "code"
+    },
+    {
+      "index": 180,
+      "texto": "Ġ",
+      "tipo": "code"
+    },
+    {
+      "index": 181,
+      "texto": "Ġ",
+      "tipo": "code"
+    },
+    {
+      "index": 182,
+      "texto": "Ġtokens",
+      "tipo": "code"
+    },
+    {
+      "index": 183,
+      "texto": "Ġ=",
+      "tipo": "code"
+    },
+    {
+      "index": 184,
+      "texto": "Ġtoken",
+      "tipo": "code"
+    },
+    {
+      "index": 185,
+      "texto": "iz",
+      "tipo": "code"
+    },
+    {
+      "index": 186,
+      "texto": "ar",
+      "tipo": "code"
+    },
+    {
+      "index": 187,
+      "texto": "_",
+      "tipo": "code"
+    },
+    {
+      "index": 188,
+      "texto": "text",
+      "tipo": "code"
+    },
+    {
+      "index": 189,
+      "texto": "o",
+      "tipo": "code"
+    },
+    {
+      "index": 190,
+      "texto": "(",
+      "tipo": "code"
+    },
+    {
+      "index": 191,
+      "texto": "text",
+      "tipo": "code"
+    },
+    {
+      "index": 192,
+      "texto": "o",
+      "tipo": "code"
+    },
+    {
+      "index": 193,
+      "texto": ")",
+      "tipo": "code"
+    },
+    {
+      "index": 194,
+      "texto": "Ċ",
+      "tipo": "code"
+    },
+    {
+      "index": 195,
+      "texto": "Ġ",
+      "tipo": "code"
+    },
+    {
+      "index": 196,
+      "texto": "Ġ",
+      "tipo": "code"
+    },
+    {
+      "index": 197,
+      "texto": "Ġ",
+      "tipo": "code"
+    },
+    {
+      "index": 198,
+      "texto": "Ġfre",
+      "tipo": "code"
+    },
+    {
+      "index": 199,
+      "texto": "q",
+      "tipo": "code"
+    },
+    {
+      "index": 200,
+      "texto": "Ġ=",
+      "tipo": "code"
+    },
+    {
+      "index": 201,
+      "texto": "Ġcal",
+      "tipo": "code"
+    },
+    {
+      "index": 202,
+      "texto": "cular",
+      "tipo": "code"
+    },
+    {
+      "index": 203,
+      "texto": "_",
+      "tipo": "code"
+    },
+    {
+      "index": 204,
+      "texto": "f",
+      "tipo": "code"
+    },
+    {
+      "index": 205,
+      "texto": "requ",
+      "tipo": "code"
+    },
+    {
+      "index": 206,
+      "texto": "encia",
+      "tipo": "code"
+    },
+    {
+      "index": 207,
+      "texto": "(",
+      "tipo": "code"
+    },
+    {
+      "index": 208,
+      "texto": "t",
+      "tipo": "code"
+    },
+    {
+      "index": 209,
+      "texto": "ok",
+      "tipo": "code"
+    },
+    {
+      "index": 210,
+      "texto": "ens",
+      "tipo": "code"
+    },
+    {
+      "index": 211,
+      "texto": ")",
+      "tipo": "code"
+    },
+    {
+      "index": 212,
+      "texto": "Ċ",
+      "tipo": "code"
+    },
+    {
+      "index": 213,
+      "texto": "Ġ",
+      "tipo": "code"
+    },
+    {
+      "index": 214,
+      "texto": "Ġ",
+      "tipo": "code"
+    },
+    {
+      "index": 215,
+      "texto": "Ġ",
+      "tipo": "code"
+    },
+    {
+      "index": 216,
+      "texto": "Ġreturn",
+      "tipo": "code"
+    },
+    {
+      "index": 217,
+      "texto": "Ġnormal",
+      "tipo": "code"
+    },
+    {
+      "index": 218,
+      "texto": "iz",
+      "tipo": "code"
+    },
+    {
+      "index": 219,
+      "texto": "ar",
+      "tipo": "code"
+    },
+    {
+      "index": 220,
+      "texto": "_",
+      "tipo": "code"
+    },
+    {
+      "index": 221,
+      "texto": "f",
+      "tipo": "code"
+    },
+    {
+      "index": 222,
+      "texto": "requ",
+      "tipo": "code"
+    },
+    {
+      "index": 223,
+      "texto": "encia",
+      "tipo": "code"
+    },
+    {
+      "index": 224,
+      "texto": "(",
+      "tipo": "code"
+    },
+    {
+      "index": 225,
+      "texto": "fre",
+      "tipo": "code"
+    },
+    {
+      "index": 226,
+      "texto": "q",
+      "tipo": "code"
+    },
+    {
+      "index": 227,
+      "texto": ")",
+      "tipo": "code"
+    },
+    {
+      "index": 228,
+      "texto": "Ċ",
+      "tipo": "code"
+    },
+    {
+      "index": 229,
+      "texto": "Ċ",
+      "tipo": "code"
+    },
+    {
+      "index": 230,
+      "texto": "def",
+      "tipo": "code"
+    },
+    {
+      "index": 231,
+      "texto": "Ġsimilar",
+      "tipo": "code"
+    },
+    {
+      "index": 232,
+      "texto": "id",
+      "tipo": "code"
+    },
+    {
+      "index": 233,
+      "texto": "ade",
+      "tipo": "code"
+    },
+    {
+      "index": 234,
+      "texto": "_",
+      "tipo": "code"
+    },
+    {
+      "index": 235,
+      "texto": "c",
+      "tipo": "code"
+    },
+    {
+      "index": 236,
+      "texto": "oss",
+      "tipo": "code"
+    },
+    {
+      "index": 237,
+      "texto": "eno",
+      "tipo": "code"
+    },
+    {
+      "index": 238,
+      "texto": "(",
+      "tipo": "code"
+    },
+    {
+      "index": 239,
+      "texto": "vec",
+      "tipo": "code"
+    },
+    {
+      "index": 240,
+      "texto": "_",
+      "tipo": "code"
+    },
+    {
+      "index": 241,
+      "texto": "a",
+      "tipo": "code"
+    },
+    {
+      "index": 242,
+      "texto": ",",
+      "tipo": "code"
+    },
+    {
+      "index": 243,
+      "texto": "Ġvec",
+      "tipo": "code"
+    },
+    {
+      "index": 244,
+      "texto": "_",
+      "tipo": "code"
+    },
+    {
+      "index": 245,
+      "texto": "b",
+      "tipo": "code"
+    },
+    {
+      "index": 246,
+      "texto": "):",
+      "tipo": "code"
+    },
+    {
+      "index": 247,
+      "texto": "Ċ",
+      "tipo": "code"
+    },
+    {
+      "index": 248,
+      "texto": "Ġ",
+      "tipo": "code"
+    },
+    {
+      "index": 249,
+      "texto": "Ġ",
+      "tipo": "code"
+    },
+    {
+      "index": 250,
+      "texto": "Ġ",
+      "tipo": "code"
+    },
+    {
+      "index": 251,
+      "texto": "Ġch",
+      "tipo": "code"
+    },
+    {
+      "index": 252,
+      "texto": "aves",
+      "tipo": "code"
+    },
+    {
+      "index": 253,
+      "texto": "Ġ=",
+      "tipo": "code"
+    },
+    {
+      "index": 254,
+      "texto": "Ġset",
+      "tipo": "code"
+    },
+    {
+      "index": 255,
+      "texto": "(",
+      "tipo": "code"
+    },
+    {
+      "index": 256,
+      "texto": "vec",
+      "tipo": "code"
+    },
+    {
+      "index": 257,
+      "texto": "_",
+      "tipo": "code"
+    },
+    {
+      "index": 258,
+      "texto": "a",
+      "tipo": "code"
+    },
+    {
+      "index": 259,
+      "texto": ")",
+      "tipo": "code"
+    },
+    {
+      "index": 260,
+      "texto": "Ġ|",
+      "tipo": "code"
+    },
+    {
+      "index": 261,
+      "texto": "Ġset",
+      "tipo": "code"
+    },
+    {
+      "index": 262,
+      "texto": "(",
+      "tipo": "code"
+    },
+    {
+      "index": 263,
+      "texto": "vec",
+      "tipo": "code"
+    },
+    {
+      "index": 264,
+      "texto": "_",
+      "tipo": "code"
+    },
+    {
+      "index": 265,
+      "texto": "b",
+      "tipo": "code"
+    },
+    {
+      "index": 266,
+      "texto": ")",
+      "tipo": "code"
+    },
+    {
+      "index": 267,
+      "texto": "Ċ",
+      "tipo": "code"
+    },
+    {
+      "index": 268,
+      "texto": "Ġ",
+      "tipo": "code"
+    },
+    {
+      "index": 269,
+      "texto": "Ġ",
+      "tipo": "code"
+    },
+    {
+      "index": 270,
+      "texto": "Ġ",
+      "tipo": "code"
+    },
+    {
+      "index": 271,
+      "texto": "Ġdot",
+      "tipo": "code"
+    },
+    {
+      "index": 272,
+      "texto": "Ġ=",
+      "tipo": "code"
+    },
+    {
+      "index": 273,
+      "texto": "Ġsum",
+      "tipo": "code"
+    },
+    {
+      "index": 274,
+      "texto": "(",
+      "tipo": "code"
+    },
+    {
+      "index": 275,
+      "texto": "vec",
+      "tipo": "code"
+    },
+    {
+      "index": 276,
+      "texto": "_",
+      "tipo": "code"
+    },
+    {
+      "index": 277,
+      "texto": "a",
+      "tipo": "code"
+    },
+    {
+      "index": 278,
+      "texto": ".",
+      "tipo": "code"
+    },
+    {
+      "index": 279,
+      "texto": "get",
+      "tipo": "code"
+    },
+    {
+      "index": 280,
+      "texto": "(",
+      "tipo": "code"
+    },
+    {
+      "index": 281,
+      "texto": "k",
+      "tipo": "code"
+    },
+    {
+      "index": 282,
+      "texto": ",",
+      "tipo": "code"
+    },
+    {
+      "index": 283,
+      "texto": "Ġ0",
+      "tipo": "code"
+    },
+    {
+      "index": 284,
+      "texto": ")",
+      "tipo": "code"
+    },
+    {
+      "index": 285,
+      "texto": "Ġ*",
+      "tipo": "code"
+    },
+    {
+      "index": 286,
+      "texto": "Ġvec",
+      "tipo": "code"
+    },
+    {
+      "index": 287,
+      "texto": "_",
+      "tipo": "code"
+    },
+    {
+      "index": 288,
+      "texto": "b",
+      "tipo": "code"
+    },
+    {
+      "index": 289,
+      "texto": ".",
+      "tipo": "code"
+    },
+    {
+      "index": 290,
+      "texto": "get",
+      "tipo": "code"
+    },
+    {
+      "index": 291,
+      "texto": "(",
+      "tipo": "code"
+    },
+    {
+      "index": 292,
+      "texto": "k",
+      "tipo": "code"
+    },
+    {
+      "index": 293,
+      "texto": ",",
+      "tipo": "code"
+    },
+    {
+      "index": 294,
+      "texto": "Ġ0",
+      "tipo": "code"
+    },
+    {
+      "index": 295,
+      "texto": ")",
+      "tipo": "code"
+    },
+    {
+      "index": 296,
+      "texto": "Ġfor",
+      "tipo": "code"
+    },
+    {
+      "index": 297,
+      "texto": "Ġk",
+      "tipo": "code"
+    },
+    {
+      "index": 298,
+      "texto": "Ġin",
+      "tipo": "code"
+    },
+    {
+      "index": 299,
+      "texto": "Ġch",
+      "tipo": "code"
+    },
+    {
+      "index": 300,
+      "texto": "aves",
+      "tipo": "code"
+    },
+    {
+      "index": 301,
+      "texto": ")",
+      "tipo": "code"
+    },
+    {
+      "index": 302,
+      "texto": "Ċ",
+      "tipo": "code"
+    },
+    {
+      "index": 303,
+      "texto": "Ġ",
+      "tipo": "code"
+    },
+    {
+      "index": 304,
+      "texto": "Ġ",
+      "tipo": "code"
+    },
+    {
+      "index": 305,
+      "texto": "Ġ",
+      "tipo": "code"
+    },
+    {
+      "index": 306,
+      "texto": "Ġmag",
+      "tipo": "code"
+    },
+    {
+      "index": 307,
+      "texto": "_",
+      "tipo": "code"
+    },
+    {
+      "index": 308,
+      "texto": "a",
+      "tipo": "code"
+    },
+    {
+      "index": 309,
+      "texto": "Ġ=",
+      "tipo": "code"
+    },
+    {
+      "index": 310,
+      "texto": "Ġsum",
+      "tipo": "code"
+    },
+    {
+      "index": 311,
+      "texto": "(",
+      "tipo": "code"
+    },
+    {
+      "index": 312,
+      "texto": "v",
+      "tipo": "code"
+    },
+    {
+      "index": 313,
+      "texto": "**",
+      "tipo": "code"
+    },
+    {
+      "index": 314,
+      "texto": "2",
+      "tipo": "code"
+    },
+    {
+      "index": 315,
+      "texto": "Ġfor",
+      "tipo": "code"
+    },
+    {
+      "index": 316,
+      "texto": "Ġv",
+      "tipo": "code"
+    },
+    {
+      "index": 317,
+      "texto": "Ġin",
+      "tipo": "code"
+    },
+    {
+      "index": 318,
+      "texto": "Ġvec",
+      "tipo": "code"
+    },
+    {
+      "index": 319,
+      "texto": "_",
+      "tipo": "code"
+    },
+    {
+      "index": 320,
+      "texto": "a",
+      "tipo": "code"
+    },
+    {
+      "index": 321,
+      "texto": ".",
+      "tipo": "code"
+    },
+    {
+      "index": 322,
+      "texto": "values",
+      "tipo": "code"
+    },
+    {
+      "index": 323,
+      "texto": "())",
+      "tipo": "code"
+    },
+    {
+      "index": 324,
+      "texto": "Ġ**",
+      "tipo": "code"
+    },
+    {
+      "index": 325,
+      "texto": "Ġ0",
+      "tipo": "code"
+    },
+    {
+      "index": 326,
+      "texto": ".",
+      "tipo": "code"
+    },
+    {
+      "index": 327,
+      "texto": "5",
+      "tipo": "code"
+    },
+    {
+      "index": 328,
+      "texto": "Ċ",
+      "tipo": "code"
+    },
+    {
+      "index": 329,
+      "texto": "Ġ",
+      "tipo": "code"
+    },
+    {
+      "index": 330,
+      "texto": "Ġ",
+      "tipo": "code"
+    },
+    {
+      "index": 331,
+      "texto": "Ġ",
+      "tipo": "code"
+    },
+    {
+      "index": 332,
+      "texto": "Ġmag",
+      "tipo": "code"
+    },
+    {
+      "index": 333,
+      "texto": "_",
+      "tipo": "code"
+    },
+    {
+      "index": 334,
+      "texto": "b",
+      "tipo": "code"
+    },
+    {
+      "index": 335,
+      "texto": "Ġ=",
+      "tipo": "code"
+    },
+    {
+      "index": 336,
+      "texto": "Ġsum",
+      "tipo": "code"
+    },
+    {
+      "index": 337,
+      "texto": "(",
+      "tipo": "code"
+    },
+    {
+      "index": 338,
+      "texto": "v",
+      "tipo": "code"
+    },
+    {
+      "index": 339,
+      "texto": "**",
+      "tipo": "code"
+    },
+    {
+      "index": 340,
+      "texto": "2",
+      "tipo": "code"
+    },
+    {
+      "index": 341,
+      "texto": "Ġfor",
+      "tipo": "code"
+    },
+    {
+      "index": 342,
+      "texto": "Ġv",
+      "tipo": "code"
+    },
+    {
+      "index": 343,
+      "texto": "Ġin",
+      "tipo": "code"
+    },
+    {
+      "index": 344,
+      "texto": "Ġvec",
+      "tipo": "code"
+    },
+    {
+      "index": 345,
+      "texto": "_",
+      "tipo": "code"
+    },
+    {
+      "index": 346,
+      "texto": "b",
+      "tipo": "code"
+    },
+    {
+      "index": 347,
+      "texto": ".",
+      "tipo": "code"
+    },
+    {
+      "index": 348,
+      "texto": "values",
+      "tipo": "code"
+    },
+    {
+      "index": 349,
+      "texto": "())",
+      "tipo": "code"
+    },
+    {
+      "index": 350,
+      "texto": "Ġ**",
+      "tipo": "code"
+    },
+    {
+      "index": 351,
+      "texto": "Ġ0",
+      "tipo": "code"
+    },
+    {
+      "index": 352,
+      "texto": ".",
+      "tipo": "code"
+    },
+    {
+      "index": 353,
+      "texto": "5",
+      "tipo": "code"
+    },
+    {
+      "index": 354,
+      "texto": "Ċ",
+      "tipo": "code"
+    },
+    {
+      "index": 355,
+      "texto": "Ġ",
+      "tipo": "code"
+    },
+    {
+      "index": 356,
+      "texto": "Ġ",
+      "tipo": "code"
+    },
+    {
+      "index": 357,
+      "texto": "Ġ",
+      "tipo": "code"
+    },
+    {
+      "index": 358,
+      "texto": "Ġif",
+      "tipo": "code"
+    },
+    {
+      "index": 359,
+      "texto": "Ġmag",
+      "tipo": "code"
+    },
+    {
+      "index": 360,
+      "texto": "_",
+      "tipo": "code"
+    },
+    {
+      "index": 361,
+      "texto": "a",
+      "tipo": "code"
+    },
+    {
+      "index": 362,
+      "texto": "Ġ==",
+      "tipo": "code"
+    },
+    {
+      "index": 363,
+      "texto": "Ġ0",
+      "tipo": "code"
+    },
+    {
+      "index": 364,
+      "texto": "Ġor",
+      "tipo": "code"
+    },
+    {
+      "index": 365,
+      "texto": "Ġmag",
+      "tipo": "code"
+    },
+    {
+      "index": 366,
+      "texto": "_",
+      "tipo": "code"
+    },
+    {
+      "index": 367,
+      "texto": "b",
+      "tipo": "code"
+    },
+    {
+      "index": 368,
+      "texto": "Ġ==",
+      "tipo": "code"
+    },
+    {
+      "index": 369,
+      "texto": "Ġ0",
+      "tipo": "code"
+    },
+    {
+      "index": 370,
+      "texto": ":",
+      "tipo": "code"
+    },
+    {
+      "index": 371,
+      "texto": "Ċ",
+      "tipo": "code"
+    },
+    {
+      "index": 372,
+      "texto": "Ġ",
+      "tipo": "code"
+    },
+    {
+      "index": 373,
+      "texto": "Ġ",
+      "tipo": "code"
+    },
+    {
+      "index": 374,
+      "texto": "Ġ",
+      "tipo": "code"
+    },
+    {
+      "index": 375,
+      "texto": "Ġ",
+      "tipo": "code"
+    },
+    {
+      "index": 376,
+      "texto": "Ġ",
+      "tipo": "code"
+    },
+    {
+      "index": 377,
+      "texto": "Ġ",
+      "tipo": "code"
+    },
+    {
+      "index": 378,
+      "texto": "Ġ",
+      "tipo": "code"
+    },
+    {
+      "index": 379,
+      "texto": "Ġreturn",
+      "tipo": "code"
+    },
+    {
+      "index": 380,
+      "texto": "Ġ0",
+      "tipo": "code"
+    },
+    {
+      "index": 381,
+      "texto": ".",
+      "tipo": "code"
+    },
+    {
+      "index": 382,
+      "texto": "0",
+      "tipo": "code"
+    },
+    {
+      "index": 383,
+      "texto": "Ċ",
+      "tipo": "code"
+    },
+    {
+      "index": 384,
+      "texto": "Ġ",
+      "tipo": "code"
+    },
+    {
+      "index": 385,
+      "texto": "Ġ",
+      "tipo": "code"
+    },
+    {
+      "index": 386,
+      "texto": "Ġ",
+      "tipo": "code"
+    },
+    {
+      "index": 387,
+      "texto": "Ġreturn",
+      "tipo": "code"
+    },
+    {
+      "index": 388,
+      "texto": "Ġdot",
+      "tipo": "code"
+    },
+    {
+      "index": 389,
+      "texto": "Ġ/",
+      "tipo": "code"
+    },
+    {
+      "index": 390,
+      "texto": "Ġ(",
+      "tipo": "code"
+    },
+    {
+      "index": 391,
+      "texto": "mag",
+      "tipo": "code"
+    },
+    {
+      "index": 392,
+      "texto": "_",
+      "tipo": "code"
+    },
+    {
+      "index": 393,
+      "texto": "a",
+      "tipo": "code"
+    },
+    {
+      "index": 394,
+      "texto": "Ġ*",
+      "tipo": "code"
+    },
+    {
+      "index": 395,
+      "texto": "Ġmag",
+      "tipo": "code"
+    },
+    {
+      "index": 396,
+      "texto": "_",
+      "tipo": "code"
+    },
+    {
+      "index": 397,
+      "texto": "b",
+      "tipo": "code"
+    },
+    {
+      "index": 398,
+      "texto": ")",
+      "tipo": "code"
+    },
+    {
+      "index": 399,
+      "texto": "Ċ",
+      "tipo": "code"
+    },
+    {
+      "index": 400,
+      "texto": "</s>",
+      "tipo": "control"
+    }
+  ],
+  "ast_mapeamento": {
+    "tokenizar_texto": {
+      "tokens_indices": [
+        184,
+        185,
+        186,
+        187,
+        188,
+        189
+      ],
+      "tipo": "variable",
+      "start_byte": 421,
+      "end_byte": 436
+    },
+    "texto": {
+      "tokens_indices": [
+        191,
+        192
+      ],
+      "tipo": "variable",
+      "start_byte": 437,
+      "end_byte": 442
+    },
+    "tokens": {
+      "tokens_indices": [
+        208,
+        209,
+        210
+      ],
+      "tipo": "variable",
+      "start_byte": 475,
+      "end_byte": 481
+    },
+    "lower": {
+      "tokens_indices": [
+        22
+      ],
+      "tipo": "variable",
+      "start_byte": 48,
+      "end_byte": 53
+    },
+    "split": {
+      "tokens_indices": [
+        24
+      ],
+      "tipo": "variable",
+      "start_byte": 56,
+      "end_byte": 61
+    },
+    "t": {
+      "tokens_indices": [
+        47
+      ],
+      "tipo": "variable",
+      "start_byte": 115,
+      "end_byte": 116
+    },
+    "strip": {
+      "tokens_indices": [
+        34
+      ],
+      "tipo": "variable",
+      "start_byte": 78,
+      "end_byte": 83
+    },
+    "len": {
+      "tokens_indices": [
+        45
+      ],
+      "tipo": "variable",
+      "start_byte": 111,
+      "end_byte": 114
+    },
+    "calcular_frequencia": {
+      "tokens_indices": [
+        201,
+        202,
+        203,
+        204,
+        205,
+        206
+      ],
+      "tipo": "variable",
+      "start_byte": 455,
+      "end_byte": 474
+    },
+    "freq": {
+      "tokens_indices": [
+        225,
+        226
+      ],
+      "tipo": "variable",
+      "start_byte": 516,
+      "end_byte": 520
+    },
+    "token": {
+      "tokens_indices": [
+        102
+      ],
+      "tipo": "variable",
+      "start_byte": 227,
+      "end_byte": 232
+    },
+    "get": {
+      "tokens_indices": [
+        290
+      ],
+      "tipo": "variable",
+      "start_byte": 638,
+      "end_byte": 641
+    },
+    "normalizar_frequencia": {
+      "tokens_indices": [
+        217,
+        218,
+        219,
+        220,
+        221,
+        222,
+        223
+      ],
+      "tipo": "variable",
+      "start_byte": 494,
+      "end_byte": 515
+    },
+    "total": {
+      "tokens_indices": [
+        152
+      ],
+      "tipo": "variable",
+      "start_byte": 341,
+      "end_byte": 346
+    },
+    "sum": {
+      "tokens_indices": [
+        336
+      ],
+      "tipo": "variable",
+      "start_byte": 730,
+      "end_byte": 733
+    },
+    "values": {
+      "tokens_indices": [
+        348
+      ],
+      "tipo": "variable",
+      "start_byte": 754,
+      "end_byte": 760
+    },
+    "k": {
+      "tokens_indices": [
+        297
+      ],
+      "tipo": "variable",
+      "start_byte": 652,
+      "end_byte": 653
+    },
+    "v": {
+      "tokens_indices": [
+        342
+      ],
+      "tipo": "variable",
+      "start_byte": 743,
+      "end_byte": 744
+    },
+    "items": {
+      "tokens_indices": [
+        161
+      ],
+      "tipo": "variable",
+      "start_byte": 364,
+      "end_byte": 369
+    },
+    "pipeline_bag_of_words": {
+      "tokens_indices": [
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173
+      ],
+      "tipo": "function",
+      "start_byte": 378,
+      "end_byte": 399
+    },
+    "similaridade_cosseno": {
+      "tokens_indices": [
+        231,
+        232,
+        233,
+        234,
+        235,
+        236,
+        237
+      ],
+      "tipo": "function",
+      "start_byte": 527,
+      "end_byte": 547
+    },
+    "vec_a": {
+      "tokens_indices": [
+        318,
+        319,
+        320
+      ],
+      "tipo": "variable",
+      "start_byte": 695,
+      "end_byte": 700
+    },
+    "vec_b": {
+      "tokens_indices": [
+        344,
+        345,
+        346
+      ],
+      "tipo": "variable",
+      "start_byte": 748,
+      "end_byte": 753
+    },
+    "chaves": {
+      "tokens_indices": [
+        299,
+        300
+      ],
+      "tipo": "variable",
+      "start_byte": 657,
+      "end_byte": 663
+    },
+    "set": {
+      "tokens_indices": [
+        261
+      ],
+      "tipo": "variable",
+      "start_byte": 589,
+      "end_byte": 592
+    },
+    "dot": {
+      "tokens_indices": [
+        388
+      ],
+      "tipo": "variable",
+      "start_byte": 834,
+      "end_byte": 837
+    },
+    "mag_a": {
+      "tokens_indices": [
+        391,
+        392,
+        393
+      ],
+      "tipo": "variable",
+      "start_byte": 841,
+      "end_byte": 846
+    },
+    "mag_b": {
+      "tokens_indices": [
+        395,
+        396,
+        397
+      ],
+      "tipo": "variable",
+      "start_byte": 849,
+      "end_byte": 854
+    }
+  },
+  "grafo": {
+    "nos": [
+      {
+        "id": "tokenizar_texto",
+        "tipo": "variable"
+      },
+      {
+        "id": "texto",
+        "tipo": "variable"
+      },
+      {
+        "id": "tokens",
+        "tipo": "variable"
+      },
+      {
+        "id": "lower",
+        "tipo": "variable"
+      },
+      {
+        "id": "split",
+        "tipo": "variable"
+      },
+      {
+        "id": "t",
+        "tipo": "variable"
+      },
+      {
+        "id": "strip",
+        "tipo": "variable"
+      },
+      {
+        "id": "len",
+        "tipo": "variable"
+      },
+      {
+        "id": "calcular_frequencia",
+        "tipo": "variable"
+      },
+      {
+        "id": "freq",
+        "tipo": "variable"
+      },
+      {
+        "id": "token",
+        "tipo": "variable"
+      },
+      {
+        "id": "get",
+        "tipo": "variable"
+      },
+      {
+        "id": "normalizar_frequencia",
+        "tipo": "variable"
+      },
+      {
+        "id": "total",
+        "tipo": "variable"
+      },
+      {
+        "id": "sum",
+        "tipo": "variable"
+      },
+      {
+        "id": "values",
+        "tipo": "variable"
+      },
+      {
+        "id": "k",
+        "tipo": "variable"
+      },
+      {
+        "id": "v",
+        "tipo": "variable"
+      },
+      {
+        "id": "items",
+        "tipo": "variable"
+      },
+      {
+        "id": "pipeline_bag_of_words",
+        "tipo": "function"
+      },
+      {
+        "id": "similaridade_cosseno",
+        "tipo": "function"
+      },
+      {
+        "id": "vec_a",
+        "tipo": "variable"
+      },
+      {
+        "id": "vec_b",
+        "tipo": "variable"
+      },
+      {
+        "id": "chaves",
+        "tipo": "variable"
+      },
+      {
+        "id": "set",
+        "tipo": "variable"
+      },
+      {
+        "id": "dot",
+        "tipo": "variable"
+      },
+      {
+        "id": "mag_a",
+        "tipo": "variable"
+      },
+      {
+        "id": "mag_b",
+        "tipo": "variable"
+      }
+    ],
+    "arestas": [
+      {
+        "origem": "tokenizar_texto",
+        "destino": "texto",
+        "peso": 0.0033547914451143392,
+        "alerta": true
+      },
+      {
+        "origem": "tokenizar_texto",
+        "destino": "tokens",
+        "peso": 0.0011131945906931327,
+        "alerta": true
+      },
+      {
+        "origem": "tokenizar_texto",
+        "destino": "lower",
+        "peso": 3.7223381089764494e-05,
+        "alerta": false
+      },
+      {
+        "origem": "tokenizar_texto",
+        "destino": "split",
+        "peso": 4.158709058780611e-05,
+        "alerta": false
+      },
+      {
+        "origem": "tokenizar_texto",
+        "destino": "t",
+        "peso": 1.8156948253060061e-06,
+        "alerta": false
+      },
+      {
+        "origem": "tokenizar_texto",
+        "destino": "strip",
+        "peso": 1.7512884975682635e-05,
+        "alerta": false
+      },
+      {
+        "origem": "tokenizar_texto",
+        "destino": "len",
+        "peso": 1.4139731320028659e-05,
+        "alerta": false
+      },
+      {
+        "origem": "tokenizar_texto",
+        "destino": "calcular_frequencia",
+        "peso": 0.0017417038858790572,
+        "alerta": true
+      },
+      {
+        "origem": "tokenizar_texto",
+        "destino": "freq",
+        "peso": 2.2926317039188387e-05,
+        "alerta": false
+      },
+      {
+        "origem": "tokenizar_texto",
+        "destino": "token",
+        "peso": 9.120361141867761e-06,
+        "alerta": false
+      },
+      {
+        "origem": "tokenizar_texto",
+        "destino": "get",
+        "peso": 9.964616886766937e-05,
+        "alerta": false
+      },
+      {
+        "origem": "tokenizar_texto",
+        "destino": "normalizar_frequencia",
+        "peso": 0.00025785441314274936,
+        "alerta": false
+      },
+      {
+        "origem": "tokenizar_texto",
+        "destino": "total",
+        "peso": 5.614525677325825e-05,
+        "alerta": false
+      },
+      {
+        "origem": "tokenizar_texto",
+        "destino": "sum",
+        "peso": 5.4874820420991455e-06,
+        "alerta": false
+      },
+      {
+        "origem": "tokenizar_texto",
+        "destino": "values",
+        "peso": 2.0310550856568927e-05,
+        "alerta": false
+      },
+      {
+        "origem": "tokenizar_texto",
+        "destino": "k",
+        "peso": 5.464241705036936e-06,
+        "alerta": false
+      },
+      {
+        "origem": "tokenizar_texto",
+        "destino": "v",
+        "peso": 9.373389294372222e-07,
+        "alerta": false
+      },
+      {
+        "origem": "tokenizar_texto",
+        "destino": "items",
+        "peso": 9.544993008603342e-05,
+        "alerta": false
+      },
+      {
+        "origem": "tokenizar_texto",
+        "destino": "pipeline_bag_of_words",
+        "peso": 0.001602576692849176,
+        "alerta": true
+      },
+      {
+        "origem": "tokenizar_texto",
+        "destino": "similaridade_cosseno",
+        "peso": 6.657722307560714e-05,
+        "alerta": false
+      },
+      {
+        "origem": "tokenizar_texto",
+        "destino": "vec_a",
+        "peso": 0.00012904789279370257,
+        "alerta": false
+      },
+      {
+        "origem": "tokenizar_texto",
+        "destino": "vec_b",
+        "peso": 1.02346603322682e-05,
+        "alerta": false
+      },
+      {
+        "origem": "tokenizar_texto",
+        "destino": "chaves",
+        "peso": 1.182222134351226e-05,
+        "alerta": false
+      },
+      {
+        "origem": "tokenizar_texto",
+        "destino": "set",
+        "peso": 1.4403061565341583e-05,
+        "alerta": false
+      },
+      {
+        "origem": "tokenizar_texto",
+        "destino": "dot",
+        "peso": 8.08254848531457e-07,
+        "alerta": false
+      },
+      {
+        "origem": "tokenizar_texto",
+        "destino": "mag_a",
+        "peso": 2.809630198620362e-07,
+        "alerta": false
+      },
+      {
+        "origem": "tokenizar_texto",
+        "destino": "mag_b",
+        "peso": 1.4640077338078248e-07,
+        "alerta": false
+      },
+      {
+        "origem": "texto",
+        "destino": "tokenizar_texto",
+        "peso": 0.005313054464447002,
+        "alerta": true
+      },
+      {
+        "origem": "texto",
+        "destino": "tokens",
+        "peso": 0.002201355683306853,
+        "alerta": true
+      },
+      {
+        "origem": "texto",
+        "destino": "lower",
+        "peso": 6.545828910020646e-06,
+        "alerta": false
+      },
+      {
+        "origem": "texto",
+        "destino": "split",
+        "peso": 3.4229040011268808e-06,
+        "alerta": false
+      },
+      {
+        "origem": "texto",
+        "destino": "t",
+        "peso": 1.4122653510639793e-05,
+        "alerta": false
+      },
+      {
+        "origem": "texto",
+        "destino": "strip",
+        "peso": 1.6800632067770493e-06,
+        "alerta": false
+      },
+      {
+        "origem": "texto",
+        "destino": "len",
+        "peso": 2.0369372577988543e-05,
+        "alerta": false
+      },
+      {
+        "origem": "texto",
+        "destino": "calcular_frequencia",
+        "peso": 0.00018851991080737207,
+        "alerta": false
+      },
+      {
+        "origem": "texto",
+        "destino": "freq",
+        "peso": 0.00010747645137598738,
+        "alerta": false
+      },
+      {
+        "origem": "texto",
+        "destino": "token",
+        "peso": 1.1710929811670212e-05,
+        "alerta": false
+      },
+      {
+        "origem": "texto",
+        "destino": "get",
+        "peso": 6.556397056556307e-05,
+        "alerta": false
+      },
+      {
+        "origem": "texto",
+        "destino": "normalizar_frequencia",
+        "peso": 3.6381803835995796e-05,
+        "alerta": false
+      },
+      {
+        "origem": "texto",
+        "destino": "total",
+        "peso": 7.609267413499765e-05,
+        "alerta": false
+      },
+      {
+        "origem": "texto",
+        "destino": "sum",
+        "peso": 4.900245187400287e-07,
+        "alerta": false
+      },
+      {
+        "origem": "texto",
+        "destino": "values",
+        "peso": 1.612082724022912e-05,
+        "alerta": false
+      },
+      {
+        "origem": "texto",
+        "destino": "k",
+        "peso": 4.018813524453435e-05,
+        "alerta": false
+      },
+      {
+        "origem": "texto",
+        "destino": "v",
+        "peso": 1.3478202731675992e-06,
+        "alerta": false
+      },
+      {
+        "origem": "texto",
+        "destino": "items",
+        "peso": 7.763185931253247e-05,
+        "alerta": false
+      },
+      {
+        "origem": "texto",
+        "destino": "pipeline_bag_of_words",
+        "peso": 0.0008590969518991187,
+        "alerta": true
+      },
+      {
+        "origem": "texto",
+        "destino": "similaridade_cosseno",
+        "peso": 1.2009994471944602e-05,
+        "alerta": false
+      },
+      {
+        "origem": "texto",
+        "destino": "vec_a",
+        "peso": 0.00018096375182115784,
+        "alerta": false
+      },
+      {
+        "origem": "texto",
+        "destino": "vec_b",
+        "peso": 2.9555104750518996e-05,
+        "alerta": false
+      },
+      {
+        "origem": "texto",
+        "destino": "chaves",
+        "peso": 7.316897244891152e-05,
+        "alerta": false
+      },
+      {
+        "origem": "texto",
+        "destino": "set",
+        "peso": 2.5508190901746275e-06,
+        "alerta": false
+      },
+      {
+        "origem": "texto",
+        "destino": "dot",
+        "peso": 8.450490724953852e-07,
+        "alerta": false
+      },
+      {
+        "origem": "texto",
+        "destino": "mag_a",
+        "peso": 1.2170789673859872e-06,
+        "alerta": false
+      },
+      {
+        "origem": "texto",
+        "destino": "mag_b",
+        "peso": 4.98772235365171e-07,
+        "alerta": false
+      },
+      {
+        "origem": "tokens",
+        "destino": "tokenizar_texto",
+        "peso": 0.0018825924813023044,
+        "alerta": true
+      },
+      {
+        "origem": "tokens",
+        "destino": "texto",
+        "peso": 0.0019082158105447888,
+        "alerta": true
+      },
+      {
+        "origem": "tokens",
+        "destino": "lower",
+        "peso": 1.6307450702394515e-06,
+        "alerta": false
+      },
+      {
+        "origem": "tokens",
+        "destino": "split",
+        "peso": 2.636517895856135e-06,
+        "alerta": false
+      },
+      {
+        "origem": "tokens",
+        "destino": "t",
+        "peso": 1.68811970979732e-06,
+        "alerta": false
+      },
+      {
+        "origem": "tokens",
+        "destino": "strip",
+        "peso": 4.084893040120126e-07,
+        "alerta": false
+      },
+      {
+        "origem": "tokens",
+        "destino": "len",
+        "peso": 1.9986930510640377e-06,
+        "alerta": false
+      },
+      {
+        "origem": "tokens",
+        "destino": "calcular_frequencia",
+        "peso": 0.0019629592295839554,
+        "alerta": true
+      },
+      {
+        "origem": "tokens",
+        "destino": "freq",
+        "peso": 0.0022842089529149234,
+        "alerta": true
+      },
+      {
+        "origem": "tokens",
+        "destino": "token",
+        "peso": 7.063667726470158e-05,
+        "alerta": false
+      },
+      {
+        "origem": "tokens",
+        "destino": "get",
+        "peso": 6.772596710410046e-06,
+        "alerta": false
+      },
+      {
+        "origem": "tokens",
+        "destino": "normalizar_frequencia",
+        "peso": 0.0005912803795321711,
+        "alerta": true
+      },
+      {
+        "origem": "tokens",
+        "destino": "total",
+        "peso": 8.451695733432037e-05,
+        "alerta": false
+      },
+      {
+        "origem": "tokens",
+        "destino": "sum",
+        "peso": 1.622777078106689e-05,
+        "alerta": false
+      },
+      {
+        "origem": "tokens",
+        "destino": "values",
+        "peso": 0.000130513932769342,
+        "alerta": false
+      },
+      {
+        "origem": "tokens",
+        "destino": "k",
+        "peso": 4.39241133184017e-05,
+        "alerta": false
+      },
+      {
+        "origem": "tokens",
+        "destino": "v",
+        "peso": 2.2035431660090882e-05,
+        "alerta": false
+      },
+      {
+        "origem": "tokens",
+        "destino": "items",
+        "peso": 5.352466420542138e-05,
+        "alerta": false
+      },
+      {
+        "origem": "tokens",
+        "destino": "pipeline_bag_of_words",
+        "peso": 0.0012522524754915918,
+        "alerta": true
+      },
+      {
+        "origem": "tokens",
+        "destino": "similaridade_cosseno",
+        "peso": 2.299020722299853e-05,
+        "alerta": false
+      },
+      {
+        "origem": "tokens",
+        "destino": "vec_a",
+        "peso": 0.00010814309724891145,
+        "alerta": false
+      },
+      {
+        "origem": "tokens",
+        "destino": "vec_b",
+        "peso": 0.00010624590383182901,
+        "alerta": false
+      },
+      {
+        "origem": "tokens",
+        "destino": "chaves",
+        "peso": 5.468524068419356e-05,
+        "alerta": false
+      },
+      {
+        "origem": "tokens",
+        "destino": "set",
+        "peso": 7.927197354244223e-06,
+        "alerta": false
+      },
+      {
+        "origem": "tokens",
+        "destino": "dot",
+        "peso": 4.037395380388868e-06,
+        "alerta": false
+      },
+      {
+        "origem": "tokens",
+        "destino": "mag_a",
+        "peso": 1.4640592446034539e-06,
+        "alerta": false
+      },
+      {
+        "origem": "tokens",
+        "destino": "mag_b",
+        "peso": 6.912137154005096e-07,
+        "alerta": false
+      },
+      {
+        "origem": "lower",
+        "destino": "tokenizar_texto",
+        "peso": 5.380193700451249e-05,
+        "alerta": false
+      },
+      {
+        "origem": "lower",
+        "destino": "texto",
+        "peso": 1.1042029655072838e-05,
+        "alerta": false
+      },
+      {
+        "origem": "lower",
+        "destino": "tokens",
+        "peso": 1.4242395233547238e-06,
+        "alerta": false
+      },
+      {
+        "origem": "lower",
+        "destino": "split",
+        "peso": 0.0248193871229887,
+        "alerta": true
+      },
+      {
+        "origem": "lower",
+        "destino": "t",
+        "peso": 2.8707068850053474e-05,
+        "alerta": false
+      },
+      {
+        "origem": "lower",
+        "destino": "strip",
+        "peso": 0.0010091885924339294,
+        "alerta": true
+      },
+      {
+        "origem": "lower",
+        "destino": "len",
+        "peso": 0.00011584617459448054,
+        "alerta": false
+      },
+      {
+        "origem": "lower",
+        "destino": "calcular_frequencia",
+        "peso": 3.059269327347162e-06,
+        "alerta": false
+      },
+      {
+        "origem": "lower",
+        "destino": "freq",
+        "peso": 2.181759626296298e-07,
+        "alerta": false
+      },
+      {
+        "origem": "lower",
+        "destino": "token",
+        "peso": 3.522408223943785e-05,
+        "alerta": false
+      },
+      {
+        "origem": "lower",
+        "destino": "get",
+        "peso": 1.5632063878001645e-05,
+        "alerta": false
+      },
+      {
+        "origem": "lower",
+        "destino": "normalizar_frequencia",
+        "peso": 3.6481618021103453e-06,
+        "alerta": false
+      },
+      {
+        "origem": "lower",
+        "destino": "total",
+        "peso": 4.4204040023032576e-05,
+        "alerta": false
+      },
+      {
+        "origem": "lower",
+        "destino": "sum",
+        "peso": 1.2748563449349604e-07,
+        "alerta": false
+      },
+      {
+        "origem": "lower",
+        "destino": "values",
+        "peso": 1.4396839105756953e-05,
+        "alerta": false
+      },
+      {
+        "origem": "lower",
+        "destino": "k",
+        "peso": 6.511868377856445e-07,
+        "alerta": false
+      },
+      {
+        "origem": "lower",
+        "destino": "v",
+        "peso": 2.4283144384185107e-08,
+        "alerta": false
+      },
+      {
+        "origem": "lower",
+        "destino": "items",
+        "peso": 3.7959980545565486e-05,
+        "alerta": false
+      },
+      {
+        "origem": "lower",
+        "destino": "pipeline_bag_of_words",
+        "peso": 2.4390105344147222e-05,
+        "alerta": false
+      },
+      {
+        "origem": "lower",
+        "destino": "similaridade_cosseno",
+        "peso": 7.321465781322851e-06,
+        "alerta": false
+      },
+      {
+        "origem": "lower",
+        "destino": "vec_a",
+        "peso": 2.398201767543166e-07,
+        "alerta": false
+      },
+      {
+        "origem": "lower",
+        "destino": "vec_b",
+        "peso": 8.787019491289053e-07,
+        "alerta": false
+      },
+      {
+        "origem": "lower",
+        "destino": "chaves",
+        "peso": 3.658838281239696e-07,
+        "alerta": false
+      },
+      {
+        "origem": "lower",
+        "destino": "set",
+        "peso": 1.721222542983014e-05,
+        "alerta": false
+      },
+      {
+        "origem": "lower",
+        "destino": "dot",
+        "peso": 2.0745728761539795e-05,
+        "alerta": false
+      },
+      {
+        "origem": "lower",
+        "destino": "mag_a",
+        "peso": 1.7093466036991838e-05,
+        "alerta": false
+      },
+      {
+        "origem": "lower",
+        "destino": "mag_b",
+        "peso": 1.6647563522080116e-05,
+        "alerta": false
+      },
+      {
+        "origem": "split",
+        "destino": "tokenizar_texto",
+        "peso": 2.0475892824833863e-05,
+        "alerta": false
+      },
+      {
+        "origem": "split",
+        "destino": "texto",
+        "peso": 1.3990789966555894e-06,
+        "alerta": false
+      },
+      {
+        "origem": "split",
+        "destino": "tokens",
+        "peso": 4.6941717831335456e-07,
+        "alerta": false
+      },
+      {
+        "origem": "split",
+        "destino": "lower",
+        "peso": 0.00766976922750473,
+        "alerta": true
+      },
+      {
+        "origem": "split",
+        "destino": "t",
+        "peso": 0.00010609281889628619,
+        "alerta": false
+      },
+      {
+        "origem": "split",
+        "destino": "strip",
+        "peso": 0.0006311478791758418,
+        "alerta": true
+      },
+      {
+        "origem": "split",
+        "destino": "len",
+        "peso": 0.00031179795041680336,
+        "alerta": false
+      },
+      {
+        "origem": "split",
+        "destino": "calcular_frequencia",
+        "peso": 2.0371256634158876e-06,
+        "alerta": false
+      },
+      {
+        "origem": "split",
+        "destino": "freq",
+        "peso": 1.7452811107432353e-07,
+        "alerta": false
+      },
+      {
+        "origem": "split",
+        "destino": "token",
+        "peso": 1.4930181350791827e-05,
+        "alerta": false
+      },
+      {
+        "origem": "split",
+        "destino": "get",
+        "peso": 9.302864782512188e-06,
+        "alerta": false
+      },
+      {
+        "origem": "split",
+        "destino": "normalizar_frequencia",
+        "peso": 1.2305763306130757e-06,
+        "alerta": false
+      },
+      {
+        "origem": "split",
+        "destino": "total",
+        "peso": 5.084809163236059e-05,
+        "alerta": false
+      },
+      {
+        "origem": "split",
+        "destino": "sum",
+        "peso": 9.542026901954159e-08,
+        "alerta": false
+      },
+      {
+        "origem": "split",
+        "destino": "values",
+        "peso": 5.492563559528207e-06,
+        "alerta": false
+      },
+      {
+        "origem": "split",
+        "destino": "k",
+        "peso": 8.184680950762413e-07,
+        "alerta": false
+      },
+      {
+        "origem": "split",
+        "destino": "v",
+        "peso": 1.0319748611209434e-08,
+        "alerta": false
+      },
+      {
+        "origem": "split",
+        "destino": "items",
+        "peso": 4.871087003266439e-05,
+        "alerta": false
+      },
+      {
+        "origem": "split",
+        "destino": "pipeline_bag_of_words",
+        "peso": 6.747670698002496e-06,
+        "alerta": false
+      },
+      {
+        "origem": "split",
+        "destino": "similaridade_cosseno",
+        "peso": 3.961031365763899e-06,
+        "alerta": false
+      },
+      {
+        "origem": "split",
+        "destino": "vec_a",
+        "peso": 7.347355316748387e-08,
+        "alerta": false
+      },
+      {
+        "origem": "split",
+        "destino": "vec_b",
+        "peso": 2.373301792128283e-07,
+        "alerta": false
+      },
+      {
+        "origem": "split",
+        "destino": "chaves",
+        "peso": 8.398456543545763e-07,
+        "alerta": false
+      },
+      {
+        "origem": "split",
+        "destino": "set",
+        "peso": 1.6685895388945937e-05,
+        "alerta": false
+      },
+      {
+        "origem": "split",
+        "destino": "dot",
+        "peso": 1.5177535715338308e-05,
+        "alerta": false
+      },
+      {
+        "origem": "split",
+        "destino": "mag_a",
+        "peso": 2.0249563931429293e-05,
+        "alerta": false
+      },
+      {
+        "origem": "split",
+        "destino": "mag_b",
+        "peso": 1.4420897059608251e-05,
+        "alerta": false
+      },
+      {
+        "origem": "t",
+        "destino": "tokenizar_texto",
+        "peso": 4.374455765325062e-06,
+        "alerta": false
+      },
+      {
+        "origem": "t",
+        "destino": "texto",
+        "peso": 1.130032865148678e-05,
+        "alerta": false
+      },
+      {
+        "origem": "t",
+        "destino": "tokens",
+        "peso": 1.3316204861742638e-06,
+        "alerta": false
+      },
+      {
+        "origem": "t",
+        "destino": "lower",
+        "peso": 9.529398084850982e-05,
+        "alerta": false
+      },
+      {
+        "origem": "t",
+        "destino": "split",
+        "peso": 0.0007701663416810334,
+        "alerta": true
+      },
+      {
+        "origem": "t",
+        "destino": "strip",
+        "peso": 0.0011177053675055504,
+        "alerta": true
+      },
+      {
+        "origem": "t",
+        "destino": "len",
+        "peso": 0.0207323357462883,
+        "alerta": true
+      },
+      {
+        "origem": "t",
+        "destino": "calcular_frequencia",
+        "peso": 6.810127312443607e-07,
+        "alerta": false
+      },
+      {
+        "origem": "t",
+        "destino": "freq",
+        "peso": 3.795052663235765e-07,
+        "alerta": false
+      },
+      {
+        "origem": "t",
+        "destino": "token",
+        "peso": 2.050239527306985e-05,
+        "alerta": false
+      },
+      {
+        "origem": "t",
+        "destino": "get",
+        "peso": 5.503844931808999e-06,
+        "alerta": false
+      },
+      {
+        "origem": "t",
+        "destino": "normalizar_frequencia",
+        "peso": 1.417037197423302e-07,
+        "alerta": false
+      },
+      {
+        "origem": "t",
+        "destino": "total",
+        "peso": 4.056212128489278e-05,
+        "alerta": false
+      },
+      {
+        "origem": "t",
+        "destino": "sum",
+        "peso": 2.0036972969705857e-08,
+        "alerta": false
+      },
+      {
+        "origem": "t",
+        "destino": "values",
+        "peso": 1.2246670166859985e-07,
+        "alerta": false
+      },
+      {
+        "origem": "t",
+        "destino": "k",
+        "peso": 2.359345853619743e-05,
+        "alerta": false
+      },
+      {
+        "origem": "t",
+        "destino": "v",
+        "peso": 5.579445883086009e-07,
+        "alerta": false
+      },
+      {
+        "origem": "t",
+        "destino": "items",
+        "peso": 6.405899330275133e-05,
+        "alerta": false
+      },
+      {
+        "origem": "t",
+        "destino": "pipeline_bag_of_words",
+        "peso": 3.686032268238445e-06,
+        "alerta": false
+      },
+      {
+        "origem": "t",
+        "destino": "similaridade_cosseno",
+        "peso": 3.465921210984594e-07,
+        "alerta": false
+      },
+      {
+        "origem": "t",
+        "destino": "vec_a",
+        "peso": 6.112062843991831e-07,
+        "alerta": false
+      },
+      {
+        "origem": "t",
+        "destino": "vec_b",
+        "peso": 4.307757706101256e-07,
+        "alerta": false
+      },
+      {
+        "origem": "t",
+        "destino": "chaves",
+        "peso": 8.50526339490898e-06,
+        "alerta": false
+      },
+      {
+        "origem": "t",
+        "destino": "set",
+        "peso": 3.385450142445734e-08,
+        "alerta": false
+      },
+      {
+        "origem": "t",
+        "destino": "dot",
+        "peso": 6.874843620607862e-06,
+        "alerta": false
+      },
+      {
+        "origem": "t",
+        "destino": "mag_a",
+        "peso": 0.00012426183093339205,
+        "alerta": false
+      },
+      {
+        "origem": "t",
+        "destino": "mag_b",
+        "peso": 7.757214765054718e-06,
+        "alerta": false
+      },
+      {
+        "origem": "strip",
+        "destino": "tokenizar_texto",
+        "peso": 3.2836001840526784e-05,
+        "alerta": false
+      },
+      {
+        "origem": "strip",
+        "destino": "texto",
+        "peso": 1.7014401123560674e-06,
+        "alerta": false
+      },
+      {
+        "origem": "strip",
+        "destino": "tokens",
+        "peso": 2.449213620063044e-07,
+        "alerta": false
+      },
+      {
+        "origem": "strip",
+        "destino": "lower",
+        "peso": 0.001730064395815134,
+        "alerta": true
+      },
+      {
+        "origem": "strip",
+        "destino": "split",
+        "peso": 0.0015759735833853483,
+        "alerta": true
+      },
+      {
+        "origem": "strip",
+        "destino": "t",
+        "peso": 0.00025816765264607966,
+        "alerta": false
+      },
+      {
+        "origem": "strip",
+        "destino": "len",
+        "peso": 0.0007931645959615707,
+        "alerta": true
+      },
+      {
+        "origem": "strip",
+        "destino": "calcular_frequencia",
+        "peso": 3.944182604224504e-06,
+        "alerta": false
+      },
+      {
+        "origem": "strip",
+        "destino": "freq",
+        "peso": 4.0714144056153145e-08,
+        "alerta": false
+      },
+      {
+        "origem": "strip",
+        "destino": "token",
+        "peso": 1.0492543879081495e-05,
+        "alerta": false
+      },
+      {
+        "origem": "strip",
+        "destino": "get",
+        "peso": 7.470518903573975e-05,
+        "alerta": false
+      },
+      {
+        "origem": "strip",
+        "destino": "normalizar_frequencia",
+        "peso": 1.8565208149214283e-06,
+        "alerta": false
+      },
+      {
+        "origem": "strip",
+        "destino": "total",
+        "peso": 8.623263420304283e-05,
+        "alerta": false
+      },
+      {
+        "origem": "strip",
+        "destino": "sum",
+        "peso": 7.760056064398668e-07,
+        "alerta": false
+      },
+      {
+        "origem": "strip",
+        "destino": "values",
+        "peso": 4.365220775071066e-06,
+        "alerta": false
+      },
+      {
+        "origem": "strip",
+        "destino": "k",
+        "peso": 1.744231667544227e-06,
+        "alerta": false
+      },
+      {
+        "origem": "strip",
+        "destino": "v",
+        "peso": 7.13920442763083e-08,
+        "alerta": false
+      },
+      {
+        "origem": "strip",
+        "destino": "items",
+        "peso": 3.9119666325859725e-05,
+        "alerta": false
+      },
+      {
+        "origem": "strip",
+        "destino": "pipeline_bag_of_words",
+        "peso": 8.77101381645064e-06,
+        "alerta": false
+      },
+      {
+        "origem": "strip",
+        "destino": "similaridade_cosseno",
+        "peso": 6.80295970921309e-06,
+        "alerta": false
+      },
+      {
+        "origem": "strip",
+        "destino": "vec_a",
+        "peso": 1.9004808867369624e-07,
+        "alerta": false
+      },
+      {
+        "origem": "strip",
+        "destino": "vec_b",
+        "peso": 2.3629555556681225e-07,
+        "alerta": false
+      },
+      {
+        "origem": "strip",
+        "destino": "chaves",
+        "peso": 9.7200086202065e-07,
+        "alerta": false
+      },
+      {
+        "origem": "strip",
+        "destino": "set",
+        "peso": 2.54543647315586e-06,
+        "alerta": false
+      },
+      {
+        "origem": "strip",
+        "destino": "dot",
+        "peso": 3.298116644145921e-05,
+        "alerta": false
+      },
+      {
+        "origem": "strip",
+        "destino": "mag_a",
+        "peso": 8.94723037466368e-06,
+        "alerta": false
+      },
+      {
+        "origem": "strip",
+        "destino": "mag_b",
+        "peso": 2.844572122739919e-06,
+        "alerta": false
+      },
+      {
+        "origem": "len",
+        "destino": "tokenizar_texto",
+        "peso": 3.570341793116919e-05,
+        "alerta": false
+      },
+      {
+        "origem": "len",
+        "destino": "texto",
+        "peso": 1.1913773050764576e-05,
+        "alerta": false
+      },
+      {
+        "origem": "len",
+        "destino": "tokens",
+        "peso": 7.07987434604244e-07,
+        "alerta": false
+      },
+      {
+        "origem": "len",
+        "destino": "lower",
+        "peso": 0.0007512681768275797,
+        "alerta": true
+      },
+      {
+        "origem": "len",
+        "destino": "split",
+        "peso": 0.0012719781370833516,
+        "alerta": true
+      },
+      {
+        "origem": "len",
+        "destino": "t",
+        "peso": 0.017415117472410202,
+        "alerta": true
+      },
+      {
+        "origem": "len",
+        "destino": "strip",
+        "peso": 0.0026651558000594378,
+        "alerta": true
+      },
+      {
+        "origem": "len",
+        "destino": "calcular_frequencia",
+        "peso": 3.787103063738565e-06,
+        "alerta": false
+      },
+      {
+        "origem": "len",
+        "destino": "freq",
+        "peso": 3.4345974597727036e-07,
+        "alerta": false
+      },
+      {
+        "origem": "len",
+        "destino": "token",
+        "peso": 1.8731549062067643e-05,
+        "alerta": false
+      },
+      {
+        "origem": "len",
+        "destino": "get",
+        "peso": 2.0371624486870132e-05,
+        "alerta": false
+      },
+      {
+        "origem": "len",
+        "destino": "normalizar_frequencia",
+        "peso": 1.5773354756934817e-06,
+        "alerta": false
+      },
+      {
+        "origem": "len",
+        "destino": "total",
+        "peso": 6.482072058133781e-05,
+        "alerta": false
+      },
+      {
+        "origem": "len",
+        "destino": "sum",
+        "peso": 1.0747570513558458e-06,
+        "alerta": false
+      },
+      {
+        "origem": "len",
+        "destino": "values",
+        "peso": 2.457822347423644e-06,
+        "alerta": false
+      },
+      {
+        "origem": "len",
+        "destino": "k",
+        "peso": 4.0827009797794744e-05,
+        "alerta": false
+      },
+      {
+        "origem": "len",
+        "destino": "v",
+        "peso": 3.5552523058868246e-07,
+        "alerta": false
+      },
+      {
+        "origem": "len",
+        "destino": "items",
+        "peso": 0.00015389389591291547,
+        "alerta": false
+      },
+      {
+        "origem": "len",
+        "destino": "pipeline_bag_of_words",
+        "peso": 2.391949562609495e-05,
+        "alerta": false
+      },
+      {
+        "origem": "len",
+        "destino": "similaridade_cosseno",
+        "peso": 2.3447953440479196e-06,
+        "alerta": false
+      },
+      {
+        "origem": "len",
+        "destino": "vec_a",
+        "peso": 1.2333346148807323e-06,
+        "alerta": false
+      },
+      {
+        "origem": "len",
+        "destino": "vec_b",
+        "peso": 4.340919967186589e-07,
+        "alerta": false
+      },
+      {
+        "origem": "len",
+        "destino": "chaves",
+        "peso": 2.8560984901560005e-05,
+        "alerta": false
+      },
+      {
+        "origem": "len",
+        "destino": "set",
+        "peso": 6.625245077884756e-06,
+        "alerta": false
+      },
+      {
+        "origem": "len",
+        "destino": "dot",
+        "peso": 6.239750746317441e-06,
+        "alerta": false
+      },
+      {
+        "origem": "len",
+        "destino": "mag_a",
+        "peso": 1.5962099647974053e-05,
+        "alerta": false
+      },
+      {
+        "origem": "len",
+        "destino": "mag_b",
+        "peso": 6.007533935796043e-06,
+        "alerta": false
+      },
+      {
+        "origem": "calcular_frequencia",
+        "destino": "tokenizar_texto",
+        "peso": 0.0025969246360343983,
+        "alerta": true
+      },
+      {
+        "origem": "calcular_frequencia",
+        "destino": "texto",
+        "peso": 0.0002142914175540985,
+        "alerta": false
+      },
+      {
+        "origem": "calcular_frequencia",
+        "destino": "tokens",
+        "peso": 0.00394098368835532,
+        "alerta": true
+      },
+      {
+        "origem": "calcular_frequencia",
+        "destino": "lower",
+        "peso": 4.540344358853569e-06,
+        "alerta": false
+      },
+      {
+        "origem": "calcular_frequencia",
+        "destino": "split",
+        "peso": 9.063820850011931e-06,
+        "alerta": false
+      },
+      {
+        "origem": "calcular_frequencia",
+        "destino": "t",
+        "peso": 4.982149578817522e-07,
+        "alerta": false
+      },
+      {
+        "origem": "calcular_frequencia",
+        "destino": "strip",
+        "peso": 6.786535474626969e-06,
+        "alerta": false
+      },
+      {
+        "origem": "calcular_frequencia",
+        "destino": "len",
+        "peso": 2.0026460939940685e-06,
+        "alerta": false
+      },
+      {
+        "origem": "calcular_frequencia",
+        "destino": "freq",
+        "peso": 0.0013506554266011033,
+        "alerta": true
+      },
+      {
+        "origem": "calcular_frequencia",
+        "destino": "token",
+        "peso": 3.6197503353226544e-05,
+        "alerta": false
+      },
+      {
+        "origem": "calcular_frequencia",
+        "destino": "get",
+        "peso": 2.8577901654595433e-05,
+        "alerta": false
+      },
+      {
+        "origem": "calcular_frequencia",
+        "destino": "normalizar_frequencia",
+        "peso": 0.0034328409452601114,
+        "alerta": true
+      },
+      {
+        "origem": "calcular_frequencia",
+        "destino": "total",
+        "peso": 0.00012859034844344328,
+        "alerta": false
+      },
+      {
+        "origem": "calcular_frequencia",
+        "destino": "sum",
+        "peso": 5.003657982645867e-05,
+        "alerta": false
+      },
+      {
+        "origem": "calcular_frequencia",
+        "destino": "values",
+        "peso": 4.630902458302444e-05,
+        "alerta": false
+      },
+      {
+        "origem": "calcular_frequencia",
+        "destino": "k",
+        "peso": 9.598556639881888e-07,
+        "alerta": false
+      },
+      {
+        "origem": "calcular_frequencia",
+        "destino": "v",
+        "peso": 1.1266127254809058e-05,
+        "alerta": false
+      },
+      {
+        "origem": "calcular_frequencia",
+        "destino": "items",
+        "peso": 7.367887762181151e-05,
+        "alerta": false
+      },
+      {
+        "origem": "calcular_frequencia",
+        "destino": "pipeline_bag_of_words",
+        "peso": 0.00246548091360767,
+        "alerta": true
+      },
+      {
+        "origem": "calcular_frequencia",
+        "destino": "similaridade_cosseno",
+        "peso": 0.00015825023651164623,
+        "alerta": false
+      },
+      {
+        "origem": "calcular_frequencia",
+        "destino": "vec_a",
+        "peso": 4.5758723040813086e-05,
+        "alerta": false
+      },
+      {
+        "origem": "calcular_frequencia",
+        "destino": "vec_b",
+        "peso": 3.0075639920647114e-05,
+        "alerta": false
+      },
+      {
+        "origem": "calcular_frequencia",
+        "destino": "chaves",
+        "peso": 9.393162391309792e-06,
+        "alerta": false
+      },
+      {
+        "origem": "calcular_frequencia",
+        "destino": "set",
+        "peso": 2.06070699277916e-05,
+        "alerta": false
+      },
+      {
+        "origem": "calcular_frequencia",
+        "destino": "dot",
+        "peso": 2.5921618392506693e-06,
+        "alerta": false
+      },
+      {
+        "origem": "calcular_frequencia",
+        "destino": "mag_a",
+        "peso": 7.035427809714495e-07,
+        "alerta": false
+      },
+      {
+        "origem": "calcular_frequencia",
+        "destino": "mag_b",
+        "peso": 5.64536046601363e-07,
+        "alerta": false
+      },
+      {
+        "origem": "freq",
+        "destino": "tokenizar_texto",
+        "peso": 0.00011429854415230996,
+        "alerta": false
+      },
+      {
+        "origem": "freq",
+        "destino": "texto",
+        "peso": 0.00018051627193926834,
+        "alerta": false
+      },
+      {
+        "origem": "freq",
+        "destino": "tokens",
+        "peso": 0.002337071307313939,
+        "alerta": true
+      },
+      {
+        "origem": "freq",
+        "destino": "lower",
+        "peso": 2.656587838600899e-07,
+        "alerta": false
+      },
+      {
+        "origem": "freq",
+        "destino": "split",
+        "peso": 4.978666083843564e-07,
+        "alerta": false
+      },
+      {
+        "origem": "freq",
+        "destino": "t",
+        "peso": 3.0353300672913974e-07,
+        "alerta": false
+      },
+      {
+        "origem": "freq",
+        "destino": "strip",
+        "peso": 1.1883609118967797e-07,
+        "alerta": false
+      },
+      {
+        "origem": "freq",
+        "destino": "len",
+        "peso": 4.626863017165306e-07,
+        "alerta": false
+      },
+      {
+        "origem": "freq",
+        "destino": "calcular_frequencia",
+        "peso": 0.0011025540540382888,
+        "alerta": true
+      },
+      {
+        "origem": "freq",
+        "destino": "token",
+        "peso": 4.298203384678345e-05,
+        "alerta": false
+      },
+      {
+        "origem": "freq",
+        "destino": "get",
+        "peso": 7.969654234329937e-06,
+        "alerta": false
+      },
+      {
+        "origem": "freq",
+        "destino": "normalizar_frequencia",
+        "peso": 0.0044291333428450996,
+        "alerta": true
+      },
+      {
+        "origem": "freq",
+        "destino": "total",
+        "peso": 0.00015178943067439832,
+        "alerta": false
+      },
+      {
+        "origem": "freq",
+        "destino": "sum",
+        "peso": 1.4650257071480155e-05,
+        "alerta": false
+      },
+      {
+        "origem": "freq",
+        "destino": "values",
+        "peso": 5.1646644351421855e-05,
+        "alerta": false
+      },
+      {
+        "origem": "freq",
+        "destino": "k",
+        "peso": 1.967038133443566e-05,
+        "alerta": false
+      },
+      {
+        "origem": "freq",
+        "destino": "v",
+        "peso": 1.6188387689908268e-05,
+        "alerta": false
+      },
+      {
+        "origem": "freq",
+        "destino": "items",
+        "peso": 3.4150540159316733e-05,
+        "alerta": false
+      },
+      {
+        "origem": "freq",
+        "destino": "pipeline_bag_of_words",
+        "peso": 0.0008480462482631472,
+        "alerta": true
+      },
+      {
+        "origem": "freq",
+        "destino": "similaridade_cosseno",
+        "peso": 0.0001709176155730217,
+        "alerta": false
+      },
+      {
+        "origem": "freq",
+        "destino": "vec_a",
+        "peso": 1.5422820069943555e-05,
+        "alerta": false
+      },
+      {
+        "origem": "freq",
+        "destino": "vec_b",
+        "peso": 2.528350008409082e-05,
+        "alerta": false
+      },
+      {
+        "origem": "freq",
+        "destino": "chaves",
+        "peso": 2.6915563012153143e-05,
+        "alerta": false
+      },
+      {
+        "origem": "freq",
+        "destino": "set",
+        "peso": 6.305506030912511e-05,
+        "alerta": false
+      },
+      {
+        "origem": "freq",
+        "destino": "dot",
+        "peso": 1.8878547052736394e-05,
+        "alerta": false
+      },
+      {
+        "origem": "freq",
+        "destino": "mag_a",
+        "peso": 3.088259726761559e-06,
+        "alerta": false
+      },
+      {
+        "origem": "freq",
+        "destino": "mag_b",
+        "peso": 1.8676322686890974e-06,
+        "alerta": false
+      },
+      {
+        "origem": "token",
+        "destino": "tokenizar_texto",
+        "peso": 2.422790089440241e-05,
+        "alerta": false
+      },
+      {
+        "origem": "token",
+        "destino": "texto",
+        "peso": 2.272352458021487e-05,
+        "alerta": false
+      },
+      {
+        "origem": "token",
+        "destino": "tokens",
+        "peso": 4.897948504852442e-05,
+        "alerta": false
+      },
+      {
+        "origem": "token",
+        "destino": "lower",
+        "peso": 0.00011101037671323866,
+        "alerta": false
+      },
+      {
+        "origem": "token",
+        "destino": "split",
+        "peso": 4.373565025161952e-05,
+        "alerta": false
+      },
+      {
+        "origem": "token",
+        "destino": "t",
+        "peso": 4.951713344780728e-05,
+        "alerta": false
+      },
+      {
+        "origem": "token",
+        "destino": "strip",
+        "peso": 2.6536377845332026e-05,
+        "alerta": false
+      },
+      {
+        "origem": "token",
+        "destino": "len",
+        "peso": 7.072717562550679e-05,
+        "alerta": false
+      },
+      {
+        "origem": "token",
+        "destino": "calcular_frequencia",
+        "peso": 2.709614940007062e-05,
+        "alerta": false
+      },
+      {
+        "origem": "token",
+        "destino": "freq",
+        "peso": 3.125512375845574e-05,
+        "alerta": false
+      },
+      {
+        "origem": "token",
+        "destino": "get",
+        "peso": 2.346994506297051e-06,
+        "alerta": false
+      },
+      {
+        "origem": "token",
+        "destino": "normalizar_frequencia",
+        "peso": 1.7293114654291587e-05,
+        "alerta": false
+      },
+      {
+        "origem": "token",
+        "destino": "total",
+        "peso": 4.14955175074283e-05,
+        "alerta": false
+      },
+      {
+        "origem": "token",
+        "destino": "sum",
+        "peso": 8.504013067067717e-07,
+        "alerta": false
+      },
+      {
+        "origem": "token",
+        "destino": "values",
+        "peso": 2.1098728666402167e-06,
+        "alerta": false
+      },
+      {
+        "origem": "token",
+        "destino": "k",
+        "peso": 1.1289596386632184e-06,
+        "alerta": false
+      },
+      {
+        "origem": "token",
+        "destino": "v",
+        "peso": 7.92427636042703e-06,
+        "alerta": false
+      },
+      {
+        "origem": "token",
+        "destino": "items",
+        "peso": 1.0181220204685815e-05,
+        "alerta": false
+      },
+      {
+        "origem": "token",
+        "destino": "pipeline_bag_of_words",
+        "peso": 1.4421655253369994e-05,
+        "alerta": false
+      },
+      {
+        "origem": "token",
+        "destino": "similaridade_cosseno",
+        "peso": 2.139738735909954e-06,
+        "alerta": false
+      },
+      {
+        "origem": "token",
+        "destino": "vec_a",
+        "peso": 4.242081862078824e-07,
+        "alerta": false
+      },
+      {
+        "origem": "token",
+        "destino": "vec_b",
+        "peso": 3.0034534574951977e-06,
+        "alerta": false
+      },
+      {
+        "origem": "token",
+        "destino": "chaves",
+        "peso": 2.5306313844453143e-07,
+        "alerta": false
+      },
+      {
+        "origem": "token",
+        "destino": "set",
+        "peso": 6.304981070570648e-07,
+        "alerta": false
+      },
+      {
+        "origem": "token",
+        "destino": "dot",
+        "peso": 4.401661044539651e-07,
+        "alerta": false
+      },
+      {
+        "origem": "token",
+        "destino": "mag_a",
+        "peso": 1.0590143801891827e-06,
+        "alerta": false
+      },
+      {
+        "origem": "token",
+        "destino": "mag_b",
+        "peso": 3.6948342578095133e-07,
+        "alerta": false
+      },
+      {
+        "origem": "get",
+        "destino": "tokenizar_texto",
+        "peso": 0.00020771313817628348,
+        "alerta": false
+      },
+      {
+        "origem": "get",
+        "destino": "texto",
+        "peso": 5.865484126843512e-05,
+        "alerta": false
+      },
+      {
+        "origem": "get",
+        "destino": "tokens",
+        "peso": 1.3355187547858804e-05,
+        "alerta": false
+      },
+      {
+        "origem": "get",
+        "destino": "lower",
+        "peso": 2.3804755983292125e-05,
+        "alerta": false
+      },
+      {
+        "origem": "get",
+        "destino": "split",
+        "peso": 3.271855166531168e-05,
+        "alerta": false
+      },
+      {
+        "origem": "get",
+        "destino": "t",
+        "peso": 1.765975139278453e-05,
+        "alerta": false
+      },
+      {
+        "origem": "get",
+        "destino": "strip",
+        "peso": 0.00011445683776400983,
+        "alerta": false
+      },
+      {
+        "origem": "get",
+        "destino": "len",
+        "peso": 5.931943451287225e-05,
+        "alerta": false
+      },
+      {
+        "origem": "get",
+        "destino": "calcular_frequencia",
+        "peso": 4.814636228426631e-05,
+        "alerta": false
+      },
+      {
+        "origem": "get",
+        "destino": "freq",
+        "peso": 3.8051017554607824e-06,
+        "alerta": false
+      },
+      {
+        "origem": "get",
+        "destino": "token",
+        "peso": 8.201704986277036e-06,
+        "alerta": false
+      },
+      {
+        "origem": "get",
+        "destino": "normalizar_frequencia",
+        "peso": 5.372751495867435e-05,
+        "alerta": false
+      },
+      {
+        "origem": "get",
+        "destino": "total",
+        "peso": 0.0001851102279033512,
+        "alerta": false
+      },
+      {
+        "origem": "get",
+        "destino": "sum",
+        "peso": 0.00011025490675820038,
+        "alerta": false
+      },
+      {
+        "origem": "get",
+        "destino": "values",
+        "peso": 0.0005956865497864783,
+        "alerta": true
+      },
+      {
+        "origem": "get",
+        "destino": "k",
+        "peso": 0.0012321274261921644,
+        "alerta": true
+      },
+      {
+        "origem": "get",
+        "destino": "v",
+        "peso": 1.4356739484355785e-05,
+        "alerta": false
+      },
+      {
+        "origem": "get",
+        "destino": "items",
+        "peso": 0.00036096619442105293,
+        "alerta": false
+      },
+      {
+        "origem": "get",
+        "destino": "pipeline_bag_of_words",
+        "peso": 0.00011828333715259629,
+        "alerta": false
+      },
+      {
+        "origem": "get",
+        "destino": "similaridade_cosseno",
+        "peso": 0.00017129237208532037,
+        "alerta": false
+      },
+      {
+        "origem": "get",
+        "destino": "vec_a",
+        "peso": 0.0001030928081794021,
+        "alerta": false
+      },
+      {
+        "origem": "get",
+        "destino": "vec_b",
+        "peso": 3.339442021873159e-05,
+        "alerta": false
+      },
+      {
+        "origem": "get",
+        "destino": "chaves",
+        "peso": 0.0008067903982009739,
+        "alerta": true
+      },
+      {
+        "origem": "get",
+        "destino": "set",
+        "peso": 0.0003546579973772168,
+        "alerta": false
+      },
+      {
+        "origem": "get",
+        "destino": "dot",
+        "peso": 0.0001393014972563833,
+        "alerta": false
+      },
+      {
+        "origem": "get",
+        "destino": "mag_a",
+        "peso": 0.00010357895856335138,
+        "alerta": false
+      },
+      {
+        "origem": "get",
+        "destino": "mag_b",
+        "peso": 3.451461513274504e-05,
+        "alerta": false
+      },
+      {
+        "origem": "normalizar_frequencia",
+        "destino": "tokenizar_texto",
+        "peso": 0.0003934549227519061,
+        "alerta": false
+      },
+      {
+        "origem": "normalizar_frequencia",
+        "destino": "texto",
+        "peso": 4.8423624256039534e-05,
+        "alerta": false
+      },
+      {
+        "origem": "normalizar_frequencia",
+        "destino": "tokens",
+        "peso": 0.0006283693801378831,
+        "alerta": true
+      },
+      {
+        "origem": "normalizar_frequencia",
+        "destino": "lower",
+        "peso": 2.8106614341335704e-06,
+        "alerta": false
+      },
+      {
+        "origem": "normalizar_frequencia",
+        "destino": "split",
+        "peso": 1.905066596918914e-06,
+        "alerta": false
+      },
+      {
+        "origem": "normalizar_frequencia",
+        "destino": "t",
+        "peso": 6.00091339159852e-08,
+        "alerta": false
+      },
+      {
+        "origem": "normalizar_frequencia",
+        "destino": "strip",
+        "peso": 1.5309593095480523e-06,
+        "alerta": false
+      },
+      {
+        "origem": "normalizar_frequencia",
+        "destino": "len",
+        "peso": 8.442511736055687e-07,
+        "alerta": false
+      },
+      {
+        "origem": "normalizar_frequencia",
+        "destino": "calcular_frequencia",
+        "peso": 0.0029598505685238968,
+        "alerta": true
+      },
+      {
+        "origem": "normalizar_frequencia",
+        "destino": "freq",
+        "peso": 0.007218435955499964,
+        "alerta": true
+      },
+      {
+        "origem": "normalizar_frequencia",
+        "destino": "token",
+        "peso": 1.580353318786365e-05,
+        "alerta": false
+      },
+      {
+        "origem": "normalizar_frequencia",
+        "destino": "get",
+        "peso": 5.6076893997669686e-05,
+        "alerta": false
+      },
+      {
+        "origem": "normalizar_frequencia",
+        "destino": "total",
+        "peso": 9.542755131925722e-05,
+        "alerta": false
+      },
+      {
+        "origem": "normalizar_frequencia",
+        "destino": "sum",
+        "peso": 4.4965495752486663e-05,
+        "alerta": false
+      },
+      {
+        "origem": "normalizar_frequencia",
+        "destino": "values",
+        "peso": 7.435324368998408e-05,
+        "alerta": false
+      },
+      {
+        "origem": "normalizar_frequencia",
+        "destino": "k",
+        "peso": 2.0799610963097493e-06,
+        "alerta": false
+      },
+      {
+        "origem": "normalizar_frequencia",
+        "destino": "v",
+        "peso": 6.202573656212605e-06,
+        "alerta": false
+      },
+      {
+        "origem": "normalizar_frequencia",
+        "destino": "items",
+        "peso": 7.23431530786911e-05,
+        "alerta": false
+      },
+      {
+        "origem": "normalizar_frequencia",
+        "destino": "pipeline_bag_of_words",
+        "peso": 0.0015524643261284967,
+        "alerta": true
+      },
+      {
+        "origem": "normalizar_frequencia",
+        "destino": "similaridade_cosseno",
+        "peso": 0.0009982568664447765,
+        "alerta": true
+      },
+      {
+        "origem": "normalizar_frequencia",
+        "destino": "vec_a",
+        "peso": 5.3691099072325635e-06,
+        "alerta": false
+      },
+      {
+        "origem": "normalizar_frequencia",
+        "destino": "vec_b",
+        "peso": 2.201955008526316e-05,
+        "alerta": false
+      },
+      {
+        "origem": "normalizar_frequencia",
+        "destino": "chaves",
+        "peso": 1.0585729244537236e-05,
+        "alerta": false
+      },
+      {
+        "origem": "normalizar_frequencia",
+        "destino": "set",
+        "peso": 9.959932348075589e-05,
+        "alerta": false
+      },
+      {
+        "origem": "normalizar_frequencia",
+        "destino": "dot",
+        "peso": 1.1439482932473766e-05,
+        "alerta": false
+      },
+      {
+        "origem": "normalizar_frequencia",
+        "destino": "mag_a",
+        "peso": 1.5310127816108087e-06,
+        "alerta": false
+      },
+      {
+        "origem": "normalizar_frequencia",
+        "destino": "mag_b",
+        "peso": 1.6501174467889325e-06,
+        "alerta": false
+      },
+      {
+        "origem": "total",
+        "destino": "tokenizar_texto",
+        "peso": 6.818837118771626e-05,
+        "alerta": false
+      },
+      {
+        "origem": "total",
+        "destino": "texto",
+        "peso": 6.0333521105349064e-05,
+        "alerta": false
+      },
+      {
+        "origem": "total",
+        "destino": "tokens",
+        "peso": 1.781172644162628e-05,
+        "alerta": false
+      },
+      {
+        "origem": "total",
+        "destino": "lower",
+        "peso": 1.7720340110827237e-05,
+        "alerta": false
+      },
+      {
+        "origem": "total",
+        "destino": "split",
+        "peso": 4.312023156671785e-05,
+        "alerta": false
+      },
+      {
+        "origem": "total",
+        "destino": "t",
+        "peso": 2.1545578420045786e-05,
+        "alerta": false
+      },
+      {
+        "origem": "total",
+        "destino": "strip",
+        "peso": 7.785693742334843e-05,
+        "alerta": false
+      },
+      {
+        "origem": "total",
+        "destino": "len",
+        "peso": 5.045394937042147e-05,
+        "alerta": false
+      },
+      {
+        "origem": "total",
+        "destino": "calcular_frequencia",
+        "peso": 7.607901413090683e-05,
+        "alerta": false
+      },
+      {
+        "origem": "total",
+        "destino": "freq",
+        "peso": 1.6929304365476128e-05,
+        "alerta": false
+      },
+      {
+        "origem": "total",
+        "destino": "token",
+        "peso": 1.006722141028149e-05,
+        "alerta": false
+      },
+      {
+        "origem": "total",
+        "destino": "get",
+        "peso": 0.0001966669806279242,
+        "alerta": false
+      },
+      {
+        "origem": "total",
+        "destino": "normalizar_frequencia",
+        "peso": 8.393151607119112e-05,
+        "alerta": false
+      },
+      {
+        "origem": "total",
+        "destino": "sum",
+        "peso": 4.525944632405299e-07,
+        "alerta": false
+      },
+      {
+        "origem": "total",
+        "destino": "values",
+        "peso": 1.5750023862892704e-07,
+        "alerta": false
+      },
+      {
+        "origem": "total",
+        "destino": "k",
+        "peso": 9.243437671102583e-05,
+        "alerta": false
+      },
+      {
+        "origem": "total",
+        "destino": "v",
+        "peso": 1.1904893426617491e-07,
+        "alerta": false
+      },
+      {
+        "origem": "total",
+        "destino": "items",
+        "peso": 0.000815494277048856,
+        "alerta": true
+      },
+      {
+        "origem": "total",
+        "destino": "pipeline_bag_of_words",
+        "peso": 0.0002615486903648291,
+        "alerta": false
+      },
+      {
+        "origem": "total",
+        "destino": "similaridade_cosseno",
+        "peso": 1.3912583166789513e-05,
+        "alerta": false
+      },
+      {
+        "origem": "total",
+        "destino": "vec_a",
+        "peso": 7.754982599787278e-07,
+        "alerta": false
+      },
+      {
+        "origem": "total",
+        "destino": "vec_b",
+        "peso": 2.2509126533047189e-07,
+        "alerta": false
+      },
+      {
+        "origem": "total",
+        "destino": "chaves",
+        "peso": 6.404369560186751e-05,
+        "alerta": false
+      },
+      {
+        "origem": "total",
+        "destino": "set",
+        "peso": 1.8335802451474592e-05,
+        "alerta": false
+      },
+      {
+        "origem": "total",
+        "destino": "dot",
+        "peso": 4.93619118060451e-05,
+        "alerta": false
+      },
+      {
+        "origem": "total",
+        "destino": "mag_a",
+        "peso": 2.644161941134371e-05,
+        "alerta": false
+      },
+      {
+        "origem": "total",
+        "destino": "mag_b",
+        "peso": 3.861225877699326e-06,
+        "alerta": false
+      },
+      {
+        "origem": "sum",
+        "destino": "tokenizar_texto",
+        "peso": 1.066844599980262e-05,
+        "alerta": false
+      },
+      {
+        "origem": "sum",
+        "destino": "texto",
+        "peso": 1.4021862781987693e-07,
+        "alerta": false
+      },
+      {
+        "origem": "sum",
+        "destino": "tokens",
+        "peso": 3.4576304036212e-06,
+        "alerta": false
+      },
+      {
+        "origem": "sum",
+        "destino": "lower",
+        "peso": 4.868251721745764e-07,
+        "alerta": false
+      },
+      {
+        "origem": "sum",
+        "destino": "split",
+        "peso": 5.744165605392482e-07,
+        "alerta": false
+      },
+      {
+        "origem": "sum",
+        "destino": "t",
+        "peso": 2.7800140856015787e-08,
+        "alerta": false
+      },
+      {
+        "origem": "sum",
+        "destino": "strip",
+        "peso": 1.225825030815031e-06,
+        "alerta": false
+      },
+      {
+        "origem": "sum",
+        "destino": "len",
+        "peso": 1.35359243813582e-06,
+        "alerta": false
+      },
+      {
+        "origem": "sum",
+        "destino": "calcular_frequencia",
+        "peso": 2.814145485293314e-05,
+        "alerta": false
+      },
+      {
+        "origem": "sum",
+        "destino": "freq",
+        "peso": 2.6579195946396794e-06,
+        "alerta": false
+      },
+      {
+        "origem": "sum",
+        "destino": "token",
+        "peso": 1.1362517398083583e-06,
+        "alerta": false
+      },
+      {
+        "origem": "sum",
+        "destino": "get",
+        "peso": 6.413109076675028e-05,
+        "alerta": false
+      },
+      {
+        "origem": "sum",
+        "destino": "normalizar_frequencia",
+        "peso": 5.822965561362382e-05,
+        "alerta": false
+      },
+      {
+        "origem": "sum",
+        "destino": "total",
+        "peso": 4.2438242076059396e-07,
+        "alerta": false
+      },
+      {
+        "origem": "sum",
+        "destino": "values",
+        "peso": 0.0015496239066123962,
+        "alerta": true
+      },
+      {
+        "origem": "sum",
+        "destino": "k",
+        "peso": 1.2095605598005932e-05,
+        "alerta": false
+      },
+      {
+        "origem": "sum",
+        "destino": "v",
+        "peso": 0.0017978681717067957,
+        "alerta": true
+      },
+      {
+        "origem": "sum",
+        "destino": "items",
+        "peso": 3.8923650436117896e-07,
+        "alerta": false
+      },
+      {
+        "origem": "sum",
+        "destino": "pipeline_bag_of_words",
+        "peso": 1.3249561943341956e-05,
+        "alerta": false
+      },
+      {
+        "origem": "sum",
+        "destino": "similaridade_cosseno",
+        "peso": 0.00038170137174477404,
+        "alerta": false
+      },
+      {
+        "origem": "sum",
+        "destino": "vec_a",
+        "peso": 0.00014336506137624383,
+        "alerta": false
+      },
+      {
+        "origem": "sum",
+        "destino": "vec_b",
+        "peso": 0.0005990474989327291,
+        "alerta": true
+      },
+      {
+        "origem": "sum",
+        "destino": "chaves",
+        "peso": 2.3055370547808707e-05,
+        "alerta": false
+      },
+      {
+        "origem": "sum",
+        "destino": "set",
+        "peso": 4.370945316622965e-05,
+        "alerta": false
+      },
+      {
+        "origem": "sum",
+        "destino": "dot",
+        "peso": 0.00021030104835517704,
+        "alerta": false
+      },
+      {
+        "origem": "sum",
+        "destino": "mag_a",
+        "peso": 6.715966871221705e-05,
+        "alerta": false
+      },
+      {
+        "origem": "sum",
+        "destino": "mag_b",
+        "peso": 6.11146679148078e-05,
+        "alerta": false
+      },
+      {
+        "origem": "values",
+        "destino": "tokenizar_texto",
+        "peso": 6.256126168106373e-05,
+        "alerta": false
+      },
+      {
+        "origem": "values",
+        "destino": "texto",
+        "peso": 8.247241112258052e-06,
+        "alerta": false
+      },
+      {
+        "origem": "values",
+        "destino": "tokens",
+        "peso": 0.0001060113087684537,
+        "alerta": false
+      },
+      {
+        "origem": "values",
+        "destino": "lower",
+        "peso": 1.8126405848306604e-05,
+        "alerta": false
+      },
+      {
+        "origem": "values",
+        "destino": "split",
+        "peso": 2.067446621367708e-05,
+        "alerta": false
+      },
+      {
+        "origem": "values",
+        "destino": "t",
+        "peso": 1.5811863818271377e-07,
+        "alerta": false
+      },
+      {
+        "origem": "values",
+        "destino": "strip",
+        "peso": 2.6797801183420233e-05,
+        "alerta": false
+      },
+      {
+        "origem": "values",
+        "destino": "len",
+        "peso": 1.4295308574219234e-05,
+        "alerta": false
+      },
+      {
+        "origem": "values",
+        "destino": "calcular_frequencia",
+        "peso": 7.578999672356683e-05,
+        "alerta": false
+      },
+      {
+        "origem": "values",
+        "destino": "freq",
+        "peso": 0.00012010751379420981,
+        "alerta": false
+      },
+      {
+        "origem": "values",
+        "destino": "token",
+        "peso": 5.425159088190412e-06,
+        "alerta": false
+      },
+      {
+        "origem": "values",
+        "destino": "get",
+        "peso": 0.000583033193834126,
+        "alerta": true
+      },
+      {
+        "origem": "values",
+        "destino": "normalizar_frequencia",
+        "peso": 0.00011388862861037654,
+        "alerta": false
+      },
+      {
+        "origem": "values",
+        "destino": "total",
+        "peso": 9.563319736116682e-07,
+        "alerta": false
+      },
+      {
+        "origem": "values",
+        "destino": "sum",
+        "peso": 0.00318335834890604,
+        "alerta": true
+      },
+      {
+        "origem": "values",
+        "destino": "k",
+        "peso": 0.0003270043816883117,
+        "alerta": false
+      },
+      {
+        "origem": "values",
+        "destino": "v",
+        "peso": 0.003527657827362418,
+        "alerta": true
+      },
+      {
+        "origem": "values",
+        "destino": "items",
+        "peso": 4.652913776226342e-05,
+        "alerta": false
+      },
+      {
+        "origem": "values",
+        "destino": "pipeline_bag_of_words",
+        "peso": 2.367357897778025e-05,
+        "alerta": false
+      },
+      {
+        "origem": "values",
+        "destino": "similaridade_cosseno",
+        "peso": 0.0002069721474202067,
+        "alerta": false
+      },
+      {
+        "origem": "values",
+        "destino": "vec_a",
+        "peso": 0.000771791092120111,
+        "alerta": true
+      },
+      {
+        "origem": "values",
+        "destino": "vec_b",
+        "peso": 0.006615933341284593,
+        "alerta": true
+      },
+      {
+        "origem": "values",
+        "destino": "chaves",
+        "peso": 8.174952017725445e-05,
+        "alerta": false
+      },
+      {
+        "origem": "values",
+        "destino": "set",
+        "peso": 0.0001564118720125407,
+        "alerta": false
+      },
+      {
+        "origem": "values",
+        "destino": "dot",
+        "peso": 4.558925502351485e-05,
+        "alerta": false
+      },
+      {
+        "origem": "values",
+        "destino": "mag_a",
+        "peso": 4.809653970975584e-05,
+        "alerta": false
+      },
+      {
+        "origem": "values",
+        "destino": "mag_b",
+        "peso": 4.834693512142015e-05,
+        "alerta": false
+      },
+      {
+        "origem": "k",
+        "destino": "tokenizar_texto",
+        "peso": 9.958167235405805e-06,
+        "alerta": false
+      },
+      {
+        "origem": "k",
+        "destino": "texto",
+        "peso": 8.677219057062757e-06,
+        "alerta": false
+      },
+      {
+        "origem": "k",
+        "destino": "tokens",
+        "peso": 3.771774496878303e-06,
+        "alerta": false
+      },
+      {
+        "origem": "k",
+        "destino": "lower",
+        "peso": 5.63801563657762e-07,
+        "alerta": false
+      },
+      {
+        "origem": "k",
+        "destino": "split",
+        "peso": 9.216719831783848e-07,
+        "alerta": false
+      },
+      {
+        "origem": "k",
+        "destino": "t",
+        "peso": 7.462896974175237e-06,
+        "alerta": false
+      },
+      {
+        "origem": "k",
+        "destino": "strip",
+        "peso": 1.6855100284374203e-06,
+        "alerta": false
+      },
+      {
+        "origem": "k",
+        "destino": "len",
+        "peso": 1.7301401385338977e-05,
+        "alerta": false
+      },
+      {
+        "origem": "k",
+        "destino": "calcular_frequencia",
+        "peso": 3.6009237760481483e-06,
+        "alerta": false
+      },
+      {
+        "origem": "k",
+        "destino": "freq",
+        "peso": 3.3716092957547517e-06,
+        "alerta": false
+      },
+      {
+        "origem": "k",
+        "destino": "token",
+        "peso": 1.0752797408031256e-07,
+        "alerta": false
+      },
+      {
+        "origem": "k",
+        "destino": "get",
+        "peso": 0.0004570558085106313,
+        "alerta": true
+      },
+      {
+        "origem": "k",
+        "destino": "normalizar_frequencia",
+        "peso": 6.542885468466661e-06,
+        "alerta": false
+      },
+      {
+        "origem": "k",
+        "destino": "total",
+        "peso": 5.2653838793048635e-05,
+        "alerta": false
+      },
+      {
+        "origem": "k",
+        "destino": "sum",
+        "peso": 1.3029248293605633e-05,
+        "alerta": false
+      },
+      {
+        "origem": "k",
+        "destino": "values",
+        "peso": 8.885495481081307e-05,
+        "alerta": false
+      },
+      {
+        "origem": "k",
+        "destino": "v",
+        "peso": 0.00024283232050947845,
+        "alerta": false
+      },
+      {
+        "origem": "k",
+        "destino": "items",
+        "peso": 9.995245636673644e-05,
+        "alerta": false
+      },
+      {
+        "origem": "k",
+        "destino": "pipeline_bag_of_words",
+        "peso": 3.575768408024617e-05,
+        "alerta": false
+      },
+      {
+        "origem": "k",
+        "destino": "similaridade_cosseno",
+        "peso": 0.00010123110717229013,
+        "alerta": false
+      },
+      {
+        "origem": "k",
+        "destino": "vec_a",
+        "peso": 7.710079929286924e-05,
+        "alerta": false
+      },
+      {
+        "origem": "k",
+        "destino": "vec_b",
+        "peso": 0.00017116286229187003,
+        "alerta": false
+      },
+      {
+        "origem": "k",
+        "destino": "chaves",
+        "peso": 0.01075408747419715,
+        "alerta": true
+      },
+      {
+        "origem": "k",
+        "destino": "set",
+        "peso": 3.547047890606336e-05,
+        "alerta": false
+      },
+      {
+        "origem": "k",
+        "destino": "dot",
+        "peso": 0.00024897430557757616,
+        "alerta": false
+      },
+      {
+        "origem": "k",
+        "destino": "mag_a",
+        "peso": 0.000252689904300496,
+        "alerta": false
+      },
+      {
+        "origem": "k",
+        "destino": "mag_b",
+        "peso": 9.374736691825092e-05,
+        "alerta": false
+      },
+      {
+        "origem": "v",
+        "destino": "tokenizar_texto",
+        "peso": 1.0842435666328736e-06,
+        "alerta": false
+      },
+      {
+        "origem": "v",
+        "destino": "texto",
+        "peso": 8.678172775944404e-07,
+        "alerta": false
+      },
+      {
+        "origem": "v",
+        "destino": "tokens",
+        "peso": 1.2151738095174855e-05,
+        "alerta": false
+      },
+      {
+        "origem": "v",
+        "destino": "lower",
+        "peso": 9.556097779750417e-08,
+        "alerta": false
+      },
+      {
+        "origem": "v",
+        "destino": "split",
+        "peso": 8.766399872683905e-08,
+        "alerta": false
+      },
+      {
+        "origem": "v",
+        "destino": "t",
+        "peso": 1.0246927786283777e-06,
+        "alerta": false
+      },
+      {
+        "origem": "v",
+        "destino": "strip",
+        "peso": 1.6125301272040815e-07,
+        "alerta": false
+      },
+      {
+        "origem": "v",
+        "destino": "len",
+        "peso": 7.466503575415118e-07,
+        "alerta": false
+      },
+      {
+        "origem": "v",
+        "destino": "calcular_frequencia",
+        "peso": 9.219213059926309e-06,
+        "alerta": false
+      },
+      {
+        "origem": "v",
+        "destino": "freq",
+        "peso": 1.1605094641709002e-05,
+        "alerta": false
+      },
+      {
+        "origem": "v",
+        "destino": "token",
+        "peso": 3.954806743422523e-06,
+        "alerta": false
+      },
+      {
+        "origem": "v",
+        "destino": "get",
+        "peso": 1.43265324368258e-05,
+        "alerta": false
+      },
+      {
+        "origem": "v",
+        "destino": "normalizar_frequencia",
+        "peso": 5.496616495292983e-06,
+        "alerta": false
+      },
+      {
+        "origem": "v",
+        "destino": "total",
+        "peso": 1.6015098935895367e-07,
+        "alerta": false
+      },
+      {
+        "origem": "v",
+        "destino": "sum",
+        "peso": 0.0027718720957636833,
+        "alerta": true
+      },
+      {
+        "origem": "v",
+        "destino": "values",
+        "peso": 0.0016329444479197264,
+        "alerta": true
+      },
+      {
+        "origem": "v",
+        "destino": "k",
+        "peso": 0.0005527045577764511,
+        "alerta": true
+      },
+      {
+        "origem": "v",
+        "destino": "items",
+        "peso": 3.7847001976842876e-08,
+        "alerta": false
+      },
+      {
+        "origem": "v",
+        "destino": "pipeline_bag_of_words",
+        "peso": 1.5440681733837534e-06,
+        "alerta": false
+      },
+      {
+        "origem": "v",
+        "destino": "similaridade_cosseno",
+        "peso": 4.2295651188136875e-05,
+        "alerta": false
+      },
+      {
+        "origem": "v",
+        "destino": "vec_a",
+        "peso": 0.00034857686841860414,
+        "alerta": false
+      },
+      {
+        "origem": "v",
+        "destino": "vec_b",
+        "peso": 0.002551330253481865,
+        "alerta": true
+      },
+      {
+        "origem": "v",
+        "destino": "chaves",
+        "peso": 4.994521304979571e-06,
+        "alerta": false
+      },
+      {
+        "origem": "v",
+        "destino": "set",
+        "peso": 5.5851141951279715e-06,
+        "alerta": false
+      },
+      {
+        "origem": "v",
+        "destino": "dot",
+        "peso": 9.867142580333166e-06,
+        "alerta": false
+      },
+      {
+        "origem": "v",
+        "destino": "mag_a",
+        "peso": 2.977168939348e-05,
+        "alerta": false
+      },
+      {
+        "origem": "v",
+        "destino": "mag_b",
+        "peso": 2.3560084931280773e-05,
+        "alerta": false
+      },
+      {
+        "origem": "items",
+        "destino": "tokenizar_texto",
+        "peso": 0.00020092563863727264,
+        "alerta": false
+      },
+      {
+        "origem": "items",
+        "destino": "texto",
+        "peso": 4.397984594106674e-05,
+        "alerta": false
+      },
+      {
+        "origem": "items",
+        "destino": "tokens",
+        "peso": 3.800642904631483e-05,
+        "alerta": false
+      },
+      {
+        "origem": "items",
+        "destino": "lower",
+        "peso": 5.838571087224409e-05,
+        "alerta": false
+      },
+      {
+        "origem": "items",
+        "destino": "split",
+        "peso": 0.00011217202700208873,
+        "alerta": false
+      },
+      {
+        "origem": "items",
+        "destino": "t",
+        "peso": 3.584668957046233e-05,
+        "alerta": false
+      },
+      {
+        "origem": "items",
+        "destino": "strip",
+        "peso": 4.2236224544467404e-05,
+        "alerta": false
+      },
+      {
+        "origem": "items",
+        "destino": "len",
+        "peso": 0.00014437956269830465,
+        "alerta": false
+      },
+      {
+        "origem": "items",
+        "destino": "calcular_frequencia",
+        "peso": 8.682819922493461e-05,
+        "alerta": false
+      },
+      {
+        "origem": "items",
+        "destino": "freq",
+        "peso": 1.4620846286561573e-05,
+        "alerta": false
+      },
+      {
+        "origem": "items",
+        "destino": "token",
+        "peso": 7.815207936801016e-06,
+        "alerta": false
+      },
+      {
+        "origem": "items",
+        "destino": "get",
+        "peso": 0.0002573420060798526,
+        "alerta": false
+      },
+      {
+        "origem": "items",
+        "destino": "normalizar_frequencia",
+        "peso": 0.00011546531173475419,
+        "alerta": false
+      },
+      {
+        "origem": "items",
+        "destino": "total",
+        "peso": 0.0009591237176209688,
+        "alerta": true
+      },
+      {
+        "origem": "items",
+        "destino": "sum",
+        "peso": 4.1334615730193036e-07,
+        "alerta": false
+      },
+      {
+        "origem": "items",
+        "destino": "values",
+        "peso": 8.431200512859505e-06,
+        "alerta": false
+      },
+      {
+        "origem": "items",
+        "destino": "k",
+        "peso": 0.00019348134810570627,
+        "alerta": false
+      },
+      {
+        "origem": "items",
+        "destino": "v",
+        "peso": 3.146165639122955e-08,
+        "alerta": false
+      },
+      {
+        "origem": "items",
+        "destino": "pipeline_bag_of_words",
+        "peso": 0.000710549539819892,
+        "alerta": true
+      },
+      {
+        "origem": "items",
+        "destino": "similaridade_cosseno",
+        "peso": 1.0467556632777684e-05,
+        "alerta": false
+      },
+      {
+        "origem": "items",
+        "destino": "vec_a",
+        "peso": 5.625389576380257e-07,
+        "alerta": false
+      },
+      {
+        "origem": "items",
+        "destino": "vec_b",
+        "peso": 3.4247970859269117e-07,
+        "alerta": false
+      },
+      {
+        "origem": "items",
+        "destino": "chaves",
+        "peso": 9.51796282606665e-05,
+        "alerta": false
+      },
+      {
+        "origem": "items",
+        "destino": "set",
+        "peso": 2.2834836272522807e-05,
+        "alerta": false
+      },
+      {
+        "origem": "items",
+        "destino": "dot",
+        "peso": 7.611233741044998e-06,
+        "alerta": false
+      },
+      {
+        "origem": "items",
+        "destino": "mag_a",
+        "peso": 1.0588459057695825e-06,
+        "alerta": false
+      },
+      {
+        "origem": "items",
+        "destino": "mag_b",
+        "peso": 1.7694055145511811e-06,
+        "alerta": false
+      },
+      {
+        "origem": "pipeline_bag_of_words",
+        "destino": "tokenizar_texto",
+        "peso": 0.0010710873764418509,
+        "alerta": true
+      },
+      {
+        "origem": "pipeline_bag_of_words",
+        "destino": "texto",
+        "peso": 0.00046733213821426034,
+        "alerta": true
+      },
+      {
+        "origem": "pipeline_bag_of_words",
+        "destino": "tokens",
+        "peso": 0.0003871514702387642,
+        "alerta": false
+      },
+      {
+        "origem": "pipeline_bag_of_words",
+        "destino": "lower",
+        "peso": 9.875177803613561e-06,
+        "alerta": false
+      },
+      {
+        "origem": "pipeline_bag_of_words",
+        "destino": "split",
+        "peso": 6.215904964587285e-06,
+        "alerta": false
+      },
+      {
+        "origem": "pipeline_bag_of_words",
+        "destino": "t",
+        "peso": 2.116448212875964e-06,
+        "alerta": false
+      },
+      {
+        "origem": "pipeline_bag_of_words",
+        "destino": "strip",
+        "peso": 8.491605577936362e-06,
+        "alerta": false
+      },
+      {
+        "origem": "pipeline_bag_of_words",
+        "destino": "len",
+        "peso": 1.9838188304025346e-05,
+        "alerta": false
+      },
+      {
+        "origem": "pipeline_bag_of_words",
+        "destino": "calcular_frequencia",
+        "peso": 0.000741612024111895,
+        "alerta": true
+      },
+      {
+        "origem": "pipeline_bag_of_words",
+        "destino": "freq",
+        "peso": 7.291587306618956e-05,
+        "alerta": false
+      },
+      {
+        "origem": "pipeline_bag_of_words",
+        "destino": "token",
+        "peso": 2.5566532956742904e-06,
+        "alerta": false
+      },
+      {
+        "origem": "pipeline_bag_of_words",
+        "destino": "get",
+        "peso": 4.407504119236754e-05,
+        "alerta": false
+      },
+      {
+        "origem": "pipeline_bag_of_words",
+        "destino": "normalizar_frequencia",
+        "peso": 0.0004640290812394411,
+        "alerta": true
+      },
+      {
+        "origem": "pipeline_bag_of_words",
+        "destino": "total",
+        "peso": 0.0001096193513408902,
+        "alerta": false
+      },
+      {
+        "origem": "pipeline_bag_of_words",
+        "destino": "sum",
+        "peso": 1.3391813971403671e-06,
+        "alerta": false
+      },
+      {
+        "origem": "pipeline_bag_of_words",
+        "destino": "values",
+        "peso": 6.139704022903711e-06,
+        "alerta": false
+      },
+      {
+        "origem": "pipeline_bag_of_words",
+        "destino": "k",
+        "peso": 7.152064271005136e-05,
+        "alerta": false
+      },
+      {
+        "origem": "pipeline_bag_of_words",
+        "destino": "v",
+        "peso": 1.4179406195223366e-07,
+        "alerta": false
+      },
+      {
+        "origem": "pipeline_bag_of_words",
+        "destino": "items",
+        "peso": 0.0007837301610769438,
+        "alerta": true
+      },
+      {
+        "origem": "pipeline_bag_of_words",
+        "destino": "similaridade_cosseno",
+        "peso": 0.00043039723296176967,
+        "alerta": false
+      },
+      {
+        "origem": "pipeline_bag_of_words",
+        "destino": "vec_a",
+        "peso": 4.349094854747125e-06,
+        "alerta": false
+      },
+      {
+        "origem": "pipeline_bag_of_words",
+        "destino": "vec_b",
+        "peso": 3.818953887600531e-06,
+        "alerta": false
+      },
+      {
+        "origem": "pipeline_bag_of_words",
+        "destino": "chaves",
+        "peso": 0.00013707073308718724,
+        "alerta": false
+      },
+      {
+        "origem": "pipeline_bag_of_words",
+        "destino": "set",
+        "peso": 2.0578208542636795e-05,
+        "alerta": false
+      },
+      {
+        "origem": "pipeline_bag_of_words",
+        "destino": "dot",
+        "peso": 7.633290124431369e-06,
+        "alerta": false
+      },
+      {
+        "origem": "pipeline_bag_of_words",
+        "destino": "mag_a",
+        "peso": 7.916392465154959e-07,
+        "alerta": false
+      },
+      {
+        "origem": "pipeline_bag_of_words",
+        "destino": "mag_b",
+        "peso": 4.395130936868121e-07,
+        "alerta": false
+      },
+      {
+        "origem": "similaridade_cosseno",
+        "destino": "tokenizar_texto",
+        "peso": 4.067509923645828e-05,
+        "alerta": false
+      },
+      {
+        "origem": "similaridade_cosseno",
+        "destino": "texto",
+        "peso": 3.713506982551605e-06,
+        "alerta": false
+      },
+      {
+        "origem": "similaridade_cosseno",
+        "destino": "tokens",
+        "peso": 8.77701000674625e-06,
+        "alerta": false
+      },
+      {
+        "origem": "similaridade_cosseno",
+        "destino": "lower",
+        "peso": 4.184322684912851e-06,
+        "alerta": false
+      },
+      {
+        "origem": "similaridade_cosseno",
+        "destino": "split",
+        "peso": 4.96819268391846e-06,
+        "alerta": false
+      },
+      {
+        "origem": "similaridade_cosseno",
+        "destino": "t",
+        "peso": 1.3096056176006447e-08,
+        "alerta": false
+      },
+      {
+        "origem": "similaridade_cosseno",
+        "destino": "strip",
+        "peso": 1.5987293896354719e-06,
+        "alerta": false
+      },
+      {
+        "origem": "similaridade_cosseno",
+        "destino": "len",
+        "peso": 3.001656807555264e-07,
+        "alerta": false
+      },
+      {
+        "origem": "similaridade_cosseno",
+        "destino": "calcular_frequencia",
+        "peso": 5.5692940869838435e-05,
+        "alerta": false
+      },
+      {
+        "origem": "similaridade_cosseno",
+        "destino": "freq",
+        "peso": 0.00012346171518272188,
+        "alerta": false
+      },
+      {
+        "origem": "similaridade_cosseno",
+        "destino": "token",
+        "peso": 3.992117163826541e-07,
+        "alerta": false
+      },
+      {
+        "origem": "similaridade_cosseno",
+        "destino": "get",
+        "peso": 2.8851529740287723e-05,
+        "alerta": false
+      },
+      {
+        "origem": "similaridade_cosseno",
+        "destino": "normalizar_frequencia",
+        "peso": 0.0005103824986857648,
+        "alerta": true
+      },
+      {
+        "origem": "similaridade_cosseno",
+        "destino": "total",
+        "peso": 7.879775531754213e-06,
+        "alerta": false
+      },
+      {
+        "origem": "similaridade_cosseno",
+        "destino": "sum",
+        "peso": 2.325616125225289e-05,
+        "alerta": false
+      },
+      {
+        "origem": "similaridade_cosseno",
+        "destino": "values",
+        "peso": 3.382725299161393e-05,
+        "alerta": false
+      },
+      {
+        "origem": "similaridade_cosseno",
+        "destino": "k",
+        "peso": 1.4292620367736422e-05,
+        "alerta": false
+      },
+      {
+        "origem": "similaridade_cosseno",
+        "destino": "v",
+        "peso": 2.7493013346559436e-06,
+        "alerta": false
+      },
+      {
+        "origem": "similaridade_cosseno",
+        "destino": "items",
+        "peso": 4.607864736629251e-06,
+        "alerta": false
+      },
+      {
+        "origem": "similaridade_cosseno",
+        "destino": "pipeline_bag_of_words",
+        "peso": 0.00037994006472254855,
+        "alerta": false
+      },
+      {
+        "origem": "similaridade_cosseno",
+        "destino": "vec_a",
+        "peso": 8.760498747592682e-06,
+        "alerta": false
+      },
+      {
+        "origem": "similaridade_cosseno",
+        "destino": "vec_b",
+        "peso": 2.1340098122718266e-05,
+        "alerta": false
+      },
+      {
+        "origem": "similaridade_cosseno",
+        "destino": "chaves",
+        "peso": 6.422087192601924e-05,
+        "alerta": false
+      },
+      {
+        "origem": "similaridade_cosseno",
+        "destino": "set",
+        "peso": 0.0003042434441990086,
+        "alerta": false
+      },
+      {
+        "origem": "similaridade_cosseno",
+        "destino": "dot",
+        "peso": 0.0003485900815576315,
+        "alerta": false
+      },
+      {
+        "origem": "similaridade_cosseno",
+        "destino": "mag_a",
+        "peso": 1.9682109019586712e-05,
+        "alerta": false
+      },
+      {
+        "origem": "similaridade_cosseno",
+        "destino": "mag_b",
+        "peso": 1.821739096742801e-05,
+        "alerta": false
+      },
+      {
+        "origem": "vec_a",
+        "destino": "tokenizar_texto",
+        "peso": 0.0002406548177936606,
+        "alerta": false
+      },
+      {
+        "origem": "vec_a",
+        "destino": "texto",
+        "peso": 0.00017208738063345663,
+        "alerta": false
+      },
+      {
+        "origem": "vec_a",
+        "destino": "tokens",
+        "peso": 0.0001373034424937537,
+        "alerta": false
+      },
+      {
+        "origem": "vec_a",
+        "destino": "lower",
+        "peso": 5.081711928293468e-07,
+        "alerta": false
+      },
+      {
+        "origem": "vec_a",
+        "destino": "split",
+        "peso": 5.766228809989116e-07,
+        "alerta": false
+      },
+      {
+        "origem": "vec_a",
+        "destino": "t",
+        "peso": 9.05984402758501e-07,
+        "alerta": false
+      },
+      {
+        "origem": "vec_a",
+        "destino": "strip",
+        "peso": 5.119826293290922e-07,
+        "alerta": false
+      },
+      {
+        "origem": "vec_a",
+        "destino": "len",
+        "peso": 2.730213509494206e-06,
+        "alerta": false
+      },
+      {
+        "origem": "vec_a",
+        "destino": "calcular_frequencia",
+        "peso": 5.019508590622637e-05,
+        "alerta": false
+      },
+      {
+        "origem": "vec_a",
+        "destino": "freq",
+        "peso": 3.346670170382519e-05,
+        "alerta": false
+      },
+      {
+        "origem": "vec_a",
+        "destino": "token",
+        "peso": 6.923770001776575e-07,
+        "alerta": false
+      },
+      {
+        "origem": "vec_a",
+        "destino": "get",
+        "peso": 0.00014019530984417847,
+        "alerta": false
+      },
+      {
+        "origem": "vec_a",
+        "destino": "normalizar_frequencia",
+        "peso": 1.5702779819548596e-05,
+        "alerta": false
+      },
+      {
+        "origem": "vec_a",
+        "destino": "total",
+        "peso": 2.2897070645437148e-06,
+        "alerta": false
+      },
+      {
+        "origem": "vec_a",
+        "destino": "sum",
+        "peso": 0.00023329153676362088,
+        "alerta": false
+      },
+      {
+        "origem": "vec_a",
+        "destino": "values",
+        "peso": 0.0027739913978924355,
+        "alerta": true
+      },
+      {
+        "origem": "vec_a",
+        "destino": "k",
+        "peso": 0.00013269398671885332,
+        "alerta": false
+      },
+      {
+        "origem": "vec_a",
+        "destino": "v",
+        "peso": 0.0010287282445157568,
+        "alerta": true
+      },
+      {
+        "origem": "vec_a",
+        "destino": "items",
+        "peso": 1.1068070193687163e-06,
+        "alerta": false
+      },
+      {
+        "origem": "vec_a",
+        "destino": "pipeline_bag_of_words",
+        "peso": 3.572717724052511e-05,
+        "alerta": false
+      },
+      {
+        "origem": "vec_a",
+        "destino": "similaridade_cosseno",
+        "peso": 0.0001959597354600971,
+        "alerta": false
+      },
+      {
+        "origem": "vec_a",
+        "destino": "vec_b",
+        "peso": 0.013691297990994321,
+        "alerta": true
+      },
+      {
+        "origem": "vec_a",
+        "destino": "chaves",
+        "peso": 0.0003961689750819157,
+        "alerta": false
+      },
+      {
+        "origem": "vec_a",
+        "destino": "set",
+        "peso": 2.0381500386671785e-05,
+        "alerta": false
+      },
+      {
+        "origem": "vec_a",
+        "destino": "dot",
+        "peso": 9.966525006651257e-05,
+        "alerta": false
+      },
+      {
+        "origem": "vec_a",
+        "destino": "mag_a",
+        "peso": 0.00014657555544140955,
+        "alerta": false
+      },
+      {
+        "origem": "vec_a",
+        "destino": "mag_b",
+        "peso": 0.0001204642269133021,
+        "alerta": false
+      },
+      {
+        "origem": "vec_b",
+        "destino": "tokenizar_texto",
+        "peso": 3.0251239801752188e-05,
+        "alerta": false
+      },
+      {
+        "origem": "vec_b",
+        "destino": "texto",
+        "peso": 3.7567952252478186e-05,
+        "alerta": false
+      },
+      {
+        "origem": "vec_b",
+        "destino": "tokens",
+        "peso": 8.185550864760039e-05,
+        "alerta": false
+      },
+      {
+        "origem": "vec_b",
+        "destino": "lower",
+        "peso": 1.0355693878712675e-06,
+        "alerta": false
+      },
+      {
+        "origem": "vec_b",
+        "destino": "split",
+        "peso": 6.755165221269029e-07,
+        "alerta": false
+      },
+      {
+        "origem": "vec_b",
+        "destino": "t",
+        "peso": 7.097259716222956e-07,
+        "alerta": false
+      },
+      {
+        "origem": "vec_b",
+        "destino": "strip",
+        "peso": 5.635055136584318e-07,
+        "alerta": false
+      },
+      {
+        "origem": "vec_b",
+        "destino": "len",
+        "peso": 1.4158172613557933e-06,
+        "alerta": false
+      },
+      {
+        "origem": "vec_b",
+        "destino": "calcular_frequencia",
+        "peso": 2.8760606356728305e-05,
+        "alerta": false
+      },
+      {
+        "origem": "vec_b",
+        "destino": "freq",
+        "peso": 4.007102506875526e-05,
+        "alerta": false
+      },
+      {
+        "origem": "vec_b",
+        "destino": "token",
+        "peso": 5.8421167826357605e-06,
+        "alerta": false
+      },
+      {
+        "origem": "vec_b",
+        "destino": "get",
+        "peso": 3.700385786942206e-05,
+        "alerta": false
+      },
+      {
+        "origem": "vec_b",
+        "destino": "normalizar_frequencia",
+        "peso": 2.3454936581401853e-05,
+        "alerta": false
+      },
+      {
+        "origem": "vec_b",
+        "destino": "total",
+        "peso": 3.140855255878705e-07,
+        "alerta": false
+      },
+      {
+        "origem": "vec_b",
+        "destino": "sum",
+        "peso": 0.0007690194373329481,
+        "alerta": true
+      },
+      {
+        "origem": "vec_b",
+        "destino": "values",
+        "peso": 0.008856288933505615,
+        "alerta": true
+      },
+      {
+        "origem": "vec_b",
+        "destino": "k",
+        "peso": 9.91063085772718e-05,
+        "alerta": false
+      },
+      {
+        "origem": "vec_b",
+        "destino": "v",
+        "peso": 0.003244512054758767,
+        "alerta": true
+      },
+      {
+        "origem": "vec_b",
+        "destino": "items",
+        "peso": 3.819168246839884e-07,
+        "alerta": false
+      },
+      {
+        "origem": "vec_b",
+        "destino": "pipeline_bag_of_words",
+        "peso": 2.519920902462521e-05,
+        "alerta": false
+      },
+      {
+        "origem": "vec_b",
+        "destino": "similaridade_cosseno",
+        "peso": 0.0002989493586504804,
+        "alerta": false
+      },
+      {
+        "origem": "vec_b",
+        "destino": "vec_a",
+        "peso": 0.012195728357053466,
+        "alerta": true
+      },
+      {
+        "origem": "vec_b",
+        "destino": "chaves",
+        "peso": 0.00015435763513475345,
+        "alerta": false
+      },
+      {
+        "origem": "vec_b",
+        "destino": "set",
+        "peso": 2.0277088272753947e-05,
+        "alerta": false
+      },
+      {
+        "origem": "vec_b",
+        "destino": "dot",
+        "peso": 0.00014834604129039994,
+        "alerta": false
+      },
+      {
+        "origem": "vec_b",
+        "destino": "mag_a",
+        "peso": 0.0002513737765386597,
+        "alerta": false
+      },
+      {
+        "origem": "vec_b",
+        "destino": "mag_b",
+        "peso": 0.0004209495616830989,
+        "alerta": false
+      },
+      {
+        "origem": "chaves",
+        "destino": "tokenizar_texto",
+        "peso": 1.899729780537503e-05,
+        "alerta": false
+      },
+      {
+        "origem": "chaves",
+        "destino": "texto",
+        "peso": 2.808055660352693e-05,
+        "alerta": false
+      },
+      {
+        "origem": "chaves",
+        "destino": "tokens",
+        "peso": 1.8247640885723133e-05,
+        "alerta": false
+      },
+      {
+        "origem": "chaves",
+        "destino": "lower",
+        "peso": 4.714567154451288e-07,
+        "alerta": false
+      },
+      {
+        "origem": "chaves",
+        "destino": "split",
+        "peso": 2.29994572009673e-06,
+        "alerta": false
+      },
+      {
+        "origem": "chaves",
+        "destino": "t",
+        "peso": 6.638986178586492e-06,
+        "alerta": false
+      },
+      {
+        "origem": "chaves",
+        "destino": "strip",
+        "peso": 1.5255067751240858e-06,
+        "alerta": false
+      },
+      {
+        "origem": "chaves",
+        "destino": "len",
+        "peso": 2.1500276488950476e-05,
+        "alerta": false
+      },
+      {
+        "origem": "chaves",
+        "destino": "calcular_frequencia",
+        "peso": 1.1207196261390587e-05,
+        "alerta": false
+      },
+      {
+        "origem": "chaves",
+        "destino": "freq",
+        "peso": 1.8505723119233153e-05,
+        "alerta": false
+      },
+      {
+        "origem": "chaves",
+        "destino": "token",
+        "peso": 4.980228140993859e-08,
+        "alerta": false
+      },
+      {
+        "origem": "chaves",
+        "destino": "get",
+        "peso": 0.0004129014414502308,
+        "alerta": false
+      },
+      {
+        "origem": "chaves",
+        "destino": "normalizar_frequencia",
+        "peso": 1.6462336426619523e-05,
+        "alerta": false
+      },
+      {
+        "origem": "chaves",
+        "destino": "total",
+        "peso": 4.719561184174381e-05,
+        "alerta": false
+      },
+      {
+        "origem": "chaves",
+        "destino": "sum",
+        "peso": 1.6249705367954448e-05,
+        "alerta": false
+      },
+      {
+        "origem": "chaves",
+        "destino": "values",
+        "peso": 0.00013735622633248568,
+        "alerta": false
+      },
+      {
+        "origem": "chaves",
+        "destino": "k",
+        "peso": 0.013334732037037611,
+        "alerta": true
+      },
+      {
+        "origem": "chaves",
+        "destino": "v",
+        "peso": 4.684606437876937e-06,
+        "alerta": false
+      },
+      {
+        "origem": "chaves",
+        "destino": "items",
+        "peso": 0.00031007685174699873,
+        "alerta": false
+      },
+      {
+        "origem": "chaves",
+        "destino": "pipeline_bag_of_words",
+        "peso": 0.00034608963583845513,
+        "alerta": false
+      },
+      {
+        "origem": "chaves",
+        "destino": "similaridade_cosseno",
+        "peso": 0.0003420245796275724,
+        "alerta": false
+      },
+      {
+        "origem": "chaves",
+        "destino": "vec_a",
+        "peso": 0.00016821791238423126,
+        "alerta": false
+      },
+      {
+        "origem": "chaves",
+        "destino": "vec_b",
+        "peso": 8.927062420601335e-05,
+        "alerta": false
+      },
+      {
+        "origem": "chaves",
+        "destino": "set",
+        "peso": 0.0001267114421352744,
+        "alerta": false
+      },
+      {
+        "origem": "chaves",
+        "destino": "dot",
+        "peso": 0.0004921415529679507,
+        "alerta": true
+      },
+      {
+        "origem": "chaves",
+        "destino": "mag_a",
+        "peso": 0.00027388953215753037,
+        "alerta": false
+      },
+      {
+        "origem": "chaves",
+        "destino": "mag_b",
+        "peso": 9.24276901059784e-05,
+        "alerta": false
+      },
+      {
+        "origem": "set",
+        "destino": "tokenizar_texto",
+        "peso": 6.825494392614928e-05,
+        "alerta": false
+      },
+      {
+        "origem": "set",
+        "destino": "texto",
+        "peso": 3.3984476885962067e-06,
+        "alerta": false
+      },
+      {
+        "origem": "set",
+        "destino": "tokens",
+        "peso": 1.991264412026794e-06,
+        "alerta": false
+      },
+      {
+        "origem": "set",
+        "destino": "lower",
+        "peso": 1.4720568287884817e-05,
+        "alerta": false
+      },
+      {
+        "origem": "set",
+        "destino": "split",
+        "peso": 4.7319535951828584e-05,
+        "alerta": false
+      },
+      {
+        "origem": "set",
+        "destino": "t",
+        "peso": 4.0972594206323265e-08,
+        "alerta": false
+      },
+      {
+        "origem": "set",
+        "destino": "strip",
+        "peso": 5.648553269566037e-06,
+        "alerta": false
+      },
+      {
+        "origem": "set",
+        "destino": "len",
+        "peso": 3.7500105918297777e-06,
+        "alerta": false
+      },
+      {
+        "origem": "set",
+        "destino": "calcular_frequencia",
+        "peso": 3.1169392665712316e-05,
+        "alerta": false
+      },
+      {
+        "origem": "set",
+        "destino": "freq",
+        "peso": 2.3910508389235474e-05,
+        "alerta": false
+      },
+      {
+        "origem": "set",
+        "destino": "token",
+        "peso": 4.0772872011984873e-07,
+        "alerta": false
+      },
+      {
+        "origem": "set",
+        "destino": "get",
+        "peso": 0.0002856413775589317,
+        "alerta": false
+      },
+      {
+        "origem": "set",
+        "destino": "normalizar_frequencia",
+        "peso": 0.00010776963478877275,
+        "alerta": false
+      },
+      {
+        "origem": "set",
+        "destino": "total",
+        "peso": 3.304268466308713e-05,
+        "alerta": false
+      },
+      {
+        "origem": "set",
+        "destino": "sum",
+        "peso": 8.147816697601229e-05,
+        "alerta": false
+      },
+      {
+        "origem": "set",
+        "destino": "values",
+        "peso": 5.5750620958860964e-05,
+        "alerta": false
+      },
+      {
+        "origem": "set",
+        "destino": "k",
+        "peso": 6.442066660383716e-05,
+        "alerta": false
+      },
+      {
+        "origem": "set",
+        "destino": "v",
+        "peso": 3.7007450828241417e-06,
+        "alerta": false
+      },
+      {
+        "origem": "set",
+        "destino": "items",
+        "peso": 4.998554868507199e-05,
+        "alerta": false
+      },
+      {
+        "origem": "set",
+        "destino": "pipeline_bag_of_words",
+        "peso": 6.257564694221531e-05,
+        "alerta": false
+      },
+      {
+        "origem": "set",
+        "destino": "similaridade_cosseno",
+        "peso": 0.0005933895299676806,
+        "alerta": true
+      },
+      {
+        "origem": "set",
+        "destino": "vec_a",
+        "peso": 7.971818831720157e-06,
+        "alerta": false
+      },
+      {
+        "origem": "set",
+        "destino": "vec_b",
+        "peso": 1.1133751589416837e-05,
+        "alerta": false
+      },
+      {
+        "origem": "set",
+        "destino": "chaves",
+        "peso": 0.00016743124433560297,
+        "alerta": false
+      },
+      {
+        "origem": "set",
+        "destino": "dot",
+        "peso": 5.88037000852637e-05,
+        "alerta": false
+      },
+      {
+        "origem": "set",
+        "destino": "mag_a",
+        "peso": 2.0586980099324137e-05,
+        "alerta": false
+      },
+      {
+        "origem": "set",
+        "destino": "mag_b",
+        "peso": 1.0647794776256584e-05,
+        "alerta": false
+      },
+      {
+        "origem": "dot",
+        "destino": "tokenizar_texto",
+        "peso": 1.9155523034442012e-06,
+        "alerta": false
+      },
+      {
+        "origem": "dot",
+        "destino": "texto",
+        "peso": 1.0287860732205445e-06,
+        "alerta": false
+      },
+      {
+        "origem": "dot",
+        "destino": "tokens",
+        "peso": 7.876215401362666e-07,
+        "alerta": false
+      },
+      {
+        "origem": "dot",
+        "destino": "lower",
+        "peso": 2.012941513385158e-05,
+        "alerta": false
+      },
+      {
+        "origem": "dot",
+        "destino": "split",
+        "peso": 3.743995330296457e-05,
+        "alerta": false
+      },
+      {
+        "origem": "dot",
+        "destino": "t",
+        "peso": 1.4191591617418453e-06,
+        "alerta": false
+      },
+      {
+        "origem": "dot",
+        "destino": "strip",
+        "peso": 3.208478301530704e-05,
+        "alerta": false
+      },
+      {
+        "origem": "dot",
+        "destino": "len",
+        "peso": 5.816254997625947e-06,
+        "alerta": false
+      },
+      {
+        "origem": "dot",
+        "destino": "calcular_frequencia",
+        "peso": 1.5489282579513504e-06,
+        "alerta": false
+      },
+      {
+        "origem": "dot",
+        "destino": "freq",
+        "peso": 5.2284603953012265e-06,
+        "alerta": false
+      },
+      {
+        "origem": "dot",
+        "destino": "token",
+        "peso": 1.145226207199812e-07,
+        "alerta": false
+      },
+      {
+        "origem": "dot",
+        "destino": "get",
+        "peso": 4.969927977072075e-05,
+        "alerta": false
+      },
+      {
+        "origem": "dot",
+        "destino": "normalizar_frequencia",
+        "peso": 7.524272705593051e-06,
+        "alerta": false
+      },
+      {
+        "origem": "dot",
+        "destino": "total",
+        "peso": 2.32155744015472e-05,
+        "alerta": false
+      },
+      {
+        "origem": "dot",
+        "destino": "sum",
+        "peso": 0.00026486036949791014,
+        "alerta": false
+      },
+      {
+        "origem": "dot",
+        "destino": "values",
+        "peso": 6.367964670062065e-05,
+        "alerta": false
+      },
+      {
+        "origem": "dot",
+        "destino": "k",
+        "peso": 0.0002455668291077018,
+        "alerta": false
+      },
+      {
+        "origem": "dot",
+        "destino": "v",
+        "peso": 2.022481021413114e-05,
+        "alerta": false
+      },
+      {
+        "origem": "dot",
+        "destino": "items",
+        "peso": 4.258419721736573e-06,
+        "alerta": false
+      },
+      {
+        "origem": "dot",
+        "destino": "pipeline_bag_of_words",
+        "peso": 1.252418357060898e-05,
+        "alerta": false
+      },
+      {
+        "origem": "dot",
+        "destino": "similaridade_cosseno",
+        "peso": 0.000668858783943246,
+        "alerta": true
+      },
+      {
+        "origem": "dot",
+        "destino": "vec_a",
+        "peso": 3.436224991067623e-05,
+        "alerta": false
+      },
+      {
+        "origem": "dot",
+        "destino": "vec_b",
+        "peso": 6.092272936560524e-05,
+        "alerta": false
+      },
+      {
+        "origem": "dot",
+        "destino": "chaves",
+        "peso": 0.00016963805683190003,
+        "alerta": false
+      },
+      {
+        "origem": "dot",
+        "destino": "set",
+        "peso": 3.078032023040578e-05,
+        "alerta": false
+      },
+      {
+        "origem": "dot",
+        "destino": "mag_a",
+        "peso": 0.002084646800843378,
+        "alerta": true
+      },
+      {
+        "origem": "dot",
+        "destino": "mag_b",
+        "peso": 0.0010724268310392897,
+        "alerta": true
+      },
+      {
+        "origem": "mag_a",
+        "destino": "tokenizar_texto",
+        "peso": 1.1842610984697583e-06,
+        "alerta": false
+      },
+      {
+        "origem": "mag_a",
+        "destino": "texto",
+        "peso": 1.2061938908421628e-06,
+        "alerta": false
+      },
+      {
+        "origem": "mag_a",
+        "destino": "tokens",
+        "peso": 6.494501860743185e-07,
+        "alerta": false
+      },
+      {
+        "origem": "mag_a",
+        "destino": "lower",
+        "peso": 1.4249812314422646e-05,
+        "alerta": false
+      },
+      {
+        "origem": "mag_a",
+        "destino": "split",
+        "peso": 5.446496046109436e-05,
+        "alerta": false
+      },
+      {
+        "origem": "mag_a",
+        "destino": "t",
+        "peso": 2.888994185923366e-05,
+        "alerta": false
+      },
+      {
+        "origem": "mag_a",
+        "destino": "strip",
+        "peso": 1.2464436016064914e-05,
+        "alerta": false
+      },
+      {
+        "origem": "mag_a",
+        "destino": "len",
+        "peso": 2.020427685541411e-05,
+        "alerta": false
+      },
+      {
+        "origem": "mag_a",
+        "destino": "calcular_frequencia",
+        "peso": 9.110400623531708e-07,
+        "alerta": false
+      },
+      {
+        "origem": "mag_a",
+        "destino": "freq",
+        "peso": 3.731238128542221e-06,
+        "alerta": false
+      },
+      {
+        "origem": "mag_a",
+        "destino": "token",
+        "peso": 2.753020614439568e-07,
+        "alerta": false
+      },
+      {
+        "origem": "mag_a",
+        "destino": "get",
+        "peso": 7.905105424773258e-05,
+        "alerta": false
+      },
+      {
+        "origem": "mag_a",
+        "destino": "normalizar_frequencia",
+        "peso": 2.874872893901933e-06,
+        "alerta": false
+      },
+      {
+        "origem": "mag_a",
+        "destino": "total",
+        "peso": 2.9099511569559883e-05,
+        "alerta": false
+      },
+      {
+        "origem": "mag_a",
+        "destino": "sum",
+        "peso": 0.00010344243613265765,
+        "alerta": false
+      },
+      {
+        "origem": "mag_a",
+        "destino": "values",
+        "peso": 3.8053703974583186e-05,
+        "alerta": false
+      },
+      {
+        "origem": "mag_a",
+        "destino": "k",
+        "peso": 0.00027880852091281366,
+        "alerta": false
+      },
+      {
+        "origem": "mag_a",
+        "destino": "v",
+        "peso": 6.951745551001902e-05,
+        "alerta": false
+      },
+      {
+        "origem": "mag_a",
+        "destino": "items",
+        "peso": 1.2314950481595588e-06,
+        "alerta": false
+      },
+      {
+        "origem": "mag_a",
+        "destino": "pipeline_bag_of_words",
+        "peso": 4.705814573991943e-06,
+        "alerta": false
+      },
+      {
+        "origem": "mag_a",
+        "destino": "similaridade_cosseno",
+        "peso": 0.0002174495644534805,
+        "alerta": false
+      },
+      {
+        "origem": "mag_a",
+        "destino": "vec_a",
+        "peso": 0.00012000347245096539,
+        "alerta": false
+      },
+      {
+        "origem": "mag_a",
+        "destino": "vec_b",
+        "peso": 0.00018569317681895982,
+        "alerta": false
+      },
+      {
+        "origem": "mag_a",
+        "destino": "chaves",
+        "peso": 0.00018516718409955502,
+        "alerta": false
+      },
+      {
+        "origem": "mag_a",
+        "destino": "set",
+        "peso": 3.421610229755364e-05,
+        "alerta": false
+      },
+      {
+        "origem": "mag_a",
+        "destino": "dot",
+        "peso": 0.00525932510693868,
+        "alerta": true
+      },
+      {
+        "origem": "mag_a",
+        "destino": "mag_b",
+        "peso": 0.01085031291262971,
+        "alerta": true
+      },
+      {
+        "origem": "mag_b",
+        "destino": "tokenizar_texto",
+        "peso": 1.0033181748130776e-06,
+        "alerta": false
+      },
+      {
+        "origem": "mag_b",
+        "destino": "texto",
+        "peso": 9.337972433816807e-07,
+        "alerta": false
+      },
+      {
+        "origem": "mag_b",
+        "destino": "tokens",
+        "peso": 6.280134543759333e-07,
+        "alerta": false
+      },
+      {
+        "origem": "mag_b",
+        "destino": "lower",
+        "peso": 1.5130990504985675e-05,
+        "alerta": false
+      },
+      {
+        "origem": "mag_b",
+        "destino": "split",
+        "peso": 3.0400306665493797e-05,
+        "alerta": false
+      },
+      {
+        "origem": "mag_b",
+        "destino": "t",
+        "peso": 2.2921273587902153e-05,
+        "alerta": false
+      },
+      {
+        "origem": "mag_b",
+        "destino": "strip",
+        "peso": 8.779234273485296e-06,
+        "alerta": false
+      },
+      {
+        "origem": "mag_b",
+        "destino": "len",
+        "peso": 1.3344847199429447e-05,
+        "alerta": false
+      },
+      {
+        "origem": "mag_b",
+        "destino": "calcular_frequencia",
+        "peso": 1.3325129204488917e-06,
+        "alerta": false
+      },
+      {
+        "origem": "mag_b",
+        "destino": "freq",
+        "peso": 4.521084122188768e-06,
+        "alerta": false
+      },
+      {
+        "origem": "mag_b",
+        "destino": "token",
+        "peso": 3.3956010270230763e-07,
+        "alerta": false
+      },
+      {
+        "origem": "mag_b",
+        "destino": "get",
+        "peso": 4.753933353640605e-05,
+        "alerta": false
+      },
+      {
+        "origem": "mag_b",
+        "destino": "normalizar_frequencia",
+        "peso": 4.704382635487664e-06,
+        "alerta": false
+      },
+      {
+        "origem": "mag_b",
+        "destino": "total",
+        "peso": 1.366774480023499e-05,
+        "alerta": false
+      },
+      {
+        "origem": "mag_b",
+        "destino": "sum",
+        "peso": 0.00014474364312870117,
+        "alerta": false
+      },
+      {
+        "origem": "mag_b",
+        "destino": "values",
+        "peso": 0.00011869907272436346,
+        "alerta": false
+      },
+      {
+        "origem": "mag_b",
+        "destino": "k",
+        "peso": 0.00029098205171370256,
+        "alerta": false
+      },
+      {
+        "origem": "mag_b",
+        "destino": "v",
+        "peso": 0.00015276180541453263,
+        "alerta": false
+      },
+      {
+        "origem": "mag_b",
+        "destino": "items",
+        "peso": 4.890224469515185e-06,
+        "alerta": false
+      },
+      {
+        "origem": "mag_b",
+        "destino": "pipeline_bag_of_words",
+        "peso": 3.217675347584537e-06,
+        "alerta": false
+      },
+      {
+        "origem": "mag_b",
+        "destino": "similaridade_cosseno",
+        "peso": 0.0003067401372997362,
+        "alerta": false
+      },
+      {
+        "origem": "mag_b",
+        "destino": "vec_a",
+        "peso": 9.280531836945254e-05,
+        "alerta": false
+      },
+      {
+        "origem": "mag_b",
+        "destino": "vec_b",
+        "peso": 0.0004356164168307765,
+        "alerta": true
+      },
+      {
+        "origem": "mag_b",
+        "destino": "chaves",
+        "peso": 0.00018604227443574928,
+        "alerta": false
+      },
+      {
+        "origem": "mag_b",
+        "destino": "set",
+        "peso": 1.741395802431119e-05,
+        "alerta": false
+      },
+      {
+        "origem": "mag_b",
+        "destino": "dot",
+        "peso": 0.005968649173155427,
+        "alerta": true
+      },
+      {
+        "origem": "mag_b",
+        "destino": "mag_a",
+        "peso": 0.02137301065441635,
+        "alerta": true
+      }
+    ]
+  },
+  "alertas": [
+    {
+      "camada": 3,
+      "origem": "tokenizar_texto",
+      "destino": "texto",
+      "peso_atencao": 0.0033547914451143392,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 6,
+      "origem": "tokenizar_texto",
+      "destino": "tokens",
+      "peso_atencao": 0.0011131945906931327,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 6,
+      "origem": "tokenizar_texto",
+      "destino": "calcular_frequencia",
+      "peso_atencao": 0.0017417038858790572,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 6,
+      "origem": "tokenizar_texto",
+      "destino": "pipeline_bag_of_words",
+      "peso_atencao": 0.001602576692849176,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 7,
+      "origem": "texto",
+      "destino": "tokenizar_texto",
+      "peso_atencao": 0.005313054464447002,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 6,
+      "origem": "texto",
+      "destino": "tokens",
+      "peso_atencao": 0.002201355683306853,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 6,
+      "origem": "texto",
+      "destino": "pipeline_bag_of_words",
+      "peso_atencao": 0.0008590969518991187,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 6,
+      "origem": "tokens",
+      "destino": "tokenizar_texto",
+      "peso_atencao": 0.0018825924813023044,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 6,
+      "origem": "tokens",
+      "destino": "texto",
+      "peso_atencao": 0.0019082158105447888,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 5,
+      "origem": "tokens",
+      "destino": "calcular_frequencia",
+      "peso_atencao": 0.0019629592295839554,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 6,
+      "origem": "tokens",
+      "destino": "freq",
+      "peso_atencao": 0.0022842089529149234,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 6,
+      "origem": "tokens",
+      "destino": "normalizar_frequencia",
+      "peso_atencao": 0.0005912803795321711,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 6,
+      "origem": "tokens",
+      "destino": "pipeline_bag_of_words",
+      "peso_atencao": 0.0012522524754915918,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 10,
+      "origem": "lower",
+      "destino": "split",
+      "peso_atencao": 0.0248193871229887,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 4,
+      "origem": "lower",
+      "destino": "strip",
+      "peso_atencao": 0.0010091885924339294,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 6,
+      "origem": "split",
+      "destino": "lower",
+      "peso_atencao": 0.00766976922750473,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 4,
+      "origem": "split",
+      "destino": "strip",
+      "peso_atencao": 0.0006311478791758418,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 6,
+      "origem": "t",
+      "destino": "split",
+      "peso_atencao": 0.0007701663416810334,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 6,
+      "origem": "t",
+      "destino": "strip",
+      "peso_atencao": 0.0011177053675055504,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 10,
+      "origem": "t",
+      "destino": "len",
+      "peso_atencao": 0.0207323357462883,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 5,
+      "origem": "strip",
+      "destino": "lower",
+      "peso_atencao": 0.001730064395815134,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 6,
+      "origem": "strip",
+      "destino": "split",
+      "peso_atencao": 0.0015759735833853483,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 4,
+      "origem": "strip",
+      "destino": "len",
+      "peso_atencao": 0.0007931645959615707,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 7,
+      "origem": "len",
+      "destino": "lower",
+      "peso_atencao": 0.0007512681768275797,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 7,
+      "origem": "len",
+      "destino": "split",
+      "peso_atencao": 0.0012719781370833516,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 9,
+      "origem": "len",
+      "destino": "t",
+      "peso_atencao": 0.017415117472410202,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 7,
+      "origem": "len",
+      "destino": "strip",
+      "peso_atencao": 0.0026651558000594378,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 6,
+      "origem": "calcular_frequencia",
+      "destino": "tokenizar_texto",
+      "peso_atencao": 0.0025969246360343983,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 7,
+      "origem": "calcular_frequencia",
+      "destino": "tokens",
+      "peso_atencao": 0.00394098368835532,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 8,
+      "origem": "calcular_frequencia",
+      "destino": "freq",
+      "peso_atencao": 0.0013506554266011033,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 6,
+      "origem": "calcular_frequencia",
+      "destino": "normalizar_frequencia",
+      "peso_atencao": 0.0034328409452601114,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 6,
+      "origem": "calcular_frequencia",
+      "destino": "pipeline_bag_of_words",
+      "peso_atencao": 0.00246548091360767,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 6,
+      "origem": "freq",
+      "destino": "tokens",
+      "peso_atencao": 0.002337071307313939,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 7,
+      "origem": "freq",
+      "destino": "calcular_frequencia",
+      "peso_atencao": 0.0011025540540382888,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 5,
+      "origem": "freq",
+      "destino": "normalizar_frequencia",
+      "peso_atencao": 0.0044291333428450996,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 6,
+      "origem": "freq",
+      "destino": "pipeline_bag_of_words",
+      "peso_atencao": 0.0008480462482631472,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 6,
+      "origem": "get",
+      "destino": "values",
+      "peso_atencao": 0.0005956865497864783,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 6,
+      "origem": "get",
+      "destino": "k",
+      "peso_atencao": 0.0012321274261921644,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 5,
+      "origem": "get",
+      "destino": "chaves",
+      "peso_atencao": 0.0008067903982009739,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 6,
+      "origem": "normalizar_frequencia",
+      "destino": "tokens",
+      "peso_atencao": 0.0006283693801378831,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 3,
+      "origem": "normalizar_frequencia",
+      "destino": "calcular_frequencia",
+      "peso_atencao": 0.0029598505685238968,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 7,
+      "origem": "normalizar_frequencia",
+      "destino": "freq",
+      "peso_atencao": 0.007218435955499964,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 6,
+      "origem": "normalizar_frequencia",
+      "destino": "pipeline_bag_of_words",
+      "peso_atencao": 0.0015524643261284967,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 4,
+      "origem": "normalizar_frequencia",
+      "destino": "similaridade_cosseno",
+      "peso_atencao": 0.0009982568664447765,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 6,
+      "origem": "total",
+      "destino": "items",
+      "peso_atencao": 0.000815494277048856,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 5,
+      "origem": "sum",
+      "destino": "values",
+      "peso_atencao": 0.0015496239066123962,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 5,
+      "origem": "sum",
+      "destino": "v",
+      "peso_atencao": 0.0017978681717067957,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 7,
+      "origem": "sum",
+      "destino": "vec_b",
+      "peso_atencao": 0.0005990474989327291,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 7,
+      "origem": "values",
+      "destino": "get",
+      "peso_atencao": 0.000583033193834126,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 6,
+      "origem": "values",
+      "destino": "sum",
+      "peso_atencao": 0.00318335834890604,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 5,
+      "origem": "values",
+      "destino": "v",
+      "peso_atencao": 0.003527657827362418,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 6,
+      "origem": "values",
+      "destino": "vec_a",
+      "peso_atencao": 0.000771791092120111,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 9,
+      "origem": "values",
+      "destino": "vec_b",
+      "peso_atencao": 0.006615933341284593,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 5,
+      "origem": "k",
+      "destino": "get",
+      "peso_atencao": 0.0004570558085106313,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 6,
+      "origem": "k",
+      "destino": "chaves",
+      "peso_atencao": 0.01075408747419715,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 5,
+      "origem": "v",
+      "destino": "sum",
+      "peso_atencao": 0.0027718720957636833,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 4,
+      "origem": "v",
+      "destino": "values",
+      "peso_atencao": 0.0016329444479197264,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 6,
+      "origem": "v",
+      "destino": "k",
+      "peso_atencao": 0.0005527045577764511,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 10,
+      "origem": "v",
+      "destino": "vec_b",
+      "peso_atencao": 0.002551330253481865,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 6,
+      "origem": "items",
+      "destino": "total",
+      "peso_atencao": 0.0009591237176209688,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 4,
+      "origem": "items",
+      "destino": "pipeline_bag_of_words",
+      "peso_atencao": 0.000710549539819892,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 6,
+      "origem": "pipeline_bag_of_words",
+      "destino": "tokenizar_texto",
+      "peso_atencao": 0.0010710873764418509,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 6,
+      "origem": "pipeline_bag_of_words",
+      "destino": "texto",
+      "peso_atencao": 0.00046733213821426034,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 6,
+      "origem": "pipeline_bag_of_words",
+      "destino": "calcular_frequencia",
+      "peso_atencao": 0.000741612024111895,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 6,
+      "origem": "pipeline_bag_of_words",
+      "destino": "normalizar_frequencia",
+      "peso_atencao": 0.0004640290812394411,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 4,
+      "origem": "pipeline_bag_of_words",
+      "destino": "items",
+      "peso_atencao": 0.0007837301610769438,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 7,
+      "origem": "similaridade_cosseno",
+      "destino": "normalizar_frequencia",
+      "peso_atencao": 0.0005103824986857648,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 6,
+      "origem": "vec_a",
+      "destino": "values",
+      "peso_atencao": 0.0027739913978924355,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 6,
+      "origem": "vec_a",
+      "destino": "v",
+      "peso_atencao": 0.0010287282445157568,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 6,
+      "origem": "vec_a",
+      "destino": "vec_b",
+      "peso_atencao": 0.013691297990994321,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 5,
+      "origem": "vec_b",
+      "destino": "sum",
+      "peso_atencao": 0.0007690194373329481,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 5,
+      "origem": "vec_b",
+      "destino": "values",
+      "peso_atencao": 0.008856288933505615,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 4,
+      "origem": "vec_b",
+      "destino": "v",
+      "peso_atencao": 0.003244512054758767,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 6,
+      "origem": "vec_b",
+      "destino": "vec_a",
+      "peso_atencao": 0.012195728357053466,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 6,
+      "origem": "chaves",
+      "destino": "k",
+      "peso_atencao": 0.013334732037037611,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 6,
+      "origem": "chaves",
+      "destino": "dot",
+      "peso_atencao": 0.0004921415529679507,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 4,
+      "origem": "set",
+      "destino": "similaridade_cosseno",
+      "peso_atencao": 0.0005933895299676806,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 12,
+      "origem": "dot",
+      "destino": "similaridade_cosseno",
+      "peso_atencao": 0.000668858783943246,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 6,
+      "origem": "dot",
+      "destino": "mag_a",
+      "peso_atencao": 0.002084646800843378,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 6,
+      "origem": "dot",
+      "destino": "mag_b",
+      "peso_atencao": 0.0010724268310392897,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 6,
+      "origem": "mag_a",
+      "destino": "dot",
+      "peso_atencao": 0.00525932510693868,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 6,
+      "origem": "mag_a",
+      "destino": "mag_b",
+      "peso_atencao": 0.01085031291262971,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 5,
+      "origem": "mag_b",
+      "destino": "vec_b",
+      "peso_atencao": 0.0004356164168307765,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 6,
+      "origem": "mag_b",
+      "destino": "dot",
+      "peso_atencao": 0.005968649173155427,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    },
+    {
+      "camada": 6,
+      "origem": "mag_b",
+      "destino": "mag_a",
+      "peso_atencao": 0.02137301065441635,
+      "mensagem": "Detecção de proximidade semântica excessiva (Possível Acoplamento Oculto)."
+    }
+  ],
+  "metricas_adicionais": {
+    "num_nos": 28,
+    "num_arestas": 756,
+    "densidade": 1.0,
+    "centralidade_pagerank": {
+      "tokenizar_texto": 0.04759367120563318,
+      "texto": 0.0334796870089488,
+      "tokens": 0.04031671123525784,
+      "lower": 0.06272579428461117,
+      "split": 0.06616534006246652,
+      "t": 0.03301906167141414,
+      "strip": 0.018398043523177823,
+      "len": 0.03805231585832502,
+      "calcular_frequencia": 0.03995218503335223,
+      "freq": 0.03775802517477026,
+      "token": 0.0063840667498466334,
+      "get": 0.01680265352663614,
+      "normalizar_frequencia": 0.043051433840626055,
+      "total": 0.016161286792485484,
+      "sum": 0.0254217236504834,
+      "values": 0.04022111262138837,
+      "k": 0.05407080600075169,
+      "v": 0.02885419813419871,
+      "items": 0.021702151992085944,
+      "pipeline_bag_of_words": 0.04416734277576422,
+      "similaridade_cosseno": 0.02535254201449274,
+      "vec_a": 0.03215147817291339,
+      "vec_b": 0.051824351338329355,
+      "chaves": 0.05322073603044148,
+      "set": 0.01210867655621754,
+      "dot": 0.031528768331833365,
+      "mag_a": 0.04321781607235279,
+      "mag_b": 0.03629802034119549
+    }
+  }
+}

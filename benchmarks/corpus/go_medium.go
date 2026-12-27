@@ -1,0 +1,21 @@
+package main
+func f0(x0, y0 int) int { z0 := x0 + y0; return z0 }
+func f1(x1, y1 int) int { z1 := x1 + y1; return z1 }
+func f2(x2, y2 int) int { z2 := x2 + y2; return z2 }
+func f3(x3, y3 int) int { z3 := x3 + y3; return z3 }
+func f4(x4, y4 int) int { z4 := x4 + y4; return z4 }
+func f5(x5, y5 int) int { z5 := x5 + y5; return z5 }
+func f6(x6, y6 int) int { z6 := x6 + y6; return z6 }
+func f7(x7, y7 int) int { z7 := x7 + y7; return z7 }
+func f8(x8, y8 int) int { z8 := x8 + y8; return z8 }
+func f9(x9, y9 int) int { z9 := x9 + y9; return z9 }
+func f10(x10, y10 int) int { z10 := x10 + y10; return z10 }
+func f11(x11, y11 int) int { z11 := x11 + y11; return z11 }
+func f12(x12, y12 int) int { z12 := x12 + y12; return z12 }
+func f13(x13, y13 int) int { z13 := x13 + y13; return z13 }
+func f14(x14, y14 int) int { z14 := x14 + y14; return z14 }
+func f15(x15, y15 int) int { z15 := x15 + y15; return z15 }
+func f16(x16, y16 int) int { z16 := x16 + y16; return z16 }
+func f17(x17, y17 int) int { z17 := x17 + y17; return z17 }
+func f18(x18, y18 int) int { z18 := x18 + y18; return z18 }
+func f19(x19, y19 int) int { z19 := x19 + y19; return z19 }
