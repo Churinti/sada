@@ -10,7 +10,8 @@ export function activate(context: vscode.ExtensionContext) {
             return;
         }
         const filePath = editor.document.fileName;
-        const cliPath = process.env.SADA_CLI_PATH || 'cli.py';
+        const defaultCliPath = path.resolve(__dirname, '..', '..', 'cli.py');
+        const cliPath = process.env.SADA_CLI_PATH || defaultCliPath;
         const python = process.env.SADA_PYTHON || 'python';
         const args = [cliPath, filePath, '--json'];
         if (process.env.SADA_MODEL) {
@@ -20,8 +21,10 @@ export function activate(context: vscode.ExtensionContext) {
             args.push('--quantize');
         }
         const cwd = path.dirname(cliPath) !== '.' ? path.dirname(cliPath) : undefined;
-        execFile(python, args, { cwd }, (err, stdout, stderr) => {
+        execFile(python, args, { cwd, maxBuffer: 10 * 1024 * 1024 }, (err, stdout, stderr) => {
             if (err) {
+                // stderr pode conter avisos (torch/transformers/--quantize) mesmo com exit 0;
+                // só trata como falha quando o processo retornou código de erro.
                 vscode.window.showErrorMessage(`SADA erro: ${stderr || err.message}`);
                 return;
             }
