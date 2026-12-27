@@ -15,6 +15,10 @@
 
 </div>
 
+<p align="center">
+  <img src="dash.png" alt="Dashboard SADA" width="900" />
+</p>
+
 ---
 
 ## 📑 Sumário
@@ -645,4 +649,3 @@ SOFTWARE.
 
 </div>
 
-<!-- CI test trigger -->
