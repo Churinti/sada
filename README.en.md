@@ -12,7 +12,7 @@
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.2%2B-ef4444?style=for-the-badge&logo=pytorch&logoColor=white)](https://pytorch.org/)
 [![Tree-sitter](https://img.shields.io/badge/Tree--sitter-0.21%2B-f59e0b?style=for-the-badge&logo=tree&logoColor=white)](https://tree-sitter.github.io/)
 [![License MIT](https://img.shields.io/badge/License-MIT-a5b4fc?style=for-the-badge&logo=open-source-initiative&logoColor=white)](LICENSE)
-[![Tests](https://img.shields.io/badge/Tests-31%20cases%20%2F%208%20suites-16a34a?style=for-the-badge&logo=pytest&logoColor=white)](#-tests)
+[![Tests](https://img.shields.io/badge/Tests-38%20cases%20%2F%209%20suites-16a34a?style=for-the-badge&logo=pytest&logoColor=white)](#-tests)
 
 > **"H4CK TH3 PL4N3T. Knowledge must be free, autonomous and transparent."**
 
@@ -197,7 +197,7 @@ SADA_project/
 ├── iniciar_sada.bat               # 🪟 Starts the dashboard and opens the browser (Windows)
 ├── seed_batch.py                  # 🌱 Seeds the database with benchmark data
 ├── seed_history.py                # 🌱 Seeds the database with analysis history
-├── test_*.py                      # 🧪 Test suites (31 cases in 8 files)
+├── test_*.py                      # 🧪 Test suites (38 cases in 9 files)
 ├── Plano de imprementação 001.txt # 📄 Original planning document
 │
 ├── Dockerfile                     # 🐳 Docker packaging
@@ -345,7 +345,7 @@ python -m benchmark.runner
 
 ## 🧪 Tests
 
-The project has **31 test cases in 8 files** (`unittest`). Most load CodeBERT on first run, so they may take a while.
+The project has **38 test cases in 9 files** (`unittest`). Most load CodeBERT on first run, so they may take a while.
 
 | File | Cases | Covers |
 |------|:-----:|--------|
@@ -357,6 +357,7 @@ The project has **31 test cases in 8 files** (`unittest`). Most load CodeBERT on
 | `test_gpu_lote_notificacoes.py` | 5 | Device (CPU/GPU), batching and notifications |
 | `test_smoke_linguagens.py` | 6 | Language smoke tests |
 | `test_fase4_onnx.py` | 4 | ONNX backend: FP32 parity, QInt8, cache key and micro-batch order |
+| `test_dashboard_security.py` | 7 | Dashboard auth: 401 without session, register without privilege escalation, invalid pooling, large payload, slug and no-auth mode |
 
 ```bash
 # Run one file

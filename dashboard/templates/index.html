@@ -1596,6 +1596,20 @@
 <body>
 
     <!-- ================================================================
+         AUTH GATE (SADA_AUTH_REQUIRED=1)
+    ================================================================ -->
+    <div id="authGate" style="display:none; position:fixed; inset:0; z-index:9999; background:rgba(3,7,18,0.96); backdrop-filter:blur(10px); align-items:center; justify-content:center;">
+        <form id="authGateForm" style="width:min(380px,90vw); background:#111827; border:1px solid rgba(255,255,255,0.1); border-radius:16px; padding:2rem; display:flex; flex-direction:column; gap:0.9rem; box-shadow:0 8px 32px rgba(0,0,0,0.45);">
+            <h2 style="color:#fff; margin:0; font-family:'Outfit',sans-serif; font-size:1.4rem;">SADA — Login</h2>
+            <p style="color:#9ca3af; margin:0; font-size:0.85rem;">Autenticação ativa neste servidor. Entre para acessar o dashboard.</p>
+            <input id="authGateUser" type="text" autocomplete="username" placeholder="Usuário" required style="background:#0b0f19; border:1px solid rgba(255,255,255,0.12); border-radius:8px; padding:0.65rem 0.8rem; color:#f3f4f6; font-family:'Space Grotesk',sans-serif;">
+            <input id="authGatePass" type="password" autocomplete="current-password" placeholder="Senha" required style="background:#0b0f19; border:1px solid rgba(255,255,255,0.12); border-radius:8px; padding:0.65rem 0.8rem; color:#f3f4f6; font-family:'Space Grotesk',sans-serif;">
+            <button type="submit" style="background:linear-gradient(135deg,#6366f1,#10b981); border:none; border-radius:8px; padding:0.7rem 1rem; color:#fff; font-weight:600; cursor:pointer; font-family:'Space Grotesk',sans-serif;">Entrar</button>
+            <div id="authGateMsg" style="color:#ef4444; font-size:0.8rem; min-height:1.2em;"></div>
+        </form>
+    </div>
+
+    <!-- ================================================================
          TOPBAR
     ================================================================ -->
     <header class="topbar">
@@ -2660,6 +2674,11 @@ def processar_pedido(valor, desconto, taxa):
             async loadStats() {
                 try {
                     const res = await fetch('/api/history/stats/summary');
+                    if (res.status === 401) {
+                        showAuthGate();
+                        return;
+                    }
+                    if (!res.ok) throw new Error(`HTTP ${res.status}`);
                     const stats = await res.json();
                     
                     document.getElementById('totalAnalyses').textContent = stats.total_analyses || 0;
@@ -2687,6 +2706,11 @@ def processar_pedido(valor, desconto, taxa):
                     });
 
                     const res = await fetch(`/api/history?${params}`);
+                    if (res.status === 401) {
+                        showAuthGate();
+                        timeline.innerHTML = '<div style="color:var(--text-muted);text-align:center;padding:3rem;font-size:0.85rem">🔒 Faça login para ver o histórico.</div>';
+                        return;
+                    }
                     if (!res.ok) {
                         if (res.status === 429) throw new Error("Muitas requisições. Aguarde alguns instantes.");
                         throw new Error("Falha ao recuperar dados do SQLite.");
@@ -3354,6 +3378,12 @@ def processar_pedido(valor, desconto, taxa):
         async function fetchReports() {
             try {
                 const res = await fetch("/api/reports");
+                if (res.status === 401) {
+                    showAuthGate();
+                    reportSelect.innerHTML = '<option value="">Faça login para ver relatórios...</option>';
+                    return;
+                }
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
                 const reports = await res.json();
 
                 reportSelect.innerHTML = '<option value="">Selecione um relatório...</option>';
@@ -3846,6 +3876,11 @@ def processar_pedido(valor, desconto, taxa):
                 container.innerHTML = '<div style="color:var(--text-muted);">Carregando...</div>';
                 try {
                     const r = await fetch('/api/projects');
+                    if (r.status === 401) {
+                        showAuthGate();
+                        container.innerHTML = '<div style="color:var(--text-muted);">🔒 Faça login para ver os projetos.</div>';
+                        return;
+                    }
                     const data = await r.json();
                     const items = data.items || [];
                     if (!items.length) {
@@ -3992,10 +4027,77 @@ def processar_pedido(valor, desconto, taxa):
         };
 
         // ================================================================
+        // AUTENTICAÇÃO (SADA_AUTH_REQUIRED=1)
+        // ================================================================
+        function showAuthGate(message) {
+            const gate = document.getElementById('authGate');
+            if (!gate) return;
+            gate.style.display = 'flex';
+            const msg = document.getElementById('authGateMsg');
+            if (msg) msg.textContent = message || '';
+        }
+
+        function hideAuthGate() {
+            const gate = document.getElementById('authGate');
+            if (gate) gate.style.display = 'none';
+        }
+
+        function refreshDashboardData() {
+            fetchReports();
+            if (window.historyManager) {
+                window.historyManager.loadStats();
+                window.historyManager.loadHistory();
+            }
+            if (window.ProjectManager) {
+                window.ProjectManager.reload();
+            }
+        }
+
+        (() => {
+            const form = document.getElementById('authGateForm');
+            if (!form) return;
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const username = document.getElementById('authGateUser').value.trim();
+                const password = document.getElementById('authGatePass').value;
+                const msg = document.getElementById('authGateMsg');
+                try {
+                    const res = await fetch('/api/auth/login', {
+                        method: 'POST',
+                        headers: {'Content-Type': 'application/json'},
+                        body: JSON.stringify({username, password})
+                    });
+                    const data = await res.json().catch(() => ({}));
+                    if (!res.ok) {
+                        msg.textContent = data.detail || 'Falha no login.';
+                        return;
+                    }
+                    document.getElementById('authGatePass').value = '';
+                    hideAuthGate();
+                    refreshDashboardData();
+                } catch (err) {
+                    msg.textContent = 'Erro ao conectar com o servidor.';
+                }
+            });
+        })();
+
+        // ================================================================
         // INICIALIZAÇÃO GLOBAL
         // ================================================================
-        fetchReports();
-        setMode("reports");
+        (async function initDashboard() {
+            let precisaLogin = false;
+            try {
+                const res = await fetch('/api/auth/me');
+                const data = await res.json();
+                precisaLogin = !!(data && data.auth_enabled && !data.user);
+            } catch (e) {}
+            setMode("reports");
+            if (precisaLogin) {
+                showAuthGate();
+            } else {
+                fetchReports();
+            }
+        })();
     </script>
 
 </body>
