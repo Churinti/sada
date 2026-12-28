@@ -32,6 +32,8 @@ jobs:
         continue-on-error: true
 
       - name: Summarize alerts
+        # Em PRs de forks o GITHUB_TOKEN e somente leitura; nao falha o job por isso.
+        continue-on-error: true
         uses: actions/github-script@v7
         with:
           script: |

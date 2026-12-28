@@ -419,6 +419,9 @@ SADA_AUTH_REQUIRED=1 SADA_DASHBOARD_ONLY=1 uvicorn dashboard.app:app --host 127.
 
 > O primeiro usuário registrado vira `admin`. Papéis: `admin`, `editor`, `viewer`.
 
+> [!WARNING]
+> **Modelo de confiança (MVP):** o dashboard foi desenhado para uso local ou em rede interna confiável. Por padrão ele sobe com `SADA_AUTH_REQUIRED=0`, sem autenticação. Para expor na rede, ative `SADA_AUTH_REQUIRED=1`, coloque um proxy HTTPS na frente (o cookie de sessão recebe `Secure` automaticamente em HTTPS) e registre o primeiro usuário (`admin`) logo após subir o banco. As sessões ficam em memória, o RBAC é básico (`admin`/`editor`/`viewer`) e o auto-registro continua aberto para novos usuários `viewer`. Não é um produto multi-tenant pronto para internet aberta.
+
 ### 🎨 Funcionalidades do Dashboard
 
 #### 📋 Aba de Visualização de Relatórios
@@ -692,7 +695,7 @@ A extensão em `vscode-extension/` executa a CLI SADA no arquivo ativo. Suporta 
 
 ```json
 {
-  "sada.cliPath": "D:/IA/Projeto SADA -Semantic Attention Dependency Analyzer/cli.py",
+  "sada.cliPath": "/caminho/para/sada/cli.py",
   "sada.pythonPath": "python",
   "sada.backend": "onnx"
 }
