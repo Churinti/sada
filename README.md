@@ -16,6 +16,8 @@
 
 > **"H4CK TH3 PL4N3T. O conhecimento deve ser livre, autônomo e transparente."**
 
+**🇧🇷 Português (este arquivo) · [🇺🇸 English](README.en.md)**
+
 </div>
 
 <p align="center">
@@ -202,6 +204,7 @@ SADA_project/
 ├── docker                         # 📁 Configurações auxiliares Docker
 │
 ├── README.md                      # 📖 Este arquivo
+├── README.en.md                   # 📖 English README
 ├── RELATORIO.md                   # 📄 Relatório técnico completo
 ├── RELATORIO2.md                  # 📄 Relatório de engenharia (v2)
 ├── RELATORIO3.md                  # 📄 Relatório de engenharia (v3)
@@ -352,7 +355,7 @@ O projeto tem **31 casos de teste em 8 arquivos** (`unittest`). A maioria carreg
 | `test_fase3_modelo.py` | 3 | Chave de cache e nome do modelo |
 | `test_gpu_lote_notificacoes.py` | 5 | Dispositivo (CPU/GPU), lote e notificações |
 | `test_smoke_linguagens.py` | 6 | Smoke test de linguagens |
-| `test_fase4_onnx.py` | 3 | Backend ONNX: paridade FP32, QInt8 e chave de cache |
+| `test_fase4_onnx.py` | 4 | Backend ONNX: paridade FP32, QInt8, chave de cache e micro-batch |
 
 ```bash
 # Rodar um arquivo
