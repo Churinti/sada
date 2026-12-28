@@ -33,9 +33,7 @@
           "description": "Interpretador Python usado para executar a CLI SADA."
         }
       }
-    }
-  },
-  "contributes": {
+    },
     "commands": [
       {
         "command": "sada.analyzeFile",
