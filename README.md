@@ -687,15 +687,17 @@ A extensão em `vscode-extension/` executa a CLI SADA no arquivo ativo. Suporta 
 ```json
 {
   "sada.cliPath": "D:/IA/Projeto SADA -Semantic Attention Dependency Analyzer/cli.py",
-  "sada.pythonPath": "python"
+  "sada.pythonPath": "python",
+  "sada.backend": "onnx"
 }
 ```
 
 - `sada.cliPath`: caminho absoluto para `cli.py`. Se vazio, resolve relativo ao diretório da extensão ou usa `SADA_CLI_PATH`.
 - `sada.pythonPath`: interpretador Python (padrão `python`). Também aceita `SADA_PYTHON`.
-- As variáveis `SADA_MODEL` e `SADA_QUANTIZE` são repassadas automaticamente.
+- `sada.backend`: backend de inferência (`pytorch` ou `onnx`). Se vazio, usa `SADA_BACKEND` ou o padrão `pytorch`.
+- As variáveis `SADA_MODEL`, `SADA_QUANTIZE` e `SADA_BACKEND` são repassadas automaticamente.
 
-A versão atual é `1.0.1` (release com `.vsix` anexado em https://github.com/Churinti/sada/releases/tag/v1.0.1).
+A versão atual é `1.0.2` (release com `.vsix` anexado em https://github.com/Churinti/sada/releases/tag/v1.0.2).
 
 ## ⚡ GPU / CUDA
 

@@ -22,6 +22,10 @@ export function activate(context: vscode.ExtensionContext) {
         if (process.env.SADA_QUANTIZE && ['1', 'true', 'True'].includes(process.env.SADA_QUANTIZE.trim())) {
             args.push('--quantize');
         }
+        const backend = (config.get<string>('backend', '') || process.env.SADA_BACKEND || '').trim().toLowerCase();
+        if (backend === 'pytorch' || backend === 'onnx') {
+            args.push('--backend', backend);
+        }
         const cwd = path.dirname(cliPath) !== '.' ? path.dirname(cliPath) : undefined;
         execFile(python, args, { cwd, maxBuffer: 10 * 1024 * 1024 }, (err, stdout, stderr) => {
             if (err) {

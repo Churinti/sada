@@ -2,7 +2,7 @@
   "name": "sada-semantic-analyzer",
   "displayName": "SADA Semantic Analyzer",
   "description": "Analise semantica de codigo via SADA (CLI) no VS Code.",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "repository": {
     "type": "git",
     "url": "https://github.com/Churinti/sada.git"
@@ -31,6 +31,16 @@
           "type": "string",
           "default": "python",
           "description": "Interpretador Python usado para executar a CLI SADA."
+        },
+        "sada.backend": {
+          "type": "string",
+          "default": "",
+          "enum": [
+            "",
+            "pytorch",
+            "onnx"
+          ],
+          "description": "Backend de inferencia (vazio usa SADA_BACKEND ou o padrao pytorch)."
         }
       }
     },
