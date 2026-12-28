@@ -17,7 +17,7 @@ from typing import Optional, List
 
 import psutil
 from fastapi import FastAPI, HTTPException, UploadFile, File, Request, BackgroundTasks, Depends, Query
-from fastapi.responses import HTMLResponse, StreamingResponse
+from fastapi.responses import HTMLResponse, StreamingResponse, FileResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from pydantic import BaseModel
@@ -136,6 +136,7 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 PROJECT_DIR = os.path.dirname(BASE_DIR)
 EXPORTS_DIR = os.path.join(PROJECT_DIR, "exports")
 TEMPLATES_DIR = os.path.join(BASE_DIR, "templates")
+IMG_DIR = os.path.join(PROJECT_DIR, "img")
 
 os.makedirs(EXPORTS_DIR, exist_ok=True)
 
@@ -1221,7 +1222,17 @@ async def get_report(filename: str):
 # Rota Principal — SPA
 # ---------------------------------------------------------------------------
 
+@app.get("/favicon.ico", include_in_schema=False)
+async def favicon_ico():
+    return FileResponse(os.path.join(IMG_DIR, "favicon.ico"), media_type="image/x-icon")
+
+
+@app.get("/favicon.png", include_in_schema=False)
+async def favicon_png():
+    return FileResponse(os.path.join(IMG_DIR, "favicon.png"), media_type="image/png")
+
+
 @app.get("/", response_class=HTMLResponse, summary="Dashboard SADA")
 async def home(request: Request):
-    return templates.TemplateResponse("index.html", {"request": request})
+    return templates.TemplateResponse(request, "index.html")
 

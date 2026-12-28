@@ -9,6 +9,8 @@ datasets/
 exports/
 benchmarks/
 *.png
+!img/favicon.png
+!img/favicon.ico
 *.jpg
 *.jpeg
 *.rar

@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="img/logo.png" alt="Logo SADA" width="480" />
+
 # 🧠 SADA — Semantic Attention Dependency Analyzer
 
 ### *Ecossistema Modular de Análise Estática Semântica via Atenção Adaptativa e Grafos Sintáticos*
