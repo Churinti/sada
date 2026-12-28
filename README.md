@@ -12,6 +12,7 @@
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.2%2B-ef4444?style=for-the-badge&logo=pytorch&logoColor=white)](https://pytorch.org/)
 [![Tree-sitter](https://img.shields.io/badge/Tree--sitter-0.21%2B-f59e0b?style=for-the-badge&logo=tree&logoColor=white)](https://tree-sitter.github.io/)
 [![License MIT](https://img.shields.io/badge/License-MIT-a5b4fc?style=for-the-badge&logo=open-source-initiative&logoColor=white)](LICENSE)
+[![Testes](https://img.shields.io/badge/Testes-30%20casos%20%2F%208%20su%C3%ADtes-16a34a?style=for-the-badge&logo=pytest&logoColor=white)](#-testes)
 
 > **"H4CK TH3 PL4N3T. O conhecimento deve ser livre, autônomo e transparente."**
 
@@ -32,6 +33,7 @@
 - [⚡ Quick Start](#-quick-start)
 - [🐳 Execução via Docker (Recomendado)](#-execução-via-docker-recomendado)
 - [🖥️ Execução Local](#️-execução-local)
+- [🧪 Testes](#-testes)
 - [📊 Dashboard Interativo](#-dashboard-interativo)
 - [🔬 Benchmarking & Validação Científica](#-benchmarking--validação-científica)
 - [📋 SADA Schema v1.0](#-sada-schema-v10)
@@ -189,9 +191,10 @@ SADA_project/
 ├── analise_semantica.py           # 🐍 Protótipo original do pipeline (v1)
 ├── sada.py                        # 🐍 Versão monolítica refatorada do pipeline
 ├── cli.py                         # 💻 Interface de linha de comando
+├── iniciar_sada.bat               # 🪟 Inicializa o dashboard e abre o navegador (Windows)
 ├── seed_batch.py                  # 🌱 Popula banco com dados de benchmark
 ├── seed_history.py                # 🌱 Popula banco com histórico de análises
-├── test_analise_semantica.py      # 🧪 Suite de testes unitários
+├── test_*.py                      # 🧪 Suítes de testes (30 casos em 8 arquivos)
 ├── Plano de imprementação 001.txt # 📄 Documento de planejamento original
 │
 ├── Dockerfile                     # 🐳 Empacotamento Docker
@@ -299,6 +302,12 @@ python cli.py caminho/do/codigo.py --pooling entropy --export-html exports/audit
 
 # Ajustar rigor do detector IQR
 python cli.py caminho/do/codigo.py --rigor 2.0
+
+# Backend ONNX Runtime (FP32 por padrao)
+python cli.py caminho/do/codigo.py --backend onnx
+
+# Backend ONNX com quantizacao QInt8 (mais rapido e menor)
+python cli.py caminho/do/codigo.py --backend onnx --quantize
 ```
 
 #### Argumentos da CLI
@@ -316,21 +325,41 @@ python cli.py caminho/do/codigo.py --rigor 2.0
 | `--max-alertas` | Gate de qualidade: falha (exit 1) se total de alertas for maior que N (0 = qualquer alerta) | `off` |
 | `--sarif` | Exporta relatório SARIF 2.1.0 para integração com GitHub Code Scanning | `null` |
 | `--git-diff` | Analisa apenas arquivos alterados a partir da base ref informada | `null` |
-| `--quantize` | Ativa quantizacao INT8 (somente CPU) via env `SADA_QUANTIZE=1` | `off` |
+| `--quantize` | Ativa quantizacao INT8: PyTorch CPU ou ONNX QInt8 (via env `SADA_QUANTIZE=1`) | `off` |
+| `--backend` | Backend de inferencia: `pytorch` ou `onnx` (default: env `SADA_BACKEND` ou `pytorch`) | `pytorch` |
 | `--model` | Modelo HuggingFace (default: env `SADA_MODEL` ou microsoft/codebert-base) | `microsoft/codebert-base` |
 
 > **Truncation:** arquivos com mais de 512 tokens sao truncados. Alertas ficam restritos aos primeiros 512 tokens; offsets permanecem alinhados ao inicio do arquivo.
-
-### 🧪 Executar Suite de Testes
-
-```bash
-python -m unittest test_analise_semantica.py -v
-```
 
 ### 📊 Executar Benchmark
 
 ```bash
 python -m benchmark.runner
+```
+
+---
+
+## 🧪 Testes
+
+O projeto tem **30 casos de teste em 8 arquivos** (`unittest`). A maioria carrega o CodeBERT na primeira execução, então pode demorar.
+
+| Arquivo | Casos | Cobre |
+|---------|:-----:|-------|
+| `test_analise_semantica.py` | 2 | Pipeline semântico base |
+| `test_fase1_cli.py` | 3 | CLI, gate `--max-alertas`, SARIF e `--git-diff` |
+| `test_fase2.py` | 4 | Lote, quantização INT8 e cache |
+| `test_fase3_linguagens.py` | 4 | Detecção e análise multi-linguagem |
+| `test_fase3_modelo.py` | 3 | Chave de cache e nome do modelo |
+| `test_gpu_lote_notificacoes.py` | 5 | Dispositivo (CPU/GPU), lote e notificações |
+| `test_smoke_linguagens.py` | 6 | Smoke test de linguagens |
+| `test_fase4_onnx.py` | 3 | Backend ONNX: paridade FP32, QInt8 e chave de cache |
+
+```bash
+# Rodar um arquivo
+python -m unittest test_fase1_cli.py -v
+
+# Rodar todos os arquivos
+python -m unittest discover -s . -p "test_*.py" -v
 ```
 
 ---
@@ -350,6 +379,12 @@ uvicorn dashboard.app:app --host 127.0.0.1 --port 8080
 ```
 
 Acesse **http://localhost:8000** no navegador.
+
+### 🪟 Inicializar no Windows (atalho)
+
+Dê duplo clique em `iniciar_sada.bat` na raiz do projeto (ou rode `iniciar_sada.bat` no terminal).
+
+O script usa `.venv`/`venv` se existir, confere se o `uvicorn` está instalado, sobe o dashboard em `http://127.0.0.1:8000` e abre o navegador.
 
 ### 🗂️ Dashboard Multi-Projeto (Fase 3.3 — MVP)
 
@@ -577,7 +612,7 @@ Todas as análises produzem um JSON estrito conforme o contrato abaixo:
 | 📱 **Notificações** | Alertas por e-mail/Slack via webhook | ✅ Concluído |
 | 🧩 **Plugin VS Code** | Extensão para análise em tempo real no editor | ✅ Concluído |
 | 🗂️ **Dashboard Multi-Projeto** | Projetos, scans, findings, ingestão JSON/SARIF e auth opt-in (Fase 3.3 MVP) | ✅ Concluído |
-| ⚡ **ONNX Runtime** | Export com attentions, paridade numérica e INT8 dinâmico (PoC em `benchmarks/spike_onnx.py`) | 🔬 Em validação |
+| ⚡ **ONNX Runtime** | Backend integrado: FP32 padrão (`--backend onnx`) e QInt8 via `--quantize` | ✅ Concluído |
 
 ---
 
@@ -586,7 +621,7 @@ Todas as análises produzem um JSON estrito conforme o contrato abaixo:
 | Categoria | Tecnologias |
 |-----------|-------------|
 | **Linguagem** | ![Python](https://img.shields.io/badge/Python_3.10+-4f46e5?logo=python) |
-| **ML / NLP** | ![Hugging Face](https://img.shields.io/badge/🤗_Transformers-10b981) ![PyTorch](https://img.shields.io/badge/PyTorch-ef4444?logo=pytorch) ![CodeBERT](https://img.shields.io/badge/CodeBERT_Microsoft-059669) |
+| **ML / NLP** | ![Hugging Face](https://img.shields.io/badge/🤗_Transformers-10b981) ![PyTorch](https://img.shields.io/badge/PyTorch-ef4444?logo=pytorch) ![CodeBERT](https://img.shields.io/badge/CodeBERT_Microsoft-059669) ![ONNX Runtime](https://img.shields.io/badge/ONNX_Runtime-005ced?logo=onnx) |
 | **Parser Estrutural** | ![Tree-sitter](https://img.shields.io/badge/Tree--sitter_(C_Native)-f59e0b) |
 | **Backend** | ![FastAPI](https://img.shields.io/badge/FastAPI_(Assíncrono)-059669?logo=fastapi) ![Uvicorn](https://img.shields.io/badge/Uvicorn-4f46e5) |
 | **Grafos** | ![NetworkX](https://img.shields.io/badge/NetworkX-2563eb) ![Cytoscape.js](https://img.shields.io/badge/Cytoscape.js-facc15) |
@@ -601,6 +636,8 @@ Todas as análises produzem um JSON estrito conforme o contrato abaixo:
 # Core ML / NLP
 transformers>=4.40.0
 torch>=2.2.0
+onnxruntime>=1.17.0
+onnx>=1.15.0
 
 # Parser Sintático
 tree-sitter>=0.21.0
@@ -663,6 +700,22 @@ A versão atual é `1.0.1` (release com `.vsix` anexado em https://github.com/Ch
 ## ⚡ GPU / CUDA
 
 A inferência usa CUDA automaticamente quando disponível (`torch.cuda.is_available()`). Para forçar CPU, instancie `AnalisadorSemanticoAdaptativo(use_gpu=False)`. O método `executar_lote` processa múltiplos arquivos em uma única passagem do modelo.
+
+## ⚡ Backend ONNX (Fase 4)
+
+O backend ONNX Runtime é opcional e fica isolado do PyTorch:
+
+```bash
+python cli.py arquivo.py --backend onnx              # ONNX FP32 (paridade com PyTorch)
+python cli.py arquivo.py --backend onnx --quantize   # ONNX QInt8 (opt-in)
+SADA_BACKEND=onnx python cli.py arquivo.py           # equivalente via env
+```
+
+- **`--backend onnx`** usa ONNX FP32 por padrão: 0 diferença de alertas contra o PyTorch na mesma máquina.
+- **`--backend onnx --quantize`** usa QInt8 dinâmico: mais rápido e modelo de ~113 MB, com pequeno drift numérico.
+- O modelo ONNX fica em `.cache/onnx/<model_id>/model.onnx` (ou `model_qint8.onnx`). Se não existir, o SADA exporta sob demanda e descarta o modelo PyTorch da memória.
+- O cache semântico isola `backend` e `quantized` na chave SHA-256.
+- O backend ONNX roda em CPU.
 
 ## 🌐 CI/CD
 

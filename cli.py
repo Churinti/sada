@@ -432,7 +432,8 @@ def main():
     parser.add_argument("--max-alertas", type=int, default=None, help="Gate de qualidade: falha (exit 1) se total de alertas for maior que N. Use 0 para falhar em qualquer alerta.")
     parser.add_argument("--sarif", help="Caminho para exportar relatorio SARIF 2.1.0")
     parser.add_argument("--git-diff", dest="git_diff", help="Base ref para analisar apenas arquivos alterados (ex.: origin/main)")
-    parser.add_argument("--quantize", action="store_true", help="Ativa quantizacao INT8 (somente CPU)")
+    parser.add_argument("--quantize", action="store_true", help="Ativa quantizacao INT8 (PyTorch CPU ou ONNX QInt8)")
+    parser.add_argument("--backend", choices=["pytorch", "onnx"], default=None, help="Backend de inferencia (default: env SADA_BACKEND ou pytorch). Em onnx, --quantize usa QInt8")
     parser.add_argument("--model", dest="model", default=None, help="Modelo HuggingFace (default: env SADA_MODEL ou microsoft/codebert-base)")
     args = parser.parse_args()
 
@@ -472,7 +473,8 @@ def main():
         print(f"[*] Inicializando varredura em {len(arquivos)} arquivo(s)...")
     import os as _os
     _q = args.quantize or (_os.environ.get("SADA_QUANTIZE", "").strip() in ("1", "true", "True"))
-    analisador = AnalisadorSemanticoAdaptativo(quantize=_q, model_name=args.model)
+    _b = args.backend or _os.environ.get("SADA_BACKEND", "pytorch")
+    analisador = AnalisadorSemanticoAdaptativo(quantize=_q, model_name=args.model, backend=_b)
     
     resultados_totais = []
     codigo_por_arquivo = {}

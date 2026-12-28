@@ -60,17 +60,23 @@ def medir_memoria():
         return 0
 
 
-def rodar_benchmark(quantize=False, device=None):
+def rodar_benchmark(quantize=False, device=None, backend=None):
     arquivos = listar_arquivos()
     codigos = {}
     for p in arquivos:
         with open(p, encoding="utf-8") as f:
             codigos[p] = f.read()
 
+    # Artefato ONNX persistente entre execucoes do benchmark
+    onnx_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".cache", "onnx") if backend == "onnx" else None
+
     # Cold start
     t0 = time.perf_counter()
     cache_dir = tempfile.mkdtemp()
-    analisador = AnalisadorSemanticoAdaptativo(cache_dir=cache_dir, use_gpu=False, device=device, quantize=quantize)
+    analisador = AnalisadorSemanticoAdaptativo(
+        cache_dir=cache_dir, use_gpu=False, device=device, quantize=quantize,
+        backend=backend, onnx_dir=onnx_dir,
+    )
     t_load = time.perf_counter() - t0
 
     # Unitario (sem cache)
@@ -87,7 +93,10 @@ def rodar_benchmark(quantize=False, device=None):
 
     # Lote (sem cache) - novo cache dir para evitar hits
     cache_dir2 = tempfile.mkdtemp()
-    analisador2 = AnalisadorSemanticoAdaptativo(cache_dir=cache_dir2, use_gpu=False, device=device, quantize=quantize)
+    analisador2 = AnalisadorSemanticoAdaptativo(
+        cache_dir=cache_dir2, use_gpu=False, device=device, quantize=quantize,
+        backend=backend, onnx_dir=onnx_dir,
+    )
     itens = [{"codigo": codigos[p], "arquivo_alvo": p} for p in arquivos]
     t0 = time.perf_counter()
     resultados_batch = analisador2.executar_lote(itens)
@@ -107,6 +116,7 @@ def rodar_benchmark(quantize=False, device=None):
 
     n = len(arquivos)
     return {
+        "backend": analisador.backend,
         "quantize": quantize,
         "device": str(analisador.device),
         "num_arquivos": n,
@@ -144,11 +154,13 @@ def main():
     parser = argparse.ArgumentParser(description="SADA Benchmark")
     parser.add_argument("--save", help="Caminho para salvar JSON de resultados")
     parser.add_argument("--compare", help="Caminho do JSON base para comparar")
-    parser.add_argument("--quantize", action="store_true", help="Ativa quantizacao INT8")
+    parser.add_argument("--quantize", action="store_true", help="Ativa quantizacao INT8 (PyTorch CPU ou ONNX QInt8)")
+    parser.add_argument("--backend", choices=["pytorch", "onnx"], default=None, help="Backend de inferencia (default: env SADA_BACKEND ou pytorch)")
     parser.add_argument("--device", default=None, help="Dispositivo (cpu/cuda)")
     args = parser.parse_args()
 
-    resultado = rodar_benchmark(quantize=args.quantize, device=args.device)
+    _backend = args.backend or os.environ.get("SADA_BACKEND", "pytorch")
+    resultado = rodar_benchmark(quantize=args.quantize, device=args.device, backend=_backend)
     print(json.dumps(resultado, indent=2))
 
     if args.save:
