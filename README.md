@@ -717,6 +717,7 @@ SADA_BACKEND=onnx python cli.py arquivo.py           # equivalente via env
 - **`--backend onnx --quantize`** usa QInt8 dinâmico: mais rápido e modelo de ~113 MB, com pequeno drift numérico.
 - O modelo ONNX fica em `.cache/onnx/<model_id>/model.onnx` (ou `model_qint8.onnx`). Se não existir, o SADA exporta sob demanda e descarta o modelo PyTorch da memória.
 - O cache semântico isola `backend` e `quantized` na chave SHA-256.
+- Em CPU, a sessão ONNX usa arena de memória desligada e processa o lote em micro-lotes de 4 arquivos (`SADA_ONNX_BATCH_SIZE` ajusta o tamanho; `0` desliga).
 - O backend ONNX roda em CPU.
 
 ## 🌐 CI/CD

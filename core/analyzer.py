@@ -201,7 +201,14 @@ class AnalisadorSemanticoAdaptativo:
                 if self.quantize:
                     self._quantizar_onnx(fp32, alvo)
 
-        self._onnx_session = ort.InferenceSession(alvo, providers=["CPUExecutionProvider"])
+        sess_options = ort.SessionOptions()
+        # Arena desligada: evita reter GBs de memoria apos lotes grandes.
+        sess_options.enable_cpu_mem_arena = False
+        self._onnx_session = ort.InferenceSession(
+            alvo,
+            sess_options=sess_options,
+            providers=["CPUExecutionProvider"],
+        )
         nomes = {i.name for i in self._onnx_session.get_inputs()}
         if not {"input_ids", "attention_mask"}.issubset(nomes):
             raise RuntimeError(f"Modelo ONNX inesperado: entradas {sorted(nomes)}")
@@ -409,15 +416,38 @@ class AnalisadorSemanticoAdaptativo:
         if missing:
             codigos_missing = [itens[i]["codigo"] for i in missing]
             if self.backend == "onnx":
-                enc = self.tokenizer(
-                    codigos_missing,
-                    return_offsets_mapping=True,
-                    padding=True,
-                    truncation=True,
-                    max_length=self.max_seq_len,
-                    return_tensors="np",
-                )
-                stacked = self._inferir_onnx(enc["input_ids"], enc["attention_mask"])
+                try:
+                    micro = int(os.environ.get("SADA_ONNX_BATCH_SIZE", "4") or 0)
+                except ValueError:
+                    micro = 4
+                tamanho = micro if micro > 0 else len(codigos_missing)
+                for inicio in range(0, len(codigos_missing), tamanho):
+                    fim = inicio + tamanho
+                    bloco = missing[inicio:fim]
+                    enc = self.tokenizer(
+                        [itens[i]["codigo"] for i in bloco],
+                        return_offsets_mapping=True,
+                        padding=True,
+                        truncation=True,
+                        max_length=self.max_seq_len,
+                        return_tensors="np",
+                    )
+                    stacked = self._inferir_onnx(enc["input_ids"], enc["attention_mask"])
+                    for j, i in enumerate(bloco):
+                        mask = enc["attention_mask"][j]
+                        seq_len = int(mask.sum().item())
+                        off_j = enc["offset_mapping"][j][:seq_len]
+                        if hasattr(off_j, "detach"):
+                            off_j = off_j.detach().cpu()
+                        offsets_i = off_j.tolist()
+                        att_i = stacked[:, j, :, :seq_len, :seq_len].detach().cpu().contiguous()
+                        self.cache.salvar(
+                            itens[i]["codigo"], att_i, offsets_i, language=self.language,
+                            quantized=self.quantize, model_id=self.model_name, backend=self.backend,
+                        )
+                        cached[i] = (att_i, offsets_i)
+                        del att_i
+                    del stacked, enc
             else:
                 enc = self.tokenizer(
                     codigos_missing,
@@ -432,19 +462,19 @@ class AnalisadorSemanticoAdaptativo:
                     outputs = self.model(**{k: v for k, v in enc_dev.items() if k != "offset_mapping"}, output_attentions=True)
                 stacked = torch.stack([camada for camada in outputs.attentions])  # (layers, batch, heads, seq, seq)
 
-            for j, i in enumerate(missing):
-                mask = enc["attention_mask"][j]
-                seq_len = int(mask.sum().item())
-                off_j = enc["offset_mapping"][j][:seq_len]
-                if hasattr(off_j, "detach"):
-                    off_j = off_j.detach().cpu()
-                offsets_i = off_j.tolist()
-                att_i = stacked[:, j, :, :seq_len, :seq_len].detach().cpu().contiguous()
-                self.cache.salvar(
-                    itens[i]["codigo"], att_i, offsets_i, language=self.language,
-                    quantized=self.quantize, model_id=self.model_name, backend=self.backend,
-                )
-                cached[i] = (att_i, offsets_i)
+                for j, i in enumerate(missing):
+                    mask = enc["attention_mask"][j]
+                    seq_len = int(mask.sum().item())
+                    off_j = enc["offset_mapping"][j][:seq_len]
+                    if hasattr(off_j, "detach"):
+                        off_j = off_j.detach().cpu()
+                    offsets_i = off_j.tolist()
+                    att_i = stacked[:, j, :, :seq_len, :seq_len].detach().cpu().contiguous()
+                    self.cache.salvar(
+                        itens[i]["codigo"], att_i, offsets_i, language=self.language,
+                        quantized=self.quantize, model_id=self.model_name, backend=self.backend,
+                    )
+                    cached[i] = (att_i, offsets_i)
 
         resultados = []
         for i, it in enumerate(itens):
