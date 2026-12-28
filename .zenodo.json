@@ -1,0 +1,36 @@
+{
+  "title": "SADA — Semantic Attention Dependency Analyzer",
+  "upload_type": "software",
+  "description": "SADA is a hybrid engine for advanced static and semantic analysis. It extracts semantic context and implicit dependencies from source code, combining Tree-sitter structural parsing with CodeBERT multi-head self-attention and adaptive IQR outlier detection. Supports 8 languages, ONNX Runtime backend (FP32/QInt8), SARIF export, FastAPI dashboard and VS Code extension.",
+  "creators": [
+    {
+      "name": "Gonçalves, Paul",
+      "affiliation": "Independent",
+      "orcid": ""
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "keywords": [
+    "static analysis",
+    "semantic analysis",
+    "codebert",
+    "tree-sitter",
+    "attention",
+    "onnx",
+    "dependency analysis",
+    "code quality",
+    "ast",
+    "iqr"
+  ],
+  "language": "eng",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/Churinti/sada",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
+    }
+  ],
+  "version": "1.0.2",
+  "publication_date": "2026-12-28"
+}

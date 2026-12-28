@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "SADA — Semantic Attention Dependency Analyzer"
+type: software
+authors:
+  - family-names: "Gonçalves"
+    given-names: "Paul"
+    affiliation: "Independent"
+repository-code: "https://github.com/Churinti/sada"
+license: MIT
+version: "1.0.2"
+date-released: "2026-12-28"
+keywords:
+  - static analysis
+  - semantic analysis
+  - codebert
+  - tree-sitter
+  - onnx
+  - dependency analysis
+abstract: "Hybrid engine for advanced static and semantic analysis combining Tree-sitter structural parsing with CodeBERT multi-head self-attention and adaptive IQR outlier detection."
+preferred-citation:
+  type: software
+  title: "SADA — Semantic Attention Dependency Analyzer"
+  authors:
+    - family-names: "Gonçalves"
+      given-names: "Paul"
+  year: 2026
