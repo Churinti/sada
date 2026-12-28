@@ -173,9 +173,9 @@ SADA_project/
 │
 ├── dashboard/                     # 🎨 Interface visual premium
 │   ├── app.py                     #    Backend FastAPI com SSE e rotas REST
+│   ├── projects_router.py         #    Rotas multi-projeto, ingestão de scans e auth (Fase 3.3)
 │   ├── database/
-│   │   ├── schema.py              #    Modelos SQLAlchemy
-│   │   └── dashboard.db           #    Banco SQLite de histórico
+│   │   └── schema.py              #    Modelos SQLAlchemy (projects, scans, findings, users)
 │   └── templates/
 │       └── index.html             #    Dashboard interativo com Cytoscape.js
 │
@@ -218,7 +218,7 @@ SADA_project/
 ### 1️⃣ Clonar o repositório
 
 ```bash
-git clone https://github.com/seu-usuario/sada.git
+git clone https://github.com/Churinti/sada.git
 cd sada
 ```
 
@@ -349,6 +349,35 @@ uvicorn dashboard.app:app --host 127.0.0.1 --port 8080
 
 Acesse **http://localhost:8000** no navegador.
 
+### 🗂️ Dashboard Multi-Projeto (Fase 3.3 — MVP)
+
+O dashboard agora funciona como painel de histórico e governança por repositório. O trabalho pesado continua no CLI ou no CI; o dashboard recebe, guarda e visualiza os resultados.
+
+**Entidades:** `projects`, `scans`, `findings`, `users`, `project_members` (SQLite/SQLAlchemy).
+
+**Como os dados entram:**
+
+- **Ponte com o CI/CLI:** `POST /api/scans/ingest` com o JSON do SADA (ou SARIF) no campo `report`. O projeto gera um token de CI na criação; envie no header `X-SADA-Token`.
+- **Importação manual:** aba **Projetos** → escolha o projeto → **Importar Scan (JSON/SARIF)**.
+- **Análise ao vivo:** continua disponível na aba de análise ao vivo.
+
+**Variáveis de ambiente:**
+
+| Variável | Descrição | Padrão |
+|----------|-----------|:------:|
+| `SADA_AUTH_REQUIRED` | `1` exige login (register/login com sessão em cookie); `0` abre direto no modo local | `0` |
+| `SADA_DASHBOARD_ONLY` | `1` sobe o dashboard sem carregar PyTorch/CodeBERT (modo leve, aceita só ingestão) | `0` |
+
+```bash
+# Modo leve (sem modelo) para hospedar o dashboard
+SADA_DASHBOARD_ONLY=1 uvicorn dashboard.app:app --host 127.0.0.1 --port 8000
+
+# Modo equipe: exige login
+SADA_AUTH_REQUIRED=1 SADA_DASHBOARD_ONLY=1 uvicorn dashboard.app:app --host 127.0.0.1 --port 8000
+```
+
+> O primeiro usuário registrado vira `admin`. Papéis: `admin`, `editor`, `viewer`.
+
 ### 🎨 Funcionalidades do Dashboard
 
 #### 📋 Aba de Visualização de Relatórios
@@ -400,6 +429,22 @@ Acesse **http://localhost:8000** no navegador.
 | `GET` | `/api/analyze/{id}/stream` | SSE de progresso em tempo real |
 | `GET` | `/api/analyze/{id}` | Polling de status (fallback) |
 | `GET` | `/api/history` | Histórico paginado de análises |
+| `GET` | `/api/projects` | Lista projetos acessíveis |
+| `POST` | `/api/projects` | Cria projeto (retorna `ci_token`) |
+| `GET` | `/api/projects/{slug}` | Detalhe do projeto e scans recentes |
+| `PATCH` | `/api/projects/{slug}` | Atualiza nome, repo e gate padrão |
+| `DELETE` | `/api/projects/{slug}` | Remove projeto |
+| `POST` | `/api/projects/{slug}/rotate-token` | Rotaciona token de CI |
+| `POST` | `/api/scans/ingest` | Ingere scan JSON/SARIF (usuário ou `X-SADA-Token`) |
+| `POST` | `/api/projects/{slug}/scans/upload` | Upload de arquivo JSON/SARIF |
+| `GET` | `/api/projects/{slug}/scans` | Lista scans do projeto |
+| `GET` | `/api/scans/{id}` | Detalhe do scan e findings |
+| `GET` | `/api/projects/{slug}/metrics` | Métricas, timeline e top arquivos |
+| `GET` | `/api/projects/{slug}/compare` | Compara dois scans do projeto |
+| `POST` | `/api/auth/register` | Registro de usuário (quando auth ativo) |
+| `POST` | `/api/auth/login` | Login |
+| `POST` | `/api/auth/logout` | Logout |
+| `GET` | `/api/auth/me` | Usuário atual |
 
 ---
 
@@ -529,6 +574,8 @@ Todas as análises produzem um JSON estrito conforme o contrato abaixo:
 | ⚡ **Otimização GPU** | Aceleração CUDA para inferência em lote | ✅ Concluído |
 | 📱 **Notificações** | Alertas por e-mail/Slack via webhook | ✅ Concluído |
 | 🧩 **Plugin VS Code** | Extensão para análise em tempo real no editor | ✅ Concluído |
+| 🗂️ **Dashboard Multi-Projeto** | Projetos, scans, findings, ingestão JSON/SARIF e auth opt-in (Fase 3.3 MVP) | ✅ Concluído |
+| ⚡ **ONNX Runtime** | Export com attentions, paridade numérica e INT8 dinâmico (PoC em `benchmarks/spike_onnx.py`) | 🔬 Em validação |
 
 ---
 
@@ -594,7 +641,22 @@ python cli.py ./src --recursive --notify
 
 ## 🧩 Plugin VS Code
 
-A extensão em `vscode-extension/` executa a CLI SADA no arquivo ativo. Suporta todas as extensões da CLI (`.py`, `.java`, `.ts`, `.tsx`, `.js`, `.jsx`, `.go`, `.rs`, `.cs`, `.cpp`, `.cc`, `.cxx`, `.hpp`, `.hh`). Configure `SADA_CLI_PATH` e `SADA_PYTHON` se necessário. As variáveis `SADA_MODEL` e `SADA_QUANTIZE` também são repassadas automaticamente.
+A extensão em `vscode-extension/` executa a CLI SADA no arquivo ativo. Suporta todas as extensões da CLI (`.py`, `.java`, `.ts`, `.tsx`, `.js`, `.jsx`, `.go`, `.rs`, `.cs`, `.cpp`, `.cc`, `.cxx`, `.hpp`, `.hh`).
+
+**Configuração (`settings.json`):**
+
+```json
+{
+  "sada.cliPath": "D:/IA/Projeto SADA -Semantic Attention Dependency Analyzer/cli.py",
+  "sada.pythonPath": "python"
+}
+```
+
+- `sada.cliPath`: caminho absoluto para `cli.py`. Se vazio, resolve relativo ao diretório da extensão ou usa `SADA_CLI_PATH`.
+- `sada.pythonPath`: interpretador Python (padrão `python`). Também aceita `SADA_PYTHON`.
+- As variáveis `SADA_MODEL` e `SADA_QUANTIZE` são repassadas automaticamente.
+
+A versão atual é `1.0.1` (release com `.vsix` anexado em https://github.com/Churinti/sada/releases/tag/v1.0.1).
 
 ## ⚡ GPU / CUDA
 
