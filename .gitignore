@@ -22,3 +22,8 @@ README - Copia.md
 
 # VS Code extension package
 *.vsix
+
+# Dashboard DB e scans gerados
+dashboard/database/*.db
+dashboard/database/*.db-*
+exports/scan_*.json

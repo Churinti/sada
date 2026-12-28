@@ -1,6 +1,8 @@
 import os
 import ast
 import json
+import secrets
+import hashlib
 import time
 import uuid
 import re
@@ -28,7 +30,68 @@ from slowapi import Limiter, _rate_limit_exceeded_handler
 from slowapi.util import get_remote_address
 from slowapi.errors import RateLimitExceeded
 
-from dashboard.database.schema import AnalysisHistory, get_db
+from dashboard.database.schema import (
+    AnalysisHistory, get_db, Project, Scan, Finding, User, ProjectMember,
+    hash_password, verify_password, hash_token, generate_api_token,
+)
+from dashboard.projects_router import router as projects_router
+
+# ---------------------------------------------------------------------------
+# Configuração de ambiente (multi-projeto / auth opt-in)
+# ---------------------------------------------------------------------------
+SADA_AUTH_REQUIRED = os.environ.get('SADA_AUTH_REQUIRED', '0') == '1'
+SADA_DASHBOARD_ONLY = os.environ.get('SADA_DASHBOARD_ONLY', '0') == '1'
+
+# Sessões em memória (MVP): token -> user_id
+_SESSIONS: dict = {}
+
+
+def _auth_enabled() -> bool:
+    return SADA_AUTH_REQUIRED
+
+
+def _get_session_user(request: Request, db) -> Optional[User]:
+    if not _auth_enabled():
+        return None
+    token = request.cookies.get('sada_session')
+    if not token or token not in _SESSIONS:
+        return None
+    uid = _SESSIONS[token]
+    return db.query(User).filter(User.id == uid).first()
+
+
+def _require_user(request: Request, db) -> Optional[User]:
+    """Retorna User se auth ativo, None se inativo. Levanta 401 se ativo e sem sessão."""
+    if not _auth_enabled():
+        return None
+    user = _get_session_user(request, db)
+    if user is None:
+        raise HTTPException(status_code=401, detail='Autenticação necessária.')
+    return user
+
+
+def _check_project_access(project: Project, user: Optional[User], db) -> None:
+    """Verifica se o usuário tem acesso ao projeto (quando auth ativo)."""
+    if not _auth_enabled() or user is None:
+        return
+    if user.role == 'admin':
+        return
+    member = db.query(ProjectMember).filter(
+        ProjectMember.project_id == project.id,
+        ProjectMember.user_id == user.id,
+    ).first()
+    if member is None:
+        raise HTTPException(status_code=403, detail='Acesso negado ao projeto.')
+
+
+def _verify_ci_token(project: Project, request: Request) -> bool:
+    """Verifica token de CI (header X-SADA-Token) contra hash do projeto."""
+    if not project.api_token_hash:
+        return False
+    token = request.headers.get('X-SADA-Token', '')
+    if not token:
+        return False
+    return secrets.compare_digest(hash_token(token), project.api_token_hash)
 
 # openpyxl para exportação XLSX
 try:
@@ -62,6 +125,9 @@ app = FastAPI(
 )
 app.state.limiter = limiter
 app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
+
+# Multi-projeto (Fase 3.3)
+app.include_router(projects_router)
 
 # ---------------------------------------------------------------------------
 # Diretórios
@@ -208,7 +274,17 @@ def cleanup_old_analyses(max_age_seconds: int = 3600) -> None:
 # ---------------------------------------------------------------------------
 # Runner de Análise (executa em thread separada)
 # ---------------------------------------------------------------------------
+SADA_DASHBOARD_ONLY = os.environ.get('SADA_DASHBOARD_ONLY', '0') == '1'
+
+
 def _executar_analise_sync(analysis_id: str, codigo: str, pooling: str, arquivo_nome: str) -> None:
+    if SADA_DASHBOARD_ONLY:
+        analyses_store[analysis_id].update({
+            'status': 'error', 'progress': 0,
+            'message': 'Análise ao vivo desativada (SADA_DASHBOARD_ONLY=1). Use ingestão de scans.',
+            'step': 'error', 'completed_at': time.time(),
+        })
+        return
     """
     Executa o pipeline SADA completo em thread dedicada.
     Atualiza analyses_store com progresso e resultado final.

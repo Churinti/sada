@@ -1622,6 +1622,9 @@
             <button class="mode-tab" id="tabCompare" onclick="setMode('compare')">
                 <span class="mode-icon">⚖</span> Comparar
             </button>
+            <button class="mode-tab" id="tabProjects" onclick="setMode('projects')">
+                <span class="mode-icon">🗂</span> Projetos
+            </button>
         </div>
 
         <div class="controls-right">
@@ -1948,6 +1951,59 @@
             </div>
         </div>
 
+    <!-- =========================================================
+         MODO PROJETOS (Fase 3.3)
+    ========================================================= -->
+    <div id="panelProjects" class="glass-panel" style="display:none; flex-grow:1; animation-delay:0.05s; padding:1.5rem; overflow:auto;">
+        <div class="panel-header">
+            <span><span class="panel-header-icon">🗂</span>Projetos — Governança por Repositório</span>
+            <span class="section-label">Multi-projeto</span>
+        </div>
+
+        <!-- Lista de projetos -->
+        <div id="projectsList" style="display:flex; flex-direction:column; gap:0.75rem;"></div>
+
+        <div style="display:flex; gap:0.75rem; margin-top:1rem; flex-wrap:wrap;">
+            <button class="btn-secondary-custom" onclick="ProjectManager.showCreate()">+ Novo Projeto</button>
+            <button class="btn-secondary-custom" onclick="ProjectManager.reload()">Atualizar</button>
+        </div>
+
+        <!-- Form criar projeto -->
+        <div id="projectCreateForm" style="display:none; margin-top:1rem; padding:1rem; border:1px solid var(--border); border-radius:var(--radius-md);">
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                <input id="projName" class="glass-input" placeholder="Nome do projeto" style="flex:1; min-width:180px;">
+                <input id="projSlug" class="glass-input" placeholder="slug (opcional)" style="flex:1; min-width:120px;">
+                <input id="projRepo" class="glass-input" placeholder="repo url (opcional)" style="flex:2; min-width:200px;">
+                <input id="projGate" class="glass-input" type="number" placeholder="gate max alertas" style="width:120px;">
+            </div>
+            <div style="margin-top:0.6rem; display:flex; gap:0.5rem;">
+                <button class="btn-analyze" style="width:auto; padding:0.5rem 1.2rem;" onclick="ProjectManager.create()">Criar</button>
+                <button class="btn-secondary-custom" onclick="ProjectManager.hideCreate()">Cancelar</button>
+            </div>
+            <div id="projCreateMsg" style="margin-top:0.6rem; font-size:0.8rem; color:var(--text-muted);"></div>
+        </div>
+
+        <!-- Detalhe do projeto selecionado -->
+        <div id="projectDetail" style="display:none; margin-top:1.5rem;">
+            <h3 id="projectDetailTitle" style="font-family:'Outfit',sans-serif; color:#fff; margin-bottom:0.5rem;"></h3>
+            <div id="projectDetailInfo" style="font-size:0.8rem; color:var(--text-muted); margin-bottom:1rem;"></div>
+
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:1rem;">
+                <button class="btn-secondary-custom" onclick="ProjectManager.uploadScan()">Importar Scan (JSON/SARIF)</button>
+                <input type="file" id="scanFileInput" accept=".json,.sarif" style="display:none;" onchange="ProjectManager.handleScanFile(this)">
+                <button class="btn-secondary-custom" onclick="ProjectManager.showMetrics()">Métricas / Evolução</button>
+            </div>
+
+            <div id="projectScans" style="display:flex; flex-direction:column; gap:0.5rem;"></div>
+
+            <div id="projectMetrics" style="display:none; margin-top:1rem;">
+                <canvas id="projectTimelineChart" height="120"></canvas>
+                <div id="projectTopFiles" style="margin-top:1rem; font-size:0.8rem;"></div>
+                <div id="projectLangs" style="margin-top:0.5rem; font-size:0.8rem;"></div>
+            </div>
+        </div>
+    </div>
+
     </main>
 
     <!-- Tooltip flutuante do Cytoscape Singleton -->
@@ -2061,6 +2117,7 @@ def processar_pedido(valor, desconto, taxa):
             const tabHistory   = document.getElementById("tabHistory");
             const tabAnalytics = document.getElementById("tabAnalytics");
             const tabCompare   = document.getElementById("tabCompare");
+            const tabProjects  = document.getElementById("tabProjects");
 
             const panelReports   = document.getElementById("panelReports");
             const panelAnomalies = document.getElementById("panelAnomalies");
@@ -2068,6 +2125,7 @@ def processar_pedido(valor, desconto, taxa):
             const panelHistory   = document.getElementById("panelHistory");
             const panelAnalytics = document.getElementById("panelAnalytics");
             const panelCompare   = document.getElementById("panelCompare");
+            const panelProjects  = document.getElementById("panelProjects");
 
             const floatingControls = document.getElementById("graphFloatingControls");
 
@@ -2076,13 +2134,14 @@ def processar_pedido(valor, desconto, taxa):
             if (prevMode === 'compare'   && window.compareManager)   window.compareManager.destroy();
 
             // Reset all
-            [tabReports, tabLive, tabHistory, tabAnalytics, tabCompare].forEach(t => t && t.classList.remove("active"));
+            [tabReports, tabLive, tabHistory, tabAnalytics, tabCompare, tabProjects].forEach(t => t && t.classList.remove("active"));
             panelReports.style.display   = "none";
             panelAnomalies.style.display = "none";
             panelLive.classList.remove("active");
             panelHistory.classList.remove("active");
             panelAnalytics.style.display = "none";
             panelCompare.style.display   = "none";
+            if (panelProjects) panelProjects.style.display = "none";
             reportSelect.style.display   = "none";
 
             if (mode === "reports") {
@@ -2110,6 +2169,11 @@ def processar_pedido(valor, desconto, taxa):
                 panelCompare.style.display = "flex";
                 panelCompare.style.flexDirection = "column";
                 if (window.compareManager) window.compareManager.onTabEnter();
+            } else if (mode === "projects") {
+                tabProjects.classList.add("active");
+                panelProjects.style.display = "flex";
+                panelProjects.style.flexDirection = "column";
+                if (window.ProjectManager) window.ProjectManager.reload();
             }
         }
 
@@ -3762,6 +3826,162 @@ def processar_pedido(valor, desconto, taxa):
                 histHeader.appendChild(exportBar);
             }
         })();
+
+        // ================================================================
+        // PROJECT MANAGER (Fase 3.3)
+        // ================================================================
+        window.ProjectManager = {
+            currentSlug: null,
+            async reload() {
+                const container = document.getElementById('projectsList');
+                if (!container) return;
+                container.innerHTML = '<div style="color:var(--text-muted);">Carregando...</div>';
+                try {
+                    const r = await fetch('/api/projects');
+                    const data = await r.json();
+                    const items = data.items || [];
+                    if (!items.length) {
+                        container.innerHTML = '<div style="color:var(--text-muted);">Nenhum projeto. Crie um novo.</div>';
+                        return;
+                    }
+                    container.innerHTML = items.map(p => `
+                        <div class="history-card-item" style="cursor:pointer;" onclick="ProjectManager.open('${p.slug}')">
+                            <div class="history-card-top">
+                                <div class="history-file-title">${p.name} <span style="color:var(--text-muted); font-size:0.7rem;">(${p.slug})</span></div>
+                                <div class="history-card-actions">
+                                    <button class="btn-icon-custom danger" onclick="event.stopPropagation(); ProjectManager.remove('${p.slug}')">🗑</button>
+                                </div>
+                            </div>
+                            <div style="font-size:0.75rem; color:var(--text-muted);">
+                                Scans: ${p.scan_count || 0} · Último: ${p.last_scan ? p.last_scan.created_at : '—'} · Gate: ${p.last_scan ? (p.last_scan.gate_passed ? '✅' : '❌') : '—'}
+                            </div>
+                        </div>
+                    `).join('');
+                } catch (e) {
+                    container.innerHTML = '<div style="color:var(--danger);">Erro ao carregar projetos.</div>';
+                }
+            },
+            showCreate() {
+                document.getElementById('projectCreateForm').style.display = 'block';
+            },
+            hideCreate() {
+                document.getElementById('projectCreateForm').style.display = 'none';
+            },
+            async create() {
+                const name = document.getElementById('projName').value.trim();
+                const slug = document.getElementById('projSlug').value.trim();
+                const repo = document.getElementById('projRepo').value.trim();
+                const gate = parseInt(document.getElementById('projGate').value) || 0;
+                const msg = document.getElementById('projCreateMsg');
+                try {
+                    const r = await fetch('/api/projects', {
+                        method: 'POST',
+                        headers: {'Content-Type': 'application/json'},
+                        body: JSON.stringify({name, slug: slug || null, repo_url: repo || null, gate_default: gate})
+                    });
+                    const data = await r.json();
+                    if (!r.ok) throw new Error(data.detail || 'Erro');
+                    msg.textContent = 'Projeto criado. Token CI: ' + (data.ci_token || '');
+                    msg.style.color = 'var(--accent)';
+                    this.hideCreate();
+                    this.reload();
+                    if (data.ci_token) {
+                        try { await navigator.clipboard.writeText(data.ci_token); } catch(e){}
+                    }
+                } catch (e) {
+                    msg.textContent = e.message;
+                    msg.style.color = 'var(--danger)';
+                }
+            },
+            async remove(slug) {
+                if (!confirm('Remover projeto ' + slug + '?')) return;
+                await fetch('/api/projects/' + slug, {method: 'DELETE'});
+                if (this.currentSlug === slug) {
+                    document.getElementById('projectDetail').style.display = 'none';
+                    this.currentSlug = null;
+                }
+                this.reload();
+            },
+            async open(slug) {
+                this.currentSlug = slug;
+                const detail = document.getElementById('projectDetail');
+                detail.style.display = 'block';
+                document.getElementById('projectDetailTitle').textContent = slug;
+                // carrega scans
+                const r = await fetch('/api/projects/' + slug);
+                const data = await r.json();
+                const p = data.project;
+                document.getElementById('projectDetailTitle').textContent = p.name;
+                document.getElementById('projectDetailInfo').textContent = 'slug: ' + p.slug + ' · repo: ' + (p.repo_url || '—') + ' · gate: ' + p.gate_default;
+                const scans = data.scans || [];
+                const sc = document.getElementById('projectScans');
+                if (!scans.length) {
+                    sc.innerHTML = '<div style="color:var(--text-muted);">Nenhum scan. Importe um JSON/SARIF.</div>';
+                } else {
+                    sc.innerHTML = scans.map(s => `
+                        <div class="history-card-item">
+                            <div class="history-card-top">
+                                <div class="history-file-title">${s.id.slice(0,8)} · ${s.source}</div>
+                                <div class="history-card-actions">
+                                    <button class="btn-icon-custom danger" onclick="ProjectManager.deleteScan('${s.id}')">🗑</button>
+                                </div>
+                            </div>
+                            <div style="font-size:0.75rem; color:var(--text-muted);">
+                                ${s.created_at} · branch: ${s.branch || '—'} · commit: ${(s.commit_sha||'').slice(0,8)} · arquivos: ${s.total_files} · alertas: ${s.total_alerts} · gate: ${s.gate_passed ? '✅' : '❌'}
+                            </div>
+                        </div>
+                    `).join('');
+                }
+                document.getElementById('projectMetrics').style.display = 'none';
+            },
+            uploadScan() {
+                document.getElementById('scanFileInput').click();
+            },
+            async handleScanFile(input) {
+                const file = input.files[0];
+                if (!file || !this.currentSlug) return;
+                const text = await file.text();
+                let report;
+                try { report = JSON.parse(text); } catch(e) { alert('JSON inválido'); return; }
+                const r = await fetch('/api/scans/ingest', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({project_slug: this.currentSlug, source: 'upload', report})
+                });
+                const data = await r.json();
+                if (!r.ok) { alert(data.detail || 'Erro'); return; }
+                input.value = '';
+                this.open(this.currentSlug);
+            },
+            async deleteScan(id) {
+                if (!confirm('Remover scan?')) return;
+                await fetch('/api/scans/' + id, {method: 'DELETE'});
+                this.open(this.currentSlug);
+            },
+            async showMetrics() {
+                if (!this.currentSlug) return;
+                const r = await fetch('/api/projects/' + this.currentSlug + '/metrics');
+                const data = await r.json();
+                const m = document.getElementById('projectMetrics');
+                m.style.display = 'block';
+                // timeline chart
+                const ctx = document.getElementById('projectTimelineChart');
+                if (window._projChart) window._projChart.destroy();
+                window._projChart = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: (data.timeline||[]).map(t => (t.date||'').slice(0,10)),
+                        datasets: [
+                            {label: 'Alertas', data: (data.timeline||[]).map(t=>t.alerts), borderColor: '#f43f5e', tension:0.3},
+                            {label: 'Arquivos', data: (data.timeline||[]).map(t=>t.files), borderColor: '#6366f1', tension:0.3}
+                        ]
+                    },
+                    options: { responsive: true, plugins: { legend: { labels: { color: '#cbd5e1' } } }, scales: { x: { ticks: { color: '#64748b' } }, y: { ticks: { color: '#64748b' } } } }
+                });
+                document.getElementById('projectTopFiles').innerHTML = '<strong>Top arquivos:</strong> ' + (data.top_files||[]).map(f => f.file + ' (' + f.count + ')').join(', ');
+                document.getElementById('projectLangs').innerHTML = '<strong>Linguagens:</strong> ' + (data.languages||[]).map(l => l.language + ' (' + l.count + ')').join(', ');
+            }
+        };
 
         // ================================================================
         // INICIALIZAÇÃO GLOBAL
