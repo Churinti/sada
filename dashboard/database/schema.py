@@ -1,13 +1,17 @@
 from sqlalchemy import create_engine, Column, String, Integer, Float, DateTime, JSON, Boolean, ForeignKey, Text
-from sqlalchemy.ext.declarative import declarative_base
-from sqlalchemy.orm import sessionmaker, relationship
-from datetime import datetime
+from sqlalchemy.orm import declarative_base, sessionmaker, relationship
+from datetime import datetime, timezone
 import uuid
 import os
 import hashlib
 import secrets
 
 Base = declarative_base()
+
+
+def utcnow():
+    """UTC sem timezone (compatível com os registros já gravados no SQLite)."""
+    return datetime.now(timezone.utc).replace(tzinfo=None)
 
 
 # ---------------------------------------------------------------------------
@@ -27,7 +31,7 @@ class AnalysisHistory(Base):
     f1_score = Column(Float, nullable=True)
     precision = Column(Float, nullable=True)
     recall = Column(Float, nullable=True)
-    created_at = Column(DateTime, default=datetime.utcnow, index=True)
+    created_at = Column(DateTime, default=utcnow, index=True)
     processing_time_ms = Column(Integer, nullable=True)
     json_path = Column(String(512), nullable=False)
     extra_data = Column(JSON, nullable=True)
@@ -60,8 +64,8 @@ class Project(Base):
     repo_url = Column(String(512), nullable=True)
     gate_default = Column(Integer, default=0)  # max alertas aceitos
     api_token_hash = Column(String(128), nullable=True)
-    created_at = Column(DateTime, default=datetime.utcnow, index=True)
-    updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+    created_at = Column(DateTime, default=utcnow, index=True)
+    updated_at = Column(DateTime, default=utcnow, onupdate=utcnow)
 
     scans = relationship('Scan', back_populates='project', cascade='all, delete-orphan')
     members = relationship('ProjectMember', back_populates='project', cascade='all, delete-orphan')
@@ -83,7 +87,7 @@ class Scan(Base):
 
     id = Column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
     project_id = Column(String(36), ForeignKey('projects.id'), index=True, nullable=False)
-    created_at = Column(DateTime, default=datetime.utcnow, index=True)
+    created_at = Column(DateTime, default=utcnow, index=True)
     branch = Column(String(128), nullable=True)
     commit_sha = Column(String(64), nullable=True)
     source = Column(String(32), default='upload')  # ci, cli, upload, live
@@ -153,7 +157,7 @@ class User(Base):
     username = Column(String(64), unique=True, index=True, nullable=False)
     password_hash = Column(String(256), nullable=False)
     role = Column(String(16), default='viewer')  # admin / editor / viewer
-    created_at = Column(DateTime, default=datetime.utcnow)
+    created_at = Column(DateTime, default=utcnow)
 
     memberships = relationship('ProjectMember', back_populates='user', cascade='all, delete-orphan')
 

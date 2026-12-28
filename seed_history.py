@@ -105,7 +105,7 @@ class GrafoDependencias:
     },
     {
         "arquivo_nome": "classificador_simples.py",
-        "pooling": "attention",
+        "pooling": "mean",
         "codigo": '''
 def dividir_dados(X, y, proporcao_treino=0.8):
     n = len(X)
@@ -222,7 +222,7 @@ def construir_indice_semantico(documentos, funcao_embed):
     },
     {
         "arquivo_nome": "pipeline_transformers.py",
-        "pooling": "attention",
+        "pooling": "mean",
         "codigo": '''
 def pre_processar_batch(textos, max_len=512):
     processados = []

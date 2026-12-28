@@ -646,10 +646,12 @@ onnx>=1.15.0
 # Syntactic Parser
 tree-sitter>=0.21.0
 tree-sitter-python>=0.21.0
+tree-sitter-language-pack>=1.8.0
 
 # Scientific Computing
 numpy>=1.24.0
 networkx>=3.0
+psutil>=5.9.0
 
 # Backend & API
 fastapi>=0.100.0

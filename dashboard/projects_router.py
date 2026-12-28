@@ -15,36 +15,23 @@ from dashboard.database.schema import (
     get_db, Project, Scan, Finding, User, ProjectMember,
     hash_password, verify_password, hash_token, generate_api_token,
 )
+from dashboard.auth import (
+    auth_enabled as _auth_enabled,
+    get_session_user as _get_session_user,
+    require_user as _require_user,
+    create_session,
+    delete_session,
+    set_session_cookie,
+)
 
 router = APIRouter(prefix="/api", tags=["projects"])
 
-SADA_AUTH_REQUIRED = os.environ.get('SADA_AUTH_REQUIRED', '0') == '1'
 SADA_DASHBOARD_ONLY = os.environ.get('SADA_DASHBOARD_ONLY', '0') == '1'
 
-_SESSIONS: dict = {}
-
-
-def _auth_enabled() -> bool:
-    return SADA_AUTH_REQUIRED
-
-
-def _get_session_user(request: Request, db: Session) -> Optional[User]:
-    if not _auth_enabled():
-        return None
-    token = request.cookies.get('sada_session')
-    if not token or token not in _SESSIONS:
-        return None
-    uid = _SESSIONS[token]
-    return db.query(User).filter(User.id == uid).first()
-
-
-def _require_user(request: Request, db: Session) -> Optional[User]:
-    if not _auth_enabled():
-        return None
-    user = _get_session_user(request, db)
-    if user is None:
-        raise HTTPException(status_code=401, detail='Autenticação necessária.')
-    return user
+MAX_SCAN_PAYLOAD_BYTES = 10 * 1024 * 1024  # 10 MB
+MAX_FINDINGS_PER_SCAN = 20000
+PROJECT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+EXPORTS_DIR = os.path.join(PROJECT_DIR, 'exports')
 
 
 def _check_project_access(project: Project, user: Optional[User], db: Session) -> None:
@@ -101,7 +88,6 @@ class LoginRequest(BaseModel):
 class RegisterRequest(BaseModel):
     username: str
     password: str
-    role: Optional[str] = 'viewer'
 
 
 class ScanIngest(BaseModel):
@@ -123,13 +109,16 @@ class ScanIngest(BaseModel):
 async def register(req: RegisterRequest, db: Session = Depends(get_db)):
     if not _auth_enabled():
         raise HTTPException(status_code=400, detail='Auth desativado (SADA_AUTH_REQUIRED=0).')
-    if db.query(User).filter(User.username == req.username).first():
+    username = (req.username or '').strip()
+    if not 3 <= len(username) <= 64 or any(c.isspace() for c in username):
+        raise HTTPException(status_code=400, detail='Usuário inválido: 3 a 64 caracteres, sem espaços.')
+    if len(req.password or '') < 8:
+        raise HTTPException(status_code=400, detail='Senha muito curta: mínimo de 8 caracteres.')
+    if db.query(User).filter(User.username == username).first():
         raise HTTPException(status_code=409, detail='Usuário já existe.')
-    role = req.role if req.role in ('admin', 'editor', 'viewer') else 'viewer'
-    # primeiro usuário vira admin
-    if db.query(User).count() == 0:
-        role = 'admin'
-    user = User(username=req.username, password_hash=hash_password(req.password), role=role)
+    # primeiro usuário vira admin; os demais entram sempre como viewer
+    role = 'admin' if db.query(User).count() == 0 else 'viewer'
+    user = User(username=username, password_hash=hash_password(req.password), role=role)
     db.add(user)
     db.commit()
     db.refresh(user)
@@ -137,23 +126,20 @@ async def register(req: RegisterRequest, db: Session = Depends(get_db)):
 
 
 @router.post('/auth/login', summary='Login')
-async def login(req: LoginRequest, response: Response, db: Session = Depends(get_db)):
+async def login(req: LoginRequest, request: Request, response: Response, db: Session = Depends(get_db)):
     if not _auth_enabled():
         raise HTTPException(status_code=400, detail='Auth desativado.')
     user = db.query(User).filter(User.username == req.username).first()
     if not user or not verify_password(req.password, user.password_hash):
         raise HTTPException(status_code=401, detail='Credenciais inválidas.')
-    token = secrets.token_urlsafe(32)
-    _SESSIONS[token] = user.id
-    response.set_cookie('sada_session', token, httponly=True, samesite='lax')
+    token = create_session(user.id)
+    set_session_cookie(response, request, token)
     return {'status': 'ok', 'user': user.to_dict()}
 
 
 @router.post('/auth/logout', summary='Logout')
 async def logout(request: Request, response: Response):
-    token = request.cookies.get('sada_session')
-    if token in _SESSIONS:
-        del _SESSIONS[token]
+    delete_session(request)
     response.delete_cookie('sada_session')
     return {'status': 'ok'}
 
@@ -196,7 +182,11 @@ async def create_project(req: ProjectCreate, request: Request, db: Session = Dep
     name = (req.name or '').strip()
     if not name:
         raise HTTPException(status_code=400, detail='Nome obrigatório.')
-    slug = (req.slug or '').strip() or _slugify(name)
+    if len(name) > 128:
+        raise HTTPException(status_code=400, detail='Nome muito longo (máx 128).')
+    slug = _slugify(req.slug or name)
+    if not slug or len(slug) > 64:
+        raise HTTPException(status_code=400, detail='Slug inválido (use até 64 caracteres alfanuméricos/hífen).')
     if db.query(Project).filter(Project.slug == slug).first():
         raise HTTPException(status_code=409, detail='Slug já existe.')
     proj = Project(name=name, slug=slug, repo_url=req.repo_url, gate_default=req.gate_default or 0)
@@ -295,6 +285,8 @@ def _extract_findings_from_report(report: dict, scan_id: str, db: Session) -> in
                         'coluna': region.get('startColumn'),
                     })
     for a in alerts:
+        if count >= MAX_FINDINGS_PER_SCAN:
+            break
         if not isinstance(a, dict):
             continue
         f = Finding(
@@ -332,6 +324,12 @@ async def ingest_scan(req: ScanIngest, request: Request, db: Session = Depends(g
         _check_project_access(proj, user, db)
 
     report = req.report or {}
+    try:
+        payload_str = json.dumps(report, ensure_ascii=False)
+    except (TypeError, ValueError):
+        raise HTTPException(status_code=400, detail='Relatório inválido.')
+    if len(payload_str.encode('utf-8')) > MAX_SCAN_PAYLOAD_BYTES:
+        raise HTTPException(status_code=413, detail='Relatório muito grande. Limite: 10MB.')
     # se report vazio, tenta ler body? já vem no payload
     total_alerts = 0
     if isinstance(report, dict):
@@ -368,10 +366,10 @@ async def ingest_scan(req: ScanIngest, request: Request, db: Session = Depends(g
 
     # persiste payload em exports/
     try:
-        os.makedirs('exports', exist_ok=True)
-        path = os.path.join('exports', f'scan_{scan.id}.json')
+        os.makedirs(EXPORTS_DIR, exist_ok=True)
+        path = os.path.join(EXPORTS_DIR, f'scan_{scan.id}.json')
         with open(path, 'w', encoding='utf-8') as f:
-            json.dump(report, f, ensure_ascii=False)
+            f.write(payload_str)
         scan.payload_path = f'exports/scan_{scan.id}.json'
         db.commit()
     except Exception:

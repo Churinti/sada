@@ -21,7 +21,7 @@ class SemanticCache:
 
         if os.path.exists(path_attentions) and os.path.exists(path_offsets):
             try:
-                attentions = torch.load(path_attentions, map_location="cpu")
+                attentions = torch.load(path_attentions, map_location="cpu", weights_only=True)
                 with open(path_offsets, "r", encoding="utf-8") as f:
                     offsets = json.load(f)
                 return attentions, offsets

@@ -12,7 +12,13 @@ def gerar_relatorio_html(dados_json, output_path):
     Gera um relatório HTML estático espetacular, contendo visualização premium,
     micro-animações e o grafo semântico interativo renderizado via Cytoscape.js (via CDN).
     """
-    dados_str = json.dumps(dados_json, indent=2)
+    # Escapa caracteres que poderiam fechar a tag <script> no HTML gerado.
+    dados_str = (
+        json.dumps(dados_json, indent=2)
+        .replace("<", "\\u003c")
+        .replace(">", "\\u003e")
+        .replace("&", "\\u0026")
+    )
     
     html_content = f"""<!DOCTYPE html>
 <html lang="pt-BR">

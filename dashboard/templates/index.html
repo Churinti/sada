@@ -2084,6 +2084,12 @@ def processar_pedido(valor, desconto, taxa):
         let currentAnalysisId = null;
         let sseSource = null;
 
+        function escapeHtml(value) {
+            return String(value ?? '').replace(/[&<>"']/g, c => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[c]));
+        }
+
         // ================================================================
         // DOM REFS
         // ================================================================
@@ -2542,8 +2548,8 @@ def processar_pedido(valor, desconto, taxa):
                 
                 this.tooltip.innerHTML = `
                     <div class="tooltip-header">
-                        <span class="node-type-badge ${data.type || 'variable'}">${data.type || 'variable'}</span>
-                        <span class="tooltip-title-text">${data.id}</span>
+                        <span class="node-type-badge ${escapeHtml(data.type || 'variable')}">${escapeHtml(data.type || 'variable')}</span>
+                        <span class="tooltip-title-text">${escapeHtml(data.id)}</span>
                     </div>
                     <div class="tooltip-body">
                         <div class="tooltip-metric">
@@ -2567,7 +2573,7 @@ def processar_pedido(valor, desconto, taxa):
                 
                 this.tooltip.innerHTML = `
                     <div class="tooltip-header">
-                        <span class="tooltip-title-text" style="font-size:0.75rem">${data.source} ➔ ${data.target}</span>
+                        <span class="tooltip-title-text" style="font-size:0.75rem">${escapeHtml(data.source)} ➔ ${escapeHtml(data.target)}</span>
                     </div>
                     <div class="tooltip-body">
                         <div class="tooltip-metric">
@@ -2693,7 +2699,7 @@ def processar_pedido(valor, desconto, taxa):
                 } catch (e) {
                     timeline.innerHTML = `
                         <div class="error-retry-container">
-                            <p>❌ ${e.message}</p>
+                            <p>❌ ${escapeHtml(e.message)}</p>
                             <button class="btn-secondary-custom" onclick="window.historyManager.loadHistory()">🔄 Tentar Novamente</button>
                         </div>
                     `;
@@ -2731,10 +2737,10 @@ def processar_pedido(valor, desconto, taxa):
                 }
 
                 timeline.innerHTML = items.map(item => `
-                    <div class="history-card-item" data-id="${item.id}">
+                    <div class="history-card-item" data-id="${escapeHtml(item.id)}">
                         <div class="history-card-top">
-                            <span class="history-file-title" title="${item.filename}">
-                                📄 ${item.filename.split(/[\\/]/).pop()}
+                            <span class="history-file-title" title="${escapeHtml(item.filename)}">
+                                📄 ${escapeHtml(item.filename.split(/[\\/]/).pop())}
                             </span>
                             <div class="history-card-actions">
                                 <button class="btn-icon-custom" onclick="window.historyManager.viewItem('${item.id}')" title="Visualizar Grafo">👁️</button>
@@ -2760,7 +2766,7 @@ def processar_pedido(valor, desconto, taxa):
                                 <span>🕐</span>
                                 <span>${this.formatDate(item.created_at)}</span>
                             </div>
-                            <span style="font-family:'Fira Code',monospace;font-size:0.6rem;">${item.pooling_method}</span>
+                            <span style="font-family:'Fira Code',monospace;font-size:0.6rem;">${escapeHtml(item.pooling_method)}</span>
                         </div>
                     </div>
                 `).join('');
@@ -2845,8 +2851,8 @@ def processar_pedido(valor, desconto, taxa):
                     modal.className = 'modal-overlay-custom';
                     modal.innerHTML = `
                         <div class="modal-content-custom glass-panel">
-                            <h3>${title}</h3>
-                            <p>${text}</p>
+                            <h3>${escapeHtml(title)}</h3>
+                            <p>${escapeHtml(text)}</p>
                             <div class="modal-actions-custom">
                                 <button class="btn-modal-action cancel" data-action="cancel">Cancelar</button>
                                 <button class="btn-modal-action confirm" data-action="confirm">Confirmar</button>
@@ -2951,7 +2957,7 @@ def processar_pedido(valor, desconto, taxa):
 
             const toast = document.createElement("div");
             toast.className = `toast ${type}`;
-            toast.innerHTML = `<span class="toast-icon">${icons[type]}</span><span>${message}</span>`;
+            toast.innerHTML = `<span class="toast-icon">${icons[type]}</span><span>${escapeHtml(message)}</span>`;
             container.appendChild(toast);
 
             setTimeout(() => {
@@ -3333,10 +3339,10 @@ def processar_pedido(valor, desconto, taxa):
                 div.className = "anomaly-row";
                 div.innerHTML = `
                     <div class="anomaly-pair">
-                        <span style="font-family:'Fira Code',monospace;font-size:0.82rem">${a.origem} <span style="color:var(--danger)">→</span> ${a.destino}</span>
+                        <span style="font-family:'Fira Code',monospace;font-size:0.82rem">${escapeHtml(a.origem)} <span style="color:var(--danger)">→</span> ${escapeHtml(a.destino)}</span>
                         <span class="anomaly-weight">${(a.peso_atencao || 0).toFixed(5)}</span>
                     </div>
-                    <div class="anomaly-meta">Camada Neural ${a.camada} · Outlier IQR Dinâmico</div>
+                    <div class="anomaly-meta">Camada Neural ${escapeHtml(a.camada)} · Outlier IQR Dinâmico</div>
                 `;
                 anomalyList.appendChild(div);
             });
@@ -3648,7 +3654,7 @@ def processar_pedido(valor, desconto, taxa):
                     const items = data.items || [];
 
                     const makeOptions = items.map(a =>
-                        `<option value="${a.id}">${a.filename} — ${a.alert_count} alertas (${a.created_at.slice(0,10)})</option>`
+                        `<option value="${escapeHtml(a.id)}">${escapeHtml(a.filename)} — ${a.alert_count} alertas (${escapeHtml(a.created_at.slice(0,10))})</option>`
                     ).join('');
 
                     const placeholder = '<option value="">Selecione uma análise...</option>';
@@ -3847,11 +3853,11 @@ def processar_pedido(valor, desconto, taxa):
                         return;
                     }
                     container.innerHTML = items.map(p => `
-                        <div class="history-card-item" style="cursor:pointer;" onclick="ProjectManager.open('${p.slug}')">
+                        <div class="history-card-item" style="cursor:pointer;" onclick="ProjectManager.open('${escapeHtml(p.slug)}')">
                             <div class="history-card-top">
-                                <div class="history-file-title">${p.name} <span style="color:var(--text-muted); font-size:0.7rem;">(${p.slug})</span></div>
+                                <div class="history-file-title">${escapeHtml(p.name)} <span style="color:var(--text-muted); font-size:0.7rem;">(${escapeHtml(p.slug)})</span></div>
                                 <div class="history-card-actions">
-                                    <button class="btn-icon-custom danger" onclick="event.stopPropagation(); ProjectManager.remove('${p.slug}')">🗑</button>
+                                    <button class="btn-icon-custom danger" onclick="event.stopPropagation(); ProjectManager.remove('${escapeHtml(p.slug)}')">🗑</button>
                                 </div>
                             </div>
                             <div style="font-size:0.75rem; color:var(--text-muted);">
@@ -3923,13 +3929,13 @@ def processar_pedido(valor, desconto, taxa):
                     sc.innerHTML = scans.map(s => `
                         <div class="history-card-item">
                             <div class="history-card-top">
-                                <div class="history-file-title">${s.id.slice(0,8)} · ${s.source}</div>
+                                <div class="history-file-title">${escapeHtml(s.id.slice(0,8))} · ${escapeHtml(s.source)}</div>
                                 <div class="history-card-actions">
-                                    <button class="btn-icon-custom danger" onclick="ProjectManager.deleteScan('${s.id}')">🗑</button>
+                                    <button class="btn-icon-custom danger" onclick="ProjectManager.deleteScan('${escapeHtml(s.id)}')">🗑</button>
                                 </div>
                             </div>
                             <div style="font-size:0.75rem; color:var(--text-muted);">
-                                ${s.created_at} · branch: ${s.branch || '—'} · commit: ${(s.commit_sha||'').slice(0,8)} · arquivos: ${s.total_files} · alertas: ${s.total_alerts} · gate: ${s.gate_passed ? '✅' : '❌'}
+                                ${escapeHtml(s.created_at)} · branch: ${escapeHtml(s.branch || '—')} · commit: ${escapeHtml((s.commit_sha||'').slice(0,8))} · arquivos: ${escapeHtml(s.total_files)} · alertas: ${escapeHtml(s.total_alerts)} · gate: ${s.gate_passed ? '✅' : '❌'}
                             </div>
                         </div>
                     `).join('');
@@ -3980,8 +3986,8 @@ def processar_pedido(valor, desconto, taxa):
                     },
                     options: { responsive: true, plugins: { legend: { labels: { color: '#cbd5e1' } } }, scales: { x: { ticks: { color: '#64748b' } }, y: { ticks: { color: '#64748b' } } } }
                 });
-                document.getElementById('projectTopFiles').innerHTML = '<strong>Top arquivos:</strong> ' + (data.top_files||[]).map(f => f.file + ' (' + f.count + ')').join(', ');
-                document.getElementById('projectLangs').innerHTML = '<strong>Linguagens:</strong> ' + (data.languages||[]).map(l => l.language + ' (' + l.count + ')').join(', ');
+                document.getElementById('projectTopFiles').innerHTML = '<strong>Top arquivos:</strong> ' + (data.top_files||[]).map(f => escapeHtml(f.file) + ' (' + escapeHtml(f.count) + ')').join(', ');
+                document.getElementById('projectLangs').innerHTML = '<strong>Linguagens:</strong> ' + (data.languages||[]).map(l => escapeHtml(l.language) + ' (' + escapeHtml(l.count) + ')').join(', ');
             }
         };
 

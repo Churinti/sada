@@ -1,5 +1,3 @@
-import hashlib
-
 try:
     from tree_sitter_language_pack import get_language
 except Exception:  # pragma: no cover

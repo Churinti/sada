@@ -340,7 +340,12 @@ class AnalisadorSemanticoAdaptativo:
                     c_matriz = pesos_por_camada_total[c_idx]
                     indices_src = mapa_ast[src]["tokens_indices"]
                     indices_dst = mapa_ast[dst]["tokens_indices"]
-                    pesos_c = [c_matriz[s, d].item() for s in indices_src for d in indices_dst]
+                    pesos_c = [
+                        c_matriz[s, d].item()
+                        for s in indices_src
+                        for d in indices_dst
+                        if s < c_matriz.shape[0] and d < c_matriz.shape[1]
+                    ]
                     p_c_medio = float(np.mean(pesos_c)) if pesos_c else 0.0
                     if p_c_medio > maior_peso_camada:
                         maior_peso_camada = p_c_medio

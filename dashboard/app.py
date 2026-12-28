@@ -1,8 +1,6 @@
 import os
 import ast
 import json
-import secrets
-import hashlib
 import time
 import uuid
 import re
@@ -13,12 +11,11 @@ import csv
 from datetime import datetime, timedelta
 from concurrent.futures import ThreadPoolExecutor
 from asyncio import Semaphore
-from typing import Optional, List
+from typing import Optional, Literal
 
 import psutil
 from fastapi import FastAPI, HTTPException, UploadFile, File, Request, BackgroundTasks, Depends, Query
 from fastapi.responses import HTMLResponse, StreamingResponse, FileResponse
-from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from pydantic import BaseModel
 from sse_starlette.sse import EventSourceResponse
@@ -30,68 +27,19 @@ from slowapi import Limiter, _rate_limit_exceeded_handler
 from slowapi.util import get_remote_address
 from slowapi.errors import RateLimitExceeded
 
-from dashboard.database.schema import (
-    AnalysisHistory, get_db, Project, Scan, Finding, User, ProjectMember,
-    hash_password, verify_password, hash_token, generate_api_token,
-)
+from dashboard.database.schema import AnalysisHistory, get_db, utcnow
+from dashboard.auth import require_user as _require_user
 from dashboard.projects_router import router as projects_router
 
 # ---------------------------------------------------------------------------
 # Configuração de ambiente (multi-projeto / auth opt-in)
 # ---------------------------------------------------------------------------
-SADA_AUTH_REQUIRED = os.environ.get('SADA_AUTH_REQUIRED', '0') == '1'
 SADA_DASHBOARD_ONLY = os.environ.get('SADA_DASHBOARD_ONLY', '0') == '1'
 
-# Sessões em memória (MVP): token -> user_id
-_SESSIONS: dict = {}
 
-
-def _auth_enabled() -> bool:
-    return SADA_AUTH_REQUIRED
-
-
-def _get_session_user(request: Request, db) -> Optional[User]:
-    if not _auth_enabled():
-        return None
-    token = request.cookies.get('sada_session')
-    if not token or token not in _SESSIONS:
-        return None
-    uid = _SESSIONS[token]
-    return db.query(User).filter(User.id == uid).first()
-
-
-def _require_user(request: Request, db) -> Optional[User]:
-    """Retorna User se auth ativo, None se inativo. Levanta 401 se ativo e sem sessão."""
-    if not _auth_enabled():
-        return None
-    user = _get_session_user(request, db)
-    if user is None:
-        raise HTTPException(status_code=401, detail='Autenticação necessária.')
-    return user
-
-
-def _check_project_access(project: Project, user: Optional[User], db) -> None:
-    """Verifica se o usuário tem acesso ao projeto (quando auth ativo)."""
-    if not _auth_enabled() or user is None:
-        return
-    if user.role == 'admin':
-        return
-    member = db.query(ProjectMember).filter(
-        ProjectMember.project_id == project.id,
-        ProjectMember.user_id == user.id,
-    ).first()
-    if member is None:
-        raise HTTPException(status_code=403, detail='Acesso negado ao projeto.')
-
-
-def _verify_ci_token(project: Project, request: Request) -> bool:
-    """Verifica token de CI (header X-SADA-Token) contra hash do projeto."""
-    if not project.api_token_hash:
-        return False
-    token = request.headers.get('X-SADA-Token', '')
-    if not token:
-        return False
-    return secrets.compare_digest(hash_token(token), project.api_token_hash)
+def require_session_user(request: Request, db: Session = Depends(get_db)):
+    """Dependência: exige sessão quando SADA_AUTH_REQUIRED=1; no modo local retorna None."""
+    return _require_user(request, db)
 
 # openpyxl para exportação XLSX
 try:
@@ -171,7 +119,7 @@ DANGEROUS_IMPORTS = {
 # ---------------------------------------------------------------------------
 class AnalyzeRequest(BaseModel):
     codigo: str
-    pooling: str = "entropy"
+    pooling: Literal["mean", "max", "entropy"] = "entropy"
     arquivo_nome: Optional[str] = "live_analysis.py"
 
 
@@ -275,9 +223,6 @@ def cleanup_old_analyses(max_age_seconds: int = 3600) -> None:
 # ---------------------------------------------------------------------------
 # Runner de Análise (executa em thread separada)
 # ---------------------------------------------------------------------------
-SADA_DASHBOARD_ONLY = os.environ.get('SADA_DASHBOARD_ONLY', '0') == '1'
-
-
 def _executar_analise_sync(analysis_id: str, codigo: str, pooling: str, arquivo_nome: str) -> None:
     if SADA_DASHBOARD_ONLY:
         analyses_store[analysis_id].update({
@@ -394,7 +339,7 @@ def _executar_analise_sync(analysis_id: str, codigo: str, pooling: str, arquivo_
 # ---------------------------------------------------------------------------
 
 @app.post("/api/analyze", summary="Submete código para análise semântica assíncrona")
-async def analyze_code(request: AnalyzeRequest, background_tasks: BackgroundTasks):
+async def analyze_code(request: AnalyzeRequest, background_tasks: BackgroundTasks, _user=Depends(require_session_user)):
     """
     Valida o código, inicia a análise em background e retorna um ID de rastreamento.
     O progresso pode ser acompanhado via SSE em /api/analyze/{id}/stream.
@@ -433,7 +378,7 @@ async def analyze_code(request: AnalyzeRequest, background_tasks: BackgroundTask
 
 
 @app.get("/api/analyze/{analysis_id}/stream", summary="Stream SSE de progresso da análise")
-async def stream_analysis_progress(analysis_id: str, request: Request):
+async def stream_analysis_progress(analysis_id: str, request: Request, _user=Depends(require_session_user)):
     """
     Server-Sent Events: emite eventos de progresso a cada 500ms.
     Eventos: progress | complete | error
@@ -496,7 +441,7 @@ async def stream_analysis_progress(analysis_id: str, request: Request):
 
 
 @app.get("/api/analyze/{analysis_id}", summary="Status atual de uma análise")
-async def get_analysis_status(analysis_id: str):
+async def get_analysis_status(analysis_id: str, _user=Depends(require_session_user)):
     """Polling alternativo ao SSE — retorna estado atual da análise."""
     if analysis_id not in analyses_store:
         raise HTTPException(status_code=404, detail="Análise não encontrada.")
@@ -512,7 +457,7 @@ async def get_analysis_status(analysis_id: str):
 
 
 @app.post("/api/upload", summary="Upload de arquivo .py para análise")
-async def upload_python_file(file: UploadFile = File(...)):
+async def upload_python_file(file: UploadFile = File(...), _user=Depends(require_session_user)):
     """
     Recebe um arquivo .py, valida extensão, tamanho e sintaxe.
     Retorna o conteúdo como string para ser carregado no editor.
@@ -556,7 +501,8 @@ async def get_history(
     sort_by: str = Query("created_at", pattern="^(created_at|filename|alert_count|f1_score|num_nodes)$"),
     order: str = Query("desc", pattern="^(asc|desc)$"),
     search: Optional[str] = Query(None, max_length=255),
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    _user=Depends(require_session_user),
 ):
     # Sanitização contra injeções SQL
     if search:
@@ -597,7 +543,8 @@ async def get_history(
 @limiter.limit("30/minute")
 async def get_history_stats(
     request: Request,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    _user=Depends(require_session_user),
 ):
     """IMPORTANTE: Esta rota DEVE ficar antes de /api/history/{analysis_id}.
     No FastAPI, rotas estáticas têm prioridade sobre rotas com parâmetro dinâmico
@@ -627,7 +574,8 @@ async def get_history_stats(
 async def get_analysis_detail(
     request: Request,
     analysis_id: str,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    _user=Depends(require_session_user),
 ):
     analysis_id = validate_uuid(analysis_id)
 
@@ -654,6 +602,9 @@ async def get_analysis_detail(
             full_data = json.load(f)
     except json.JSONDecodeError:
         raise HTTPException(status_code=500, detail="Arquivo JSON corrompido.")
+    except OSError as e:
+        logger.warning("Falha ao ler JSON do histórico %s: %s", analysis_id[:8], e)
+        raise HTTPException(status_code=500, detail="Falha ao ler o arquivo JSON do relatório.")
 
     return {
         **analysis.to_dict(),
@@ -666,7 +617,8 @@ async def get_analysis_detail(
 async def delete_analysis(
     request: Request,
     analysis_id: str,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    _user=Depends(require_session_user),
 ):
     analysis_id = validate_uuid(analysis_id)
 
@@ -782,10 +734,11 @@ def load_json_safe(path: str, max_nodes: int = 1000) -> dict:
 async def get_analytics_timeline(
     request: Request,
     days: int = Query(30, ge=7, le=365),
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    _user=Depends(require_session_user),
 ):
     """Retorna metricas diarias para Chart.js (line chart com dual axis)."""
-    cutoff_date = datetime.utcnow() - timedelta(days=days)
+    cutoff_date = utcnow() - timedelta(days=days)
 
     results = db.query(
         func.date(AnalysisHistory.created_at).label('date'),
@@ -822,7 +775,8 @@ async def get_analytics_timeline(
 @limiter.limit("30/minute")
 async def get_pooling_distribution(
     request: Request,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    _user=Depends(require_session_user),
 ):
     """Retorna contagem por pooling_method para donut chart."""
     results = db.query(
@@ -841,7 +795,8 @@ async def get_pooling_distribution(
 async def get_top_files(
     request: Request,
     limit: int = Query(10, ge=1, le=50),
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    _user=Depends(require_session_user),
 ):
     """Retorna arquivos com maior numero de analises e media de alertas."""
     results = db.query(
@@ -877,7 +832,8 @@ async def export_history_csv(
     sort_by: str = Query("created_at", pattern="^(created_at|filename|alert_count|num_nodes|density)$"),
     order: str = Query("desc", pattern="^(asc|desc)$"),
     max_rows: int = Query(10000, le=50000),
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    _user=Depends(require_session_user),
 ):
     """Exporta historico filtrado como CSV com Content-Disposition: attachment."""
     if search:
@@ -920,7 +876,8 @@ async def export_history_csv(
 async def export_history_xlsx(
     request: Request,
     max_rows: int = Query(10000, le=50000),
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    _user=Depends(require_session_user),
 ):
     """
     Exporta historico em XLSX com 2 abas:
@@ -1024,7 +981,8 @@ async def export_history_xlsx(
 async def export_analysis_csv(
     request: Request,
     analysis_id: str,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    _user=Depends(require_session_user),
 ):
     """Exporta as arestas do grafo de uma analise especifica como CSV."""
     analysis_id = validate_uuid(analysis_id)
@@ -1076,7 +1034,8 @@ async def compare_analyses(
     id_b: str = Query(..., pattern="^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"),
     include_graphs: bool = Query(True),
     max_nodes: int = Query(500, le=2000),
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    _user=Depends(require_session_user),
 ):
     """
     Compara duas analises do historico.
@@ -1195,7 +1154,7 @@ async def compare_analyses(
 # ---------------------------------------------------------------------------
 
 @app.get("/api/reports", summary="Lista relatórios JSON disponíveis em exports/")
-async def list_reports():
+async def list_reports(_user=Depends(require_session_user)):
     if not os.path.exists(EXPORTS_DIR):
         return []
     arquivos = sorted(f for f in os.listdir(EXPORTS_DIR) if f.endswith(".json"))
@@ -1203,7 +1162,7 @@ async def list_reports():
 
 
 @app.get("/api/reports/{filename}", summary="Retorna conteúdo de um relatório salvo")
-async def get_report(filename: str):
+async def get_report(filename: str, _user=Depends(require_session_user)):
     # Sanitiza para evitar path traversal
     safe_filename = os.path.basename(filename)
     filepath = os.path.join(EXPORTS_DIR, safe_filename)

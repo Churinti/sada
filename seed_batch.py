@@ -56,7 +56,7 @@ class GrafoDependencias:
 
         return any(dfs(n) for n in self.nos if n not in visitados)
 '''),
-    ("classificador_knn.py", "attention", '''
+    ("classificador_knn.py", "mean", '''
 def dividir_dados(X, y, proporcao_treino=0.8):
     n = len(X)
     idx_split = int(n * proporcao_treino)
@@ -161,7 +161,7 @@ def construir_indice_semantico(documentos, funcao_embed):
         for doc_id, texto in documentos.items()
     }
 '''),
-    ("pipeline_transformers.py", "attention", '''
+    ("pipeline_transformers.py", "mean", '''
 def pre_processar_batch(textos, max_len=512):
     processados = []
     for texto in textos:
@@ -227,20 +227,25 @@ def submeter_e_aguardar(nome, pooling, codigo, num, total):
     return False
 
 
-ok = 0
-for i, (nome, pooling, codigo) in enumerate(EXEMPLOS, 2):
-    if submeter_e_aguardar(nome, pooling, codigo, i, 6):
-        ok += 1
-    time.sleep(0.5)
+def main():
+    ok = 0
+    for i, (nome, pooling, codigo) in enumerate(EXEMPLOS, 2):
+        if submeter_e_aguardar(nome, pooling, codigo, i, 6):
+            ok += 1
+        time.sleep(0.5)
 
-print(f"\n{'='*50}")
-print(f"  Concluídas: {ok}/{len(EXEMPLOS)} adicionais  (+ 1 anterior = {ok+1}/6 total)")
+    print(f"\n{'='*50}")
+    print(f"  Concluídas: {ok}/{len(EXEMPLOS)} adicionais  (+ 1 anterior = {ok+1}/6 total)")
 
-with urllib.request.urlopen(BASE + "/api/history/stats/summary", timeout=5) as r:
-    stats = json.loads(r.read())
-print(f"\n[ESTATISTICAS] Banco de dados:")
-print(f"     Total de analises : {stats['total_analyses']}")
-print(f"     Media de alertas  : {stats['avg_alerts']}")
-print(f"     Primeira analise  : {stats['first_analysis']}")
-print(f"     Ultima analise    : {stats['last_analysis']}")
-print("="*50)
+    with urllib.request.urlopen(BASE + "/api/history/stats/summary", timeout=5) as r:
+        stats = json.loads(r.read())
+    print(f"\n[ESTATISTICAS] Banco de dados:")
+    print(f"     Total de analises : {stats['total_analyses']}")
+    print(f"     Media de alertas  : {stats['avg_alerts']}")
+    print(f"     Primeira analise  : {stats['first_analysis']}")
+    print(f"     Ultima analise    : {stats['last_analysis']}")
+    print("="*50)
+
+
+if __name__ == "__main__":
+    main()
