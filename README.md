@@ -12,7 +12,7 @@
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.2%2B-ef4444?style=for-the-badge&logo=pytorch&logoColor=white)](https://pytorch.org/)
 [![Tree-sitter](https://img.shields.io/badge/Tree--sitter-0.21%2B-f59e0b?style=for-the-badge&logo=tree&logoColor=white)](https://tree-sitter.github.io/)
 [![License MIT](https://img.shields.io/badge/License-MIT-a5b4fc?style=for-the-badge&logo=open-source-initiative&logoColor=white)](LICENSE)
-[![Testes](https://img.shields.io/badge/Testes-30%20casos%20%2F%208%20su%C3%ADtes-16a34a?style=for-the-badge&logo=pytest&logoColor=white)](#-testes)
+[![Testes](https://img.shields.io/badge/Testes-31%20casos%20%2F%208%20su%C3%ADtes-16a34a?style=for-the-badge&logo=pytest&logoColor=white)](#-testes)
 
 > **"H4CK TH3 PL4N3T. O conhecimento deve ser livre, autônomo e transparente."**
 
@@ -194,7 +194,7 @@ SADA_project/
 ├── iniciar_sada.bat               # 🪟 Inicializa o dashboard e abre o navegador (Windows)
 ├── seed_batch.py                  # 🌱 Popula banco com dados de benchmark
 ├── seed_history.py                # 🌱 Popula banco com histórico de análises
-├── test_*.py                      # 🧪 Suítes de testes (30 casos em 8 arquivos)
+├── test_*.py                      # 🧪 Suítes de testes (31 casos em 8 arquivos)
 ├── Plano de imprementação 001.txt # 📄 Documento de planejamento original
 │
 ├── Dockerfile                     # 🐳 Empacotamento Docker
@@ -341,7 +341,7 @@ python -m benchmark.runner
 
 ## 🧪 Testes
 
-O projeto tem **30 casos de teste em 8 arquivos** (`unittest`). A maioria carrega o CodeBERT na primeira execução, então pode demorar.
+O projeto tem **31 casos de teste em 8 arquivos** (`unittest`). A maioria carrega o CodeBERT na primeira execução, então pode demorar.
 
 | Arquivo | Casos | Cobre |
 |---------|:-----:|-------|

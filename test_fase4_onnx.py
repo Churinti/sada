@@ -46,6 +46,32 @@ class TestFase4Onnx(unittest.TestCase):
         )
         self.assertLess(max_diff, 1e-4)
 
+    def test_onnx_lote_micro_batch_ordem(self):
+        from core import AnalisadorSemanticoAdaptativo
+        itens = [
+            {"codigo": f"def f{i}(x):\n    y = x + {i}\n    return y\n", "arquivo_alvo": f"arq_{i}.py"}
+            for i in range(6)
+        ]
+        with tempfile.TemporaryDirectory() as d:
+            a = AnalisadorSemanticoAdaptativo(cache_dir=d, use_gpu=False, backend="onnx", onnx_dir=ONNX_DIR)
+            antigo = os.environ.get("SADA_ONNX_BATCH_SIZE")
+            try:
+                os.environ["SADA_ONNX_BATCH_SIZE"] = "4"
+                res_micro = a.executar_lote(itens, language="python")
+                os.environ["SADA_ONNX_BATCH_SIZE"] = "0"
+                res_sem = a.executar_lote(itens, language="python")
+            finally:
+                if antigo is None:
+                    os.environ.pop("SADA_ONNX_BATCH_SIZE", None)
+                else:
+                    os.environ["SADA_ONNX_BATCH_SIZE"] = antigo
+        self.assertEqual([r["arquivo_alvo"] for r in res_micro], [f"arq_{i}.py" for i in range(6)])
+        self.assertEqual([r["arquivo_alvo"] for r in res_sem], [f"arq_{i}.py" for i in range(6)])
+        self.assertEqual(
+            [_chaves_alertas(r) for r in res_micro],
+            [_chaves_alertas(r) for r in res_sem],
+        )
+
     def test_onnx_quantize_usa_qint8(self):
         from core import AnalisadorSemanticoAdaptativo
         with open(CORPUS, encoding="utf-8") as f:
