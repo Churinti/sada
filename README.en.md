@@ -13,6 +13,7 @@
 [![Tree-sitter](https://img.shields.io/badge/Tree--sitter-0.21%2B-f59e0b?style=for-the-badge&logo=tree&logoColor=white)](https://tree-sitter.github.io/)
 [![License MIT](https://img.shields.io/badge/License-MIT-a5b4fc?style=for-the-badge&logo=open-source-initiative&logoColor=white)](LICENSE)
 [![Tests](https://img.shields.io/badge/Tests-38%20cases%20%2F%209%20suites-16a34a?style=for-the-badge&logo=pytest&logoColor=white)](#-tests)
+[![Support the project](https://img.shields.io/badge/Support%20the%20project-Pix%20%7C%20BMC-ff69b4?style=for-the-badge)](docs/SUPPORT.md)
 
 > **"H4CK TH3 PL4N3T. Knowledge must be free, autonomous and transparent."**
 
@@ -42,6 +43,7 @@
 - [🎯 Implementation Phases](#-implementation-phases)
 - [🛠️ Technology Stack](#️-technology-stack)
 - [🌐 CI/CD](#-cicd)
+- [💚 Support the project](#-support-the-project)
 - [📄 License](#-license)
 
 ---
@@ -733,6 +735,23 @@ SADA_BACKEND=onnx python cli.py file.py           # equivalent via env
 ## 🌐 CI/CD
 
 The workflow in `.github/workflows/sada.yml` builds the Docker image and analyzes PRs, posting a comment with the alert summary.
+
+---
+
+## 💚 Support the project
+
+SADA is free, ad-free and paywall-free. If it helped your work or study, you can
+support the project via **Pix** or **Buy Me a Coffee**.
+
+- **Pix:** random key `319c34c1-f659-443c-ad41-753acc89dafb` (holder: Paul Gonçalves)
+- **Buy Me a Coffee:** [buymeacoffee.com/cervejahulc](https://buymeacoffee.com/cervejahulc)
+
+Support is **voluntary** and **does not buy** priority, consulting, support or
+influence over results. The license stays MIT. The funds help pay for compute
+for benchmarks and ONNX inference, tests on other machines, maintenance, CI and
+documentation.
+
+Details, key ownership and what support does not buy: [`docs/SUPPORT.md`](docs/SUPPORT.md).
 
 ---
 
