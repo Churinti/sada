@@ -224,6 +224,39 @@ class AnalisadorSemanticoAdaptativo:
         # Saida ONNX: [layers, batch, heads, seq, seq]
         return torch.from_numpy(np.ascontiguousarray(out))
 
+    @staticmethod
+    def _converter_offsets_para_bytes(codigo_texto, offsets):
+        """Converte offsets (inicio,fim) de caracteres para bytes.
+
+        Idempotente: se os offsets ja estiverem em bytes, retorna-os sem alteracao.
+        Lida com cache antigo que armazenou offsets em caracteres (L3).
+        """
+        if not offsets:
+            return offsets
+        n_chars = len(codigo_texto)
+        n_bytes = len(codigo_texto.encode("utf-8"))
+        # Tabela: pos[i] = byte offset do i-esimo caractere
+        pos = [0]
+        for ch in codigo_texto:
+            pos.append(pos[-1] + len(ch.encode("utf-8")))
+        resultado = []
+        for item in offsets:
+            try:
+                s, e = item[0], item[1]
+            except Exception:
+                resultado.append(item)
+                continue
+            # Se ha multibyte e o fim ultrapassa o numero de chars, ja esta em bytes
+            if n_bytes != n_chars and e > n_chars:
+                resultado.append((s, e))
+                continue
+            # Caso contrario (chars, ou ASCII puro onde bytes==chars): converter
+            if 0 <= s < len(pos) and 0 <= e < len(pos):
+                resultado.append((pos[s], pos[e]))
+            else:
+                resultado.append((s, e))
+        return resultado
+
     # ------------------------------------------------------------------
     def executar_pipeline(self, codigo_texto, arquivo_alvo="codigo.py", pooling_method="mean", f_rigor=1.5, language=None):
         if language is not None and language != self.language:
@@ -233,10 +266,10 @@ class AnalisadorSemanticoAdaptativo:
         # Tokenizacao unica reutilizada para offsets, modelo e lista de tokens
         if self.backend == "onnx":
             enc = self.tokenizer(codigo_texto, return_offsets_mapping=True, return_tensors="np", truncation=True, max_length=self.max_seq_len)
-            offsets = enc["offset_mapping"].tolist()[0]
+            offsets = self._converter_offsets_para_bytes(codigo_texto, enc["offset_mapping"].tolist()[0])
         else:
             enc = self.tokenizer(codigo_texto, return_offsets_mapping=True, return_tensors="pt", truncation=True, max_length=self.max_seq_len)
-            offsets = enc["offset_mapping"].tolist()[0]
+            offsets = self._converter_offsets_para_bytes(codigo_texto, enc["offset_mapping"].tolist()[0])
 
         tree = self.ast_mapper.parse_codigo(codigo_texto)
 
@@ -262,7 +295,9 @@ class AnalisadorSemanticoAdaptativo:
             )
             offsets_uso = offsets
         else:
-            offsets_uso = cached_offsets if cached_offsets is not None else offsets
+            offsets_uso = self._converter_offsets_para_bytes(
+                codigo_texto, cached_offsets if cached_offsets is not None else offsets
+            )
 
         return self._executar_com_atencoes(
             codigo_texto, arquivo_alvo, pooling_method, f_rigor, attentions,
@@ -275,6 +310,8 @@ class AnalisadorSemanticoAdaptativo:
             enc = self.tokenizer(codigo_texto, return_offsets_mapping=True, return_tensors="pt", truncation=True, max_length=self.max_seq_len)
         if offsets is None:
             offsets = enc["offset_mapping"].tolist()[0]
+        # Garante offsets em bytes (L3), inclusive em cache hit
+        offsets = self._converter_offsets_para_bytes(codigo_texto, offsets)
         if tree is None:
             tree = self.ast_mapper.parse_codigo(codigo_texto)
 
@@ -362,7 +399,7 @@ class AnalisadorSemanticoAdaptativo:
         G = GraphBuilder.build_networkx_graph(mapa_ast, matriz_semantica.detach().cpu() if torch.is_tensor(matriz_semantica) else matriz_semantica)
         metricas_grafo = GraphBuilder.extrair_metricas_grafo(G)
 
-        offsets_tok = enc["offset_mapping"].tolist()[0]
+        offsets_tok = self._converter_offsets_para_bytes(codigo_texto, enc["offset_mapping"].tolist()[0])
         ids_tok = enc["input_ids"]
         if hasattr(ids_tok, "detach"):
             ids_tok = ids_tok.detach().cpu().tolist()
@@ -444,7 +481,7 @@ class AnalisadorSemanticoAdaptativo:
                         off_j = enc["offset_mapping"][j][:seq_len]
                         if hasattr(off_j, "detach"):
                             off_j = off_j.detach().cpu()
-                        offsets_i = off_j.tolist()
+                        offsets_i = self._converter_offsets_para_bytes(itens[i]["codigo"], off_j.tolist())
                         att_i = stacked[:, j, :, :seq_len, :seq_len].detach().cpu().contiguous()
                         self.cache.salvar(
                             itens[i]["codigo"], att_i, offsets_i, language=self.language,
@@ -473,7 +510,7 @@ class AnalisadorSemanticoAdaptativo:
                     off_j = enc["offset_mapping"][j][:seq_len]
                     if hasattr(off_j, "detach"):
                         off_j = off_j.detach().cpu()
-                    offsets_i = off_j.tolist()
+                    offsets_i = self._converter_offsets_para_bytes(itens[i]["codigo"], off_j.tolist())
                     att_i = stacked[:, j, :, :seq_len, :seq_len].detach().cpu().contiguous()
                     self.cache.salvar(
                         itens[i]["codigo"], att_i, offsets_i, language=self.language,
